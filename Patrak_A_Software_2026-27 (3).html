@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>પત્રક - અ (SCE) સોફ્ટવેર | ધોરણ 3 થી 8 (2026-'27)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&family=Rasa:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #2563eb;
+    --primary-soft: #eff6ff;
+    --accent: #0f766e;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --green: #15803d;
+    --green-bg: #dcfce7;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --red: #b91c1c;
+    --red-bg: #fee2e2;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Noto Sans Gujarati', 'Rasa', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  h1, h2, h3, .gu-title {
+    font-family: 'Rasa', 'Noto Sans Gujarati', serif;
+    font-weight: 700;
+  }
+
+  /* Sticky Top Marquee Ticker */
+  .marquee-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 120;
+    background: linear-gradient(90deg, #7c2d12, #b45309, #9a3412, #b45309, #7c2d12);
+    background-size: 200% 100%;
+    animation: gradFlow 6s linear infinite;
+    color: #fff;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 7px 0;
+    border-bottom: 2px solid #fde047;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+  .marquee-track {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marqueeScroll 22s linear infinite;
+    font-family: 'Rasa', 'Noto Sans Gujarati', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+  .marquee-wrap:hover .marquee-track {
+    animation-play-state: paused;
+  }
+  .marquee-star {
+    color: #fde047;
+    margin: 0 12px;
+    font-size: 1.1rem;
+  }
+  @keyframes marqueeScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+  @keyframes gradFlow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+  }
+
+  /* Header */
+  .topbar {
+    background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+    color: #fff;
+    padding: 10px 16px;
+    position: sticky;
+    top: 38px;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(30, 58, 138, 0.25);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-self: start;
+  }
+  .topbar-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+  }
+  .topbar-actions {
+    justify-self: end;
+  }
+  .btn-home-blink {
+    background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+    color: #1e293b;
+    border: 2px solid #ffffff;
+    font-family: 'Rasa', 'Noto Sans Gujarati', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 7px 20px;
+    border-radius: 999px;
+    box-shadow: 0 0 14px rgba(250, 204, 21, 0.75);
+    animation: homeBlink 1.3s ease-in-out infinite;
+    letter-spacing: 0.3px;
+  }
+  .btn-home-blink:hover {
+    background: linear-gradient(135deg, #fde047 0%, #fbbf24 100%);
+    transform: scale(1.04);
+  }
+  @keyframes homeBlink {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.9), 0 0 0 0 rgba(254, 240, 138, 0.8);
+    }
+    50% {
+      opacity: 0.72;
+      transform: scale(1.05);
+      box-shadow: 0 0 26px rgba(250, 204, 21, 1), 0 0 0 7px rgba(254, 240, 138, 0);
+    }
+  }
+  .topbar h1 {
+    font-size: 1.45rem;
+    letter-spacing: 0.3px;
+    line-height: 1.15;
+  }
+  .topbar-sub {
+    font-size: 0.78rem;
+    opacity: 0.92;
+  }
+  .topbar-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--primary-light); color: #fff; }
+  .btn-primary:hover { background: var(--primary); }
+  .btn-success { background: #16a34a; color: #fff; }
+  .btn-success:hover { background: #15803d; }
+  .btn-teal { background: #0d9488; color: #fff; }
+  .btn-teal:hover { background: #0f766e; }
+  .btn-warning { background: #d97706; color: #fff; }
+  .btn-danger { background: #dc2626; color: #fff; }
+  .btn-danger:hover { background: #b91c1c; }
+  .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+  .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+  .btn-glass { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+  .btn-glass:hover { background: rgba(255,255,255,0.26); }
+  .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+  /* Layout */
+  .container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid #e2e8f0;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  /* Highlighted Top Dashboard Banner */
+  .highlight-strip {
+    background: linear-gradient(110deg, #1e3a8a 0%, #2563eb 35%, #0ea5e9 50%, #2563eb 65%, #1e3a8a 100%);
+    background-size: 250% 100%;
+    animation: shimmerBg 4.5s ease-in-out infinite, pulseGlow 2.2s ease-in-out infinite;
+    color: #fff;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    text-align: center;
+    border: 2px solid #fde047;
+    position: relative;
+    overflow: hidden;
+  }
+  .highlight-strip .big-line {
+    font-family: 'Rasa', 'Noto Sans Gujarati', serif;
+    font-size: 2.05rem;
+    font-weight: 700;
+    color: #fef08a;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    line-height: 1.25;
+    animation: textPulse 1.8s ease-in-out infinite;
+  }
+  .highlight-strip .sub-line {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-top: 6px;
+  }
+  .highlight-stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .h-pill {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+  }
+  @keyframes shimmerBg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 10px rgba(37, 99, 235, 0.35), 0 0 0 0 rgba(250, 204, 21, 0.45); }
+    50% { box-shadow: 0 0 22px rgba(37, 99, 235, 0.65), 0 0 0 6px rgba(250, 204, 21, 0); }
+  }
+  @keyframes textPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.018); }
+  }
+
+  /* Instructions Card (First Card on Dashboard) */
+  .guide-card {
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.14);
+  }
+  .guide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #fbbf24;
+  }
+  .guide-header h2 {
+    font-size: 1.45rem;
+    color: #92400e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .guide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .guide-step {
+    background: #fff;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-size: 0.87rem;
+  }
+  .guide-step-title {
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 4px;
+    font-size: 0.93rem;
+  }
+  .guide-step p {
+    color: #334155;
+    line-height: 1.48;
+  }
+
+  /* Standard Cards Grid */
+  .std-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+    gap: 16px;
+  }
+  .std-card {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    display: flex;
+    flex-direction: column;
+  }
+  .std-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(30, 58, 138, 0.14);
+    border-color: #93c5fd;
+  }
+  .std-card-head {
+    padding: 16px 18px;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .std-3 .std-card-head { background: linear-gradient(135deg, #0284c7, #0369a1); }
+  .std-4 .std-card-head { background: linear-gradient(135deg, #0d9488, #0f766e); }
+  .std-5 .std-card-head { background: linear-gradient(135deg, #16a34a, #15803d); }
+  .std-6 .std-card-head { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+  .std-7 .std-card-head { background: linear-gradient(135deg, #db2777, #be185d); }
+  .std-8 .std-card-head { background: linear-gradient(135deg, #ea580c, #c2410c); }
+
+  .std-badge {
+    font-family: 'Rasa', serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+  }
+  .std-card-body {
+    padding: 14px 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .std-meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+  }
+  .std-meta strong { color: var(--text); }
+  .std-subj-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+  }
+  .tag {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f1f5f9;
+    color: #334155;
+    font-weight: 500;
+  }
+
+  /* Standard Workspace Nav */
+  .std-nav {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    margin-bottom: 14px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  .nav-tab {
+    border: none;
+    background: #fff;
+    color: #475569;
+    padding: 10px 16px;
+    border-radius: 10px 10px 0 0;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    border: 1px solid #e2e8f0;
+    border-bottom: none;
+    transition: all 0.15s;
+  }
+  .nav-tab.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Forms */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 5px;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    background: #fff;
+    color: var(--text);
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  }
+
+  /* Student Table */
+  .simple-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .simple-table th, .simple-table td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 10px;
+    text-align: left;
+  }
+  .simple-table th {
+    background: #f8fafc;
+    font-weight: 700;
+    color: #1e293b;
+  }
+  .simple-table input {
+    width: 100%;
+    border: 1px solid transparent;
+    padding: 5px 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    background: transparent;
+  }
+  .simple-table input:focus {
+    background: #fff;
+    border-color: var(--primary-light);
+    outline: none;
+  }
+
+  /* Excel Box */
+  .excel-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    background: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+  .excel-bar-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #065f46;
+    margin-right: auto;
+  }
+
+  /* Subject Selector Bar */
+  .term-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .segmented {
+    display: inline-flex;
+    background: #e2e8f0;
+    padding: 3px;
+    border-radius: 10px;
+  }
+  .segmented button {
+    border: none;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #475569;
+  }
+  .segmented button.active {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+  }
+  .subj-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .subj-pill {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #334155;
+    transition: all 0.15s;
+  }
+  .subj-pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+
+  /* Patrak-A Entry Table */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 12px;
+  }
+  .legend {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+  }
+  .legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid #94a3b8;
+    border-radius: 8px;
+    background: #fff;
+    max-height: 70vh;
+  }
+  .patrak-table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.8rem;
+  }
+  .patrak-table th, .patrak-table td {
+    border: 1px solid #64748b;
+    text-align: center;
+    padding: 4px;
+  }
+  .patrak-table thead th {
+    background: #f1f5f9;
+    position: sticky;
+    z-index: 2;
+  }
+  .patrak-table .chap-th {
+    background: #dbeafe;
+    color: #1e3a8a;
+    font-weight: 700;
+    font-size: 0.78rem;
+    padding: 6px 4px;
+    line-height: 1.25;
+  }
+  .patrak-table .obj-th {
+    background: #f8fafc;
+    vertical-align: bottom;
+    padding: 6px 3px;
+    width: 34px;
+    min-width: 34px;
+    max-width: 38px;
+    height: 195px;
+  }
+  .v-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    text-align: left;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    max-height: 185px;
+    overflow: hidden;
+    margin: 0 auto;
+    display: block;
+    font-weight: 500;
+  }
+  .patrak-table .sticky-col-1 {
+    position: sticky;
+    left: 0;
+    background: #fff;
+    z-index: 3;
+    min-width: 38px;
+  }
+  .patrak-table .sticky-col-2 {
+    position: sticky;
+    left: 38px;
+    background: #fff;
+    z-index: 3;
+    min-width: 165px;
+    text-align: left;
+    padding-left: 8px;
+    font-weight: 600;
+  }
+  .patrak-table thead .sticky-col-1,
+  .patrak-table thead .sticky-col-2 {
+    background: #e2e8f0;
+    z-index: 5;
+  }
+  .mark-cell {
+    cursor: pointer;
+    user-select: none;
+    font-weight: 700;
+    font-size: 1rem;
+    min-width: 34px;
+    height: 34px;
+    transition: background 0.1s;
+  }
+  .mark-cell:hover { background: #e0f2fe !important; }
+  .m-check { background: var(--green-bg); color: var(--green); }
+  .m-q { background: var(--amber-bg); color: var(--amber); }
+  .m-x { background: var(--red-bg); color: var(--red); }
+  .total-col { background: #f8fafc; font-weight: 700; min-width: 32px; }
+  .score-col { background: #eff6ff; color: var(--primary); font-weight: 700; min-width: 44px; font-size: 0.88rem; }
+
+  /* Mobile Card Entry View */
+  .mobile-entry-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .mobile-entry-bar select {
+    flex: 1;
+    min-width: 180px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #93c5fd;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .obj-card-chap {
+    background: #1e3a8a;
+    color: #fff;
+    padding: 7px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    margin: 12px 0 8px 0;
+  }
+  .obj-card-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .obj-card-text {
+    flex: 1;
+    font-size: 0.88rem;
+    line-height: 1.4;
+  }
+  .obj-num-badge {
+    display: inline-block;
+    background: #e2e8f0;
+    color: #1e293b;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 1px 6px;
+    border-radius: 5px;
+    margin-right: 5px;
+  }
+  .mark-btns {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .m-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .m-btn.active-check { background: var(--green); color: #fff; border-color: var(--green); }
+  .m-btn.active-q { background: var(--amber); color: #fff; border-color: var(--amber); }
+  .m-btn.active-x { background: var(--red); color: #fff; border-color: var(--red); }
+
+  /* First Page Preview */
+  .first-page-box {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #fff;
+    border: 5px double #1e3a8a;
+    outline: 2px solid #1e3a8a;
+    outline-offset: 4px;
+    padding: 36px 40px;
+    text-align: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  }
+  .fp-top { font-size: 1.85rem; color: #1e3a8a; font-family: 'Rasa', serif; font-weight: 700; }
+  .fp-sce { font-size: 1.3rem; font-weight: 700; margin: 4px 0 22px; color: #334155; }
+  .fp-title {
+    display: inline-block;
+    font-family: 'Rasa', serif;
+    font-size: 3.1rem;
+    font-weight: 700;
+    color: #0f172a;
+    border-top: 3px solid #1e3a8a;
+    border-bottom: 3px solid #1e3a8a;
+    padding: 6px 40px;
+    margin: 10px 0 18px;
+  }
+  .fp-sub { font-size: 1.45rem; font-weight: 700; color: #0f766e; margin-bottom: 14px; }
+  .fp-std { font-size: 1.55rem; font-weight: 700; margin: 12px 0; }
+  .fp-year { font-size: 1.25rem; font-weight: 600; margin-bottom: 28px; color: #334155; }
+  .fp-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    text-align: left;
+    font-size: 1.05rem;
+  }
+  .fp-info-table td {
+    border: 1px solid #475569;
+    padding: 10px 14px;
+  }
+  .fp-info-table td.lbl {
+    background: #f1f5f9;
+    font-weight: 700;
+    width: 24%;
+    color: #1e293b;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: #fff;
+    border-radius: 14px;
+    max-width: 620px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 20px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+    opacity: 0;
+    transform: translateY(15px);
+    transition: all 0.25s ease;
+    pointer-events: none;
+    z-index: 2000;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Print Area (Hidden on screen) */
+  #printArea { display: none; }
+
+  @media (max-width: 768px) {
+    .topbar {
+      grid-template-columns: 1fr auto;
+      row-gap: 8px;
+    }
+    .topbar-center {
+      grid-column: 1 / -1;
+      order: 3;
+      width: 100%;
+    }
+    .btn-home-blink {
+      width: 100%;
+      justify-content: center;
+      font-size: 1.05rem;
+      padding: 6px 14px;
+    }
+  }
+  @media (max-width: 640px) {
+    .marquee-track { font-size: 1rem; }
+    .topbar { top: 34px; }
+    .topbar h1 { font-size: 1.18rem; }
+    .highlight-strip .big-line { font-size: 1.45rem; }
+    .highlight-strip .sub-line { font-size: 0.88rem; }
+    .container { padding: 10px; }
+    .card { padding: 12px; }
+    .first-page-box { padding: 20px 16px; }
+    .fp-title { font-size: 2.2rem; padding: 4px 20px; }
+    .obj-card-item { flex-direction: column; align-items: flex-start; }
+    .mark-btns { width: 100%; justify-content: flex-end; }
+  }
+
+  /* STRICT A4 PRINT STYLES (LOCKED DIMENSIONS SO PC SETTINGS NEVER BREAK LAYOUT) */
+  @media print {
+    html, body {
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #fff !important;
+      color: #000 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .no-print { display: none !important; }
+    #printArea { display: block !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+
+    /* A4 Portrait First Page */
+    .p-first-page {
+      width: 190mm;
+      height: 277mm;
+      margin: 0 auto;
+      border: 5px double #000;
+      outline: 1.5px solid #000;
+      outline-offset: 4px;
+      padding: 22mm 16mm;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-sizing: border-box;
+      page-break-after: auto;
+    }
+    .p-first-page .fp-top { color: #000; font-size: 26pt; }
+    .p-first-page .fp-sce { color: #000; font-size: 18pt; }
+    .p-first-page .fp-title { color: #000; border-color: #000; font-size: 40pt; }
+    .p-first-page .fp-sub { color: #000; font-size: 20pt; }
+    .p-first-page .fp-std { color: #000; font-size: 20pt; }
+    .p-first-page .fp-year { color: #000; font-size: 16pt; }
+    .p-first-page .fp-info-table td { border: 1.2px solid #000; padding: 9px 12px; font-size: 12pt; color: #000; }
+    .p-first-page .fp-info-table td.lbl { background: #f2f2f2 !important; }
+
+    /* Strict A4 Landscape Sheet (Max 15 students per page + Footer Signatures) */
+    .print-sheet {
+      width: 284mm;
+      height: 192mm;
+      margin: 0 auto;
+      padding: 1mm 0;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: visible;
+      page-break-after: always;
+      break-after: page;
+    }
+    .print-sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .p-top-block { flex-shrink: 0; }
+    .p-header {
+      text-align: center;
+      margin-bottom: 1.5mm;
+    }
+    .p-header h2 { font-size: 12.5pt; margin: 0; line-height: 1.15; color: #000; }
+    .p-header h3 { font-size: 9.8pt; margin: 0.5mm 0 0; font-weight: 700; color: #000; }
+    .p-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9pt;
+      font-weight: 700;
+      margin-bottom: 1.5mm;
+      border-top: 1px solid #000;
+      border-bottom: 1.2px solid #000;
+      padding: 1mm 2mm;
+      background: #f8fafc !important;
+    }
+
+    .p-table {
+      width: 284mm;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 8.2pt;
+    }
+    .p-table th, .p-table td {
+      border: 0.8pt solid #000;
+      text-align: center;
+      padding: 0.5mm 0.4mm;
+      color: #000;
+      word-wrap: break-word;
+      overflow: hidden;
+    }
+    .p-table .p-chap {
+      font-size: 6.8pt;
+      font-weight: 700;
+      background: #ececec !important;
+      line-height: 1.1;
+      height: 8.5mm;
+      padding: 0.5mm 1mm;
+    }
+    .p-table .p-obj-cell {
+      height: 36mm;
+      vertical-align: bottom;
+      padding: 1mm 0.5mm;
+    }
+    .p-table .p-vtext {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      text-align: left;
+      font-size: 6.4pt;
+      line-height: 1.12;
+      max-height: 34.5mm;
+      overflow: hidden;
+      margin: 0 auto;
+      display: block;
+    }
+    .p-table .p-num-row th {
+      font-size: 7.2pt;
+      background: #f5f5f5 !important;
+      height: 4.5mm;
+      padding: 0;
+    }
+    .p-table tbody tr {
+      height: 6.6mm;
+    }
+    .p-table .p-name {
+      text-align: left;
+      padding-left: 1.5mm;
+      font-size: 8pt;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .p-table td.p-mark { font-weight: 700; font-size: 8.8pt; }
+
+    .p-footer-sign {
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: 3mm;
+      padding: 2mm 8mm 1mm 8mm;
+      font-size: 9.5pt;
+      font-weight: 700;
+      border-top: 1px dashed #666;
+    }
+    .p-sign-box {
+      text-align: center;
+      min-width: 65mm;
+    }
+    .p-sign-line {
+      border-top: 1px solid #000;
+      padding-top: 1mm;
+      margin-top: 8mm;
+    }
+  }
+</style>
+<style id="dynamicPageStyle">@page { size: A4 landscape; margin: 5mm; }</style>
+</head>
+<body>
+
+<div class="no-print">
+  <!-- Sticky Scrolling Marquee -->
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="marquee-star">★</span> પરબતભાઈ કરમુર <span class="marquee-star">★</span> શ્રી કોરાડા વાડી પ્રાથમિક શાળા <span class="marquee-star">★</span> મોબાઈલ નંબર : 9586311704 <span class="marquee-star">★</span> પત્રક - અ (SCE) સોફ્ટવેર (ધોરણ 3 થી 8 • 2026-'27) <span class="marquee-star">★</span> પરબતભાઈ કરમુર <span class="marquee-star">★</span> શ્રી કોરાડા વાડી પ્રાથમિક શાળા <span class="marquee-star">★</span> મો. 9586311704 <span class="marquee-star">★</span>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <div>
+        <h1>પત્રક - અ (SCE) સોફ્ટવેર</h1>
+        <div class="topbar-sub" id="topbarSub">ધોરણ 3 થી 8 • રચનાત્મક મૂલ્યાંકન (2026-'27)</div>
+      </div>
+    </div>
+    <div class="topbar-center">
+      <button id="backHomeBtn" class="btn btn-home-blink" style="display:none;" onclick="goHome()">🏠 ડેશબોર્ડ (Home)</button>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-glass btn-sm" onclick="exportBackup()">💾 બેકઅપ</button>
+      <button class="btn btn-glass btn-sm" onclick="document.getElementById('restoreFile').click()">📂 રિસ્ટોર</button>
+      <input type="file" id="restoreFile" accept=".json" style="display:none" onchange="importBackup(event)">
+    </div>
+  </header>
+
+  <main class="container" id="appRoot"></main>
+</div>
+
+<!-- Print Area -->
+<div id="printArea"></div>
+
+<!-- Bulk Student Paste Modal -->
+<div class="modal-backdrop no-print" id="bulkModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📋 એકસાથે વિદ્યાર્થીઓ ઉમેરો (Copy-Paste)</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('bulkModal')">✕</button>
+    </div>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">
+      નીચે દરેક લીટીમાં એક વિદ્યાર્થીનું નામ પેસ્ટ કરો. જો Excel માંથી <strong>નામ અને રજી. નંબર</strong> બંને કોપી કર્યા હોય (Tab થી અલગ), તો બંને આપમેળે ગોઠવાઈ જશે.
+    </p>
+    <div class="form-group">
+      <textarea id="bulkTextarea" rows="10" placeholder="દા.ત.&#10;પટેલ આરવ રાજેશભાઈ	101&#10;કરમુર કાવ્યા પરબતભાઈ	102"></textarea>
+    </div>
+    <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+      <button class="btn btn-outline" onclick="closeModal('bulkModal')">રદ કરો</button>
+      <button class="btn btn-primary" onclick="processBulkStudents()">ઉમેરો</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Objectives Modal -->
+<div class="modal-backdrop no-print" id="objEditModal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>✏️ અધ્યયન નિષ્પત્તિ (હેતુઓ) સુધારો</h3>
+      <button class="btn btn-outline btn-sm" onclick="closeModal('objEditModal')">✕</button>
+    </div>
+    <p style="font-size:0.82rem; color:var(--muted); margin-bottom:10px;">
+      અહીં કરેલા ફેરફાર ફક્ત તમારા બ્રાઉઝરમાં સેવ થશે.
+    </p>
+    <div id="objEditList"></div>
+    <div style="display:flex; justify-content:space-between; gap:8px; margin-top:14px;">
+      <button class="btn btn-outline btn-sm" onclick="resetCurrentObjectives()">ડિફોલ્ટ રિસેટ</button>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" onclick="closeModal('objEditModal')">બંધ કરો</button>
+        <button class="btn btn-primary" onclick="saveEditedObjectives()">સેવ કરો</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast no-print" id="toast"></div>
+
+<script>
+// Exact curriculum data extracted from Std 3-8 2026-'27 Excel files
+const DEFAULT_CURRICULUM = {"3":{"1":[{"id":"3_guj","sheet":"3 Guj","name":"ગુજરાતી","chapters":[{"title":"વાંદરાને વાંચતા ન આવડે","span":4},{"title":"પોટલા ટપકે ટપ ટપ","span":3},{"title":"હું પતંગિયું મારા પીલ્લુંનું","span":4},{"title":"પાછળ","span":4},{"title":"કોરો કાચબો અને ભીનો ચાંદો","span":5}],"objectives":["કાવ્યાત્મક લખાણમાંથી વાંચન-અથથગ્રહણ કરી શકે છે.","કાવ્યનું લય તાલ સાથે વ્યક્તિગત કે સામુહિક ગાન કરી શકે છે.","પરિચિત શબ્દ અને એના સમાનાર્થી અને વિરુદ્ધાર્થી શોધી તેમનો લખાણમાં ઉપયોગ કરી શકે છે.","ભાવાત્મક સમાવેશન કરી શકે છે.","કાવ્યાત્મક લખાણમાંથી વાંચન-અર્થગ્રહણ કરી પ્રશ્નોના જવાબ આપી શકે છે.","પ્રકીર્ણ, છૂટાછવાયા લખાણમાંથી વાંચન અર્થગ્રહણ કરે છે.","ભાષા સજ્જતા અને વ્યાકરણના વિવિધ ઘટકોને નામ ઓળખાવ્યા વિના ઓળખતો-સમજતો થાય.","પ્રકીર્ણ, છૂટાછવાયા લખાણમાંથી વાંચન અર્થગ્રહણ કરી વ્યવહારિક ભાષામાં ઉપયોગ કરી શકે છે.","ભાષા સજ્જતા અને વ્યાકરણના વિવિધ ઘટકોને નામ ઓળખાવ્યા વિના ઓળખતો-સમજતો થાય.","પરિચિત શબ્દ અને એના સમાનાર્થી અને વિરુદ્ધાર્થી શોધી તેમનો વાતચીતમાં ઉપયોગ કરી શકે છે.","શબ્દનુ રૂપાંતર કરી નવા શબ્દો બનાવી તેના ઉપયોગ કરી વાક્ય રચના કરી શકે છે.","ભાષા સજ્જતા અને વ્યાકરણના વિવિધ ઘટકોને નામ ઓળખાવ્યા વિના ઓળખતો-સમજતો થાય.","શબ્દનુ રૂપાંતર કરી નવા શબ્દો બનાવી તેના અર્થ સમજી શકે છે.","શબ્દો અને વાતચીતમાં જરૂરી સાંકેતોનો ઉપયોગ યોગ્ય રીતે કરે છે.","પ્રકીર્ણ, છૂટાછવાયા લખાણમાંથી લેખન અર્થગ્રહણ કરે છે.","માહીતીલક્ષી લખાણમાંથી વાંચન-અથથગ્રહણ કરે છે.","લેખનની જુદી જુદી રૂઢિ પ્રમાણે લેખિત અભિવ્યક્તિ કરી શકે છે.","સમાનાથી અને વિરુદ્ધાર્થી શબ્દોનોવાતચીતમાં ઉપયોગ કરી શકે છે.","ભાષા સજ્જતા અને વ્યાકરણના વિવિધ ઘટકોને નામ ઓળખાવ્યા વિના ઓળખતો-સમજતો થાય.","શબ્દનુ રૂપાંતર કરી નવા શબ્દો બનાવી તેના વાક્ય પ્રયોગ કરી શકે છે."]},{"id":"3_maths","sheet":"3 Maths","name":"ગણિત","chapters":[{"title":"1. નામમાં શું છે?","span":3},{"title":"2. રમકડાંની રમતનો આનંદ","span":3},{"title":"3. બેવડી સદી","span":3},{"title":"4. નાનીમા સાથે વેકેશન","span":3},{"title":"5. આકાર સાથે આનંદ","span":3},{"title":"6. ‘સો’નું ઘર – ૧","span":3},{"title":"7. રક્ષાબંધન","span":2}],"objectives":["સાદી સંખ્યા પદ્ધતિને ઓળખે છે.","નામોમાં અક્ષરોની સંખ્યા અને પેટર્ન (ભાત) શોધે છે.","નામોની અક્ષર સંખ્યાના આધારે વર્ગીકરણ કરવું અને ક્રમશઃ સૂચિબદ્ધ કરવાનું શીખે છે.","2D અને 3D આકારો ને ઓળખે છે.","આકારોની સપાટી, ધાર અને ખૂણાઓની તુલના તથા વિશ્લેષણ કરે છે.","","ભારતીય સંખ્યા પદ્ધતિ પ્રમાણે ૨૦૦ સુધીની સંખ્યાઓનું વાંચન-લેખન અને તુલના કરે છે.","ભારતમાં શૂન્ય (૦) ના વિકાસ અને વિશ્વમાં તેના પ્રસારના ઇતિહાસને સમજે છે.","મણકાની માળા, સંખ્યારેખા અને અંદાજ દ્વારા મૌખિક ગણતરીની પદ્ધતિ પસંદ કરે છે.","એક કે બે અંકની પૂર્ણ સંખ્યાઓ સાથે સરવાળા અને બાદબાકીની મૂળભૂત ક્રિયાઓ સમજે છે.","રોજિંદા જીવનના કોયડાઓ ઉકેલે છે.","૧ થી ૯ ના અંકોનો ઉપયોગ કરીને 'જાદુઈ ચોરસ' ની રચના સમજે છે.","દ્વિ-પરિમાણીય (2D) આકારો અને ટપકાં જોડીને વિવિધ ભાત બનાવે છે.","ચોરસ ખૂણા ,કાટખૂણાને ઓળખે છે.","ચોરસ ખૂણા (કાટખૂણો), તેનાથી નાના અને મોટા ખૂણાઓનું વર્ણન કરવા માટેનું શબ્દભંડોળ વિકસાવે છે.","ત્રણ અંકની મોટી સંખ્યાઓ (૧૦૦ થી ૫૦૦ સુધી) ના સ્થાનકિંમતની સ્થાન કિંમત સમજે છે.","ત્રણ અંકની મોટી સંખ્યાઓ (૧૦૦ થી ૫૦૦ સુધી) ના સ્થાનકિંમતના માળખાનો ઉપયોગ કરી તેને રજૂ કરે છે.","સાદી સંખ્યા પધ્ધતિ ને ઓળખે છે ,વર્ણવે છે,વિસ્તુત કરે છે.એકી,બેકી,વર્ગ,ઘન,વગેરે સંખ્યાઓ દર્શાવે છે અને સંખ્યા શ્રેણીઓમાં પેટર્ન ઓળખે છે.","ગુણાકાર અને ભાગાકાર માટે ઘડિયા અને બંને વચ્ચેનો ગાઢ સંબંધ સમજે છે.","ગુણાકાર અને ભાગાકારની ક્રિયાઓ સમજીને કરી શકે છે."]},{"id":"3_evs","sheet":"3 EVS","name":"પર્યાવરણ","chapters":[{"title":"૧. કુટુંબ અને મિત્રો","span":4},{"title":"૨. મેળામાં જઈએ","span":4},{"title":"૩. ઉત્સવોની ઉજવણી","span":3},{"title":"૪. વનસ્પતિ જાણીએ","span":3},{"title":"૫. વનસ્પતિ અને પ્રાણીઓનું સહજીવન","span":3},{"title":"૬. સુમેળભર્યું જીવન","span":3}],"objectives":["કુટુંબના સભ્યો, સંબંધીઓ અને પડોશીઓ જેવા સામાજિક ઘટકોનું અવલોકન કરે છે અને ઓળખે છે.","કુટુંબ અને સમુદાયમાં રહેલાં માણસો તથા પાલતું પ્રાણીઓ વચ્ચેના સંબંધોનું વર્ણન કરે છે.","પાલતું પ્રાણીઓ (જેમ કે કૂતરો શિરુ) અને વનસ્પતિની જરૂરિયાતોને ઓળખે છે અને પ્રેમ તથા કાળજી પ્રદર્શિત કરે છે.","ઘરમાં,સોઈ કરવી, સફાઈ કરવી કે છોડને પાણી પાવું જેવા કામના વિતરણના મૂલ્યો વિશે શીખે છે.","બજાર અને બસ/ટ્રેન જેવા જાહેર પરિવહનની કામગીરી અને લોકોની ભૂમિકાનું વિશ્લેષણ કરે છે.","મુસાફરી દરમિયાન સ્વાસ્થ્ય, સાવચેતી, અસલામત પરિસ્થિતિ અને પ્રાથમિક સુરક્ષાનું વર્ણન કરે છે.","કટોકટી કે આકસ્મિક પરિસ્થિતિઓ (જેમ કે અગ્નિશામક વાહન, એમ્બ્યુલન્સ અને પોલીસની ભૂમિકા) માટેની તૈયારીની ચર્ચા કરે છે.","શાળા, ઘર કે મેળાના મેદાનનું રેખાચિત્ર અને નકશા વાચન સંજ્ઞાઓ દ્વારા સમજે છે અને દોરે છે.","સમુદાયમાં સામાજિક પરંપરાઓ, ઉજવણીઓ અને વિવિધ પ્રાદેશિક તહેવારોનું વર્ણન કરે છે.","પ્રદેશ આધારિત વિવિધ સાંસ્કૃતિક પરંપરાઓ, ઉત્સવો, પરંપરાગત પોશાક અને રૂઢિઓ વચ્ચેના સંબંધને વર્ણવે છે.","સ્થાનિક પર્યાવરણમાં રહેલ સાંસ્કૃતિક વૈવિધ્ય (ખોરાક, પહેરવેશ, વિવિધ ઋતુઓ, વસંતોત્સવ, લાગણી અને વાવણી સંબધિત તહેવારો વગેરે) નું અવલોકન અને વર્ણન કરે છે.","આસપાસના વિસ્તારમાં જોવા મળતા ઝાડ, છોડ, પાંદડાં અને ફૂલોના આકાર, કદ તથા વિવિધતા વિશે પ્રશ્નો પૂછે છે અને ઓળખે છે.","વનસ્પતિઓમાં રહેલ વિવિધતા (પર્ણોના આકાર, સ્પર્શ-ખરબચડા કે લીસા, સુગંધ વગેરે) નું અવલોકન અને તેનું વર્ણન કરે છે.","કુદરતી સંસાધનો જેવા કે વનસ્પતિઓ અને અનાજ/કઠોળના બીજને કેવી રીતે જાળવી શકાય અને તેનું સંરક્ષણ કરી શકાય તે સમજે છે.","આસપાસના પર્યાવરણના નૈસર્ગિક ઘટકો જેવા કે જંતુઓ, પક્ષીઓ, અળસિયાં અને પ્રાણીઓનું અવલોકન કરે છે.","વનસ્પતિ અને પ્રાણીઓનું જીવનચક્ર, પૃથ્વીની સપાટી પર રહેલી માટી/જમીનનું બંધારણ અને નૈસર્ગિક સંરચનાઓ સમજે છે.","વનસ્પતિ અને પ્રાણીઓ વચ્ચે રહેલ વિવિધતા, અવાજ (પક્ષીઓના અવાજો), ખોરાકની ટેવો, કાળજી અને રહેઠાણ (આશ્રય) નું અવલોકન અને વર્ણન કરે છે.","પોતાના જીવનને આધારરૂપ બનતી વનસ્પતિ અને પ્રાણીઓના ઉપયોગો (તાજી હવા, છાંયડો, ફળ, દવાઓ, રેસા, લાકડું વગેરે) ની સંરચના સમજે છે.","વનસ્પતિ અને પ્રાણીઓની જરૂરિયાતોને ઓળખે છે","આપણી આસપાસ પર્યાવરણીય સમતોલન અને સુમેળ જાળવવા માટે કેવી રીતે સહાય કરી શકાય તે પ્રદર્શિત કરે છે."]},{"id":"3_eng","sheet":"3 Eng","name":"અંગ્રેજી","chapters":[{"title":"1. Colours All Arounds","span":5},{"title":"2. Beautiful Birds","span":5},{"title":"3. Rainbow","span":5},{"title":"4. Lion or Donkey ?","span":5}],"objectives":["Standup, Sit down, Jump, Clap જેવી સાદી સૂચનાઓને અનુસરે છે અને તે મુજબ ક્રિયા કરે છે.","Rhymes', 'Action Songs', 'Poems', 'Prayers' સામૂહિક રીતે અભિનય સાથે ગાય છે.","જુદા જુદા રંગોને ઓળખી શકે છે અને તેને ઉચ્ચારી શકે છે.","51 થી 100 સુધીના અંગ્રેજી અંકો વાંચે છે લખે છે તેમ જ વ્યવહારમાં ઉપયોગ કરે છે.","સાદા શબ્દો તેમજ વાક્યોનું સુંદર અક્ષરે અનુલેખન કરે છે.","આપેલ કાવ્ય (Rhymes)ને અભિનય સાથે વ્યક્તિગત કે સામુહિક રીતે ગાન કરી શકે છે.","આપેલ શબ્દો માંથી અલગ પડતો શબ્દ શોધી શકે છે.","This, That નો ઉપયોગ કરી વસ્તુઓનું સ્થાન દર્શાવે છે.","વાર્તા કે કાવ્ય સાંભળીને સમજે તથા પ્રતિભાવ આપી શકે છે.","લોન વર્ડ સહિત આશરે 300 જેટલા શબ્દો જાણે.","આસપાસના પર્યાવરણમાં ઉપલબ્ધ વસ્તુઓનો ઉપયોગ કરી અંગ્રેજી શબ્દો ઉચ્ચાર કરી શકે છે.","શબ્દોને ચિત્રો સાથે જોડી શકે છે.","સાદા અંગ્રેજી વાક્યોનું વિરામચિન્હો સહિત અનુલેખન કરે છે.","અંગ્રેજી મૂળાક્ષર વાંચે છે તેમજ ખૂટતા અક્ષર મૂકી શબ્દ પૂર્ણ કરી શકે છે.","વસ્તુના કદ આકાર રંગ સંખ્યા દર્શાવવા યોગ્ય શબ્દોનો ઉપયોગ કરી શકે છે. (Red, Blue, Big, Small, Two, Three etc.)","Please, Good Night, Sorry, Good Morning, Thank You જેવા શબ્દોનો યોગ્ય રીતે ઉપયોગ કરી શકે છે.","શબ્દકોશ નો સાચો ક્રમ સમજે છે. શબ્દકોશના સાચા ક્રમ પ્રમાણે શબ્દો ગોઠવી શકે છે.","વર્તમાનમાં ચાલુ હોય તેવી ક્રિયાઓનું વર્ણન કરે છે. જેમ કે Today is Sunday. , I am Talking.","ક્રિયા સૂચક શબ્દો નો ઉપયોગ કરી શકે છે. (જેમ કે Play, Walk, Jump, Dance etc.)","How Many', 'How Much' ને લગતા પ્રશ્નોના ટૂંકમાં જવાબ આપી શકે છે."]}],"2":[{"id":"3_guj_2","sheet":"3 Guj (2)","name":"ગુજરાતી","chapters":[{"title":"6. બતક અને અથવા પણ હંસ","span":4},{"title":"7. એક છલાંગે દરિયો કૂદો","span":3},{"title":"8. કીડી હતી કે હાથી હશે?","span":4},{"title":"9. રંગબેરંગી મસાલિયું","span":5},{"title":"10. ચાલો સૌને રમત મુબારક","span":4}],"objectives":["વાક્યમાં વિરામચિન્હ નો પારખે છે.","શબ્દો વચ્ચેનો ભેદ ઓળખે છે.","પરિચિત પ્રસંગો, સ્થળ અને વ્યક્તિનું વર્ણન કરે છે.","વાર્તા કે અંશનો વાંચી કે સાંભળી ગીત, કાવ્ય લેખન કરે છે.","ભાવાત્મક પ્રતિભાવ આપે છે.","પ્રકરણ લખાણમાંથી વિગતો શોધે છે.","સાંભળેલી વિગતોને દ્રશ્યાત્મક રીતે રજૂ કરે છે.","નામને બદલે સર્વનામ નો ઉપયોગ કરે છે.","વર્ણનાત્મક લખાણની વિગતોનો ઉપયોગ કરે છે.","વિશેષણ ઓળખે અને ઉપયોગ કરે છે.","નવા શબ્દોના અર્થની ધારણા કરી શકે છે.","વચન ઓળખે, પરિવર્તન કરે અને ઉપયોગ કરે છે.","આપેલા શબ્દોનો ઉપયોગ કરી અર્થપૂર્ણ વાક્ય બનાવે છે.","સ્થળ અને સમય વાચક અવ્યય ને ઓળખી ઉપયોગ કરે છે.","શબ્દો, વાક્યો કે પરિચ્છેદનું સ્ત્રોત લેખન કરે છે.","આશરે 300 જેટલા નવા શબ્દો જાણે છે તથા ઉપયોગ કરે છે.","શબ્દનો રૂપાંતર કરી અન્ય શબ્દ બનાવે છે.","ક્રિયાનું ભૂતકાળનું સ્વરૂપ ઓળખે અને ઉપયોગ કરે છે.","વિરુદ્ધાર્થી શબ્દ શોધી ઉપયોગ કરી શકે છે.","ચિત્રનું વર્ણન 7-8 વાક્યોમાં કરી શકે છે."]},{"id":"3_maths_2","sheet":"3 Maths (2)","name":"ગણિત","chapters":[{"title":"૮: વાજબી વહેંચણી","span":3},{"title":"૯: ‘સો’નું ઘર - ૨","span":3},{"title":"૧૦: વર્ગખંડમાં આનંદ!","span":3},{"title":"૧૧: ભરો અને ઉપાડો","span":3},{"title":"૧૨: આપો અને લો","span":3},{"title":"૧૩: સમય વહી જાય છે","span":3},{"title":"૧૪: સૂરજકુંડનો મેળો","span":2}],"objectives":["રોજીંદા જીવનમાં અપૂર્ણાંક ને સમજે છે.","અપૂર્ણાંક જેવાકે અડધું (૧/૨),પોણું (૧/૩), પા (૧/૪) ને સમજી રંગ પરી શકે છે.","અડધા, પોણા, પા જેવા ભાગોને ટપકા જેવા જુદી જુદી રીતે દર્શાવી શકે છે.","૧૦૦૦ સુધીની સંખ્યાઓની સ્થાન કિંમત સાંજી શકે છે.","સ્થાન કિંમત આધારે લેખન, વાંચન કરી શકે છે.","સંખ્યાને સંખ્યા રેખા પર દર્શાવી શકે છે.","પ્રમાણભૂત (સેમી, મીટર) એકમોનો ઉપયોગ કરીને લંબાઈ અને અંતરનું માપન સમજે છે.","બિનપ્રમાણભૂત એકમોનો ઉપયોગ કરીને લંબાઈ અને અંતરનું માપન સમજે છે.","પરિચિત સાધનો (માપપટ્ટી) થી લંબાઈ કે પરિમિતિ માપે છે અને તેનો અંદાજ કાઢે છે.","પદાર્થોના અલગ અલગ રીતે માપી શકે છે.","પદાર્થોના વજન, ઘનફળના માપન માટે યોગ્ય પ્રમાણભૂત એકમો (કિલોગ્રામ, ગ્રામ, લીટર) ની સમજ કેળવે છે","પદાર્થોના માપ, વજન આકાર આધારે નાના મોટા નો અંદાજ લગાવી શકે છે.","બે અંકોની સંખ્યાઓ સાથે વદ્દીવાળા સરવાળા કરી શકે છે.","ત્રણ અંકોની સંખ્યાઓ સાથે વદ્દીવાળા સરવાળા અને દસકાવાળી બાદબાકીની પ્રક્રિયાઓ દ્વારા રોજિંદા જીવનના વ્યવહારિક.","સરવાળા અને બાદબાકીની પ્રક્રિયાનો રોજિંદા જીવનમાં ઉઅપ્યોગ કરી ઉકેલ મેળવે છે.","કેલેન્ડર (વર્ષ, માસ, અઠવાડિયા અને દિવસો) નું અવલોકન કરે છે.","તહેવારોની તારીખો શોધવી સમયગાળો માપતા શીખે છે.","એનાલોગ તેમજ ડિજિટલ ઘડિયાળ જોઈ સમય અને સમયગાળો માપતા શીખે છે.","ડાબે, જમણે, આગળ, પાછળનો ઉપયોગ કરી નજરી નકશા અને દિશાઓની સંકલ્પના સમજે છે.","આકારો અને વસ્તુઓમાં પ્રતિબિંબિત કે પરિભ્રમણીય સંમિતિ (Symmetry) ઓળખે છે"]},{"id":"3_evs_2","sheet":"3 EVS (2)","name":"પર્યાવરણ","chapters":[{"title":"૭. પાણી - એક અમૂલ્ય ભેટ","span":4},{"title":"૮. આપણો ખોરાક","span":4},{"title":"૯. સ્વસ્થ રહો મસ્ત રહો.","span":3},{"title":"૧૦. વસ્તુઓની દુનિયા","span":3},{"title":"૧૧. વસ્તુઓનું નિર્માણ","span":3},{"title":"૧૨. કચરાનું વ્યવસ્થાપન","span":3}],"objectives":["કુદરતી સંસાધન તરીકે પાણીની વહેંચણી, જળચક્ર, નદી/તળાવના પ્રવાહનું તંત્ર અને વરસાદી પાણીના સંગ્રહની સંરચનાઓને સમજે છે.","વરસાદી પાણીને કેવી રીતે જાળવી શકાય, પાણીનો બગાડ અટકાવી પુનઃ ઉપયોગ કરી શકાય અને તેનું સંરક્ષણ કરી શકાય તે પ્રદર્શિત કરે છે.","પાણીનું સંરક્ષણ કરવું, નકામા પાણીનો સદુપયોગ કરવો અને પર્યાવરણ પ્રત્યે સંવેદનશીલતા રાખવા જેવા મૂળભૂત વર્તનો શીખે છે.","પાણીનો બગાડ અટકાવી પુનઃ ઉપયોગ કરી શકાય અને તેનું સંરક્ષણ કરી શકાય તે પ્રદર્શિત કરે છે.","માનવજીવનને આધારરૂપ બનતા ખોરાક, અનાજ અને પોષકતત્ત્વોની આવશ્યકતાઓને સમજે છે.","વિવિધ પ્રદેશોની પરંપરાગત ખાદ્ય ટેવો, છપ્પન ભોગ કે પૌષ્ટિક આહારના સંદર્ભમાં જીવનધોરણમાં આવેલા ફેરફારોને સાંકળે છે.","વિવિધ ખોરાકની શરીર માટે જુરીયત સમજે છે.","ખોરાક, અનાજ અને પોષકતત્ત્વોની આવશ્યકતાઓને સમજે છે.","સ્વાસ્થ્ય અને વ્યક્તિગત સ્વચ્છતા દ્વારા સાવચેતી રાખવાનું વર્ણન કરે છે.","પર્યાવરણ સ્વચ્છ રાખવું અને સમાજને સરળ રીતે કાર્ય કરવામાં મદદરૂપ થતા મૂળભૂત ધોરણો આત્મસાત્ કરે છે.","યોગ્ય આહાર-પાણીની ટેવો, નિયમિત કસરત અને યોગ દ્વારા સાવચેતી રાખવાનું વર્ણન કરે છે.","આપણી આસપાસ જોવા મળતી વિવિધ માનવનિર્મિત અવલોકન કરે છે.","કુદરતી વસ્તુઓ/સામગ્રીઓનું અવલોકન કરે છે.","ગુણધર્મો (જેવા કે પારદર્શક, અપારદર્શક, પારભાસક) ને ઓળખે છે.","વર્ગખંડની પ્રક્રિયાઓ માટે પોતાની જાતે સાદી વસ્તુઓ બનાવવા માટે સ્થાનિક સામગ્રી ઉપયોગ કરે છે.","પ્રારંભિક ઉપયોગો તથા વસ્તુઓના નિર્માણની વૈજ્ઞાનિક પદ્ધતિ સાથે પ્રાથમિક આત્મીયતા કેળવે છે.","પ્રદર્શન માટે પોતાની જાતે મોડેલ બનાવવા માટે સ્થાનિક સામગ્રી કે માટીનો ઉપયોગ કરે છે.","કચરાનું યોગ્ય વ્યવસ્થાપન કરી શકે છે.","સફાઈ જાળવવ માટે કચરાપેટીનો સાચો ઉપયોગ કરતા શીખે છે.","નૈસર્ગિક પર્યાવરણને લાભ થાય તેવા મૂલ્યો અને મનોઝોક પ્રદર્શિત કરે છે."]},{"id":"3_eng_2","sheet":"3 Eng (2)","name":"અંગ્રેજી","chapters":[{"title":"5. Happy Cloud","span":4},{"title":"6. Useful Things","span":4},{"title":"7. Our Halpers","span":4},{"title":"8. Animals, Our Friends","span":4},{"title":"9. Not Hard at All","span":4}],"objectives":["Rhymes, Action Songs, Poems યોગ્ય હાવભાવ અને અભિનય સાથે ગાય છે.","આપેલ શબ્દો માંથી અલગ પડતા શબ્દો ને શોધી શકે છે.","70 થી 90 સુધીના આંક ક્રમશઃ ઉચ્ચારણ કરે અને લખી શકે છે.","પુછાયેલ પ્રશ્નનો પ્રતિભાવ આપી શકે છે. જેમકે How are you?, Excuse me, Thank you etc.","આપેલ શબ્દોના સમાન ઉચ્ચાર વાળા શબ્દો શોધી શકે  છે. (Rhyming words)","આપેલ ચિત્રનું મૌખિક વર્ણન તુટક શબ્દો વડે પણ કરી શકે છે.","આપેલ ચિત્રો કે વસ્તુઓના અંગ્રેજી નામ, શબ્દોનું ઉચ્ચારણ કરી શકે છે.","ક્રિયા સૂચક શબ્દો (Action words) સંભાળીને પ્રતિભાવ આપી શકે છે.","આપેલા ટૂંકા વાક્યોનું વિરામચિહ્નો સહિત અનુલેખન કરી શકે છે.","ચિત્રોને જોઈ આપેલ કોષ્ટક માંથી spellings શોધીને લખી શકે છે.","આપણા વ્યવસાયકારો વિશે જાણી કૌશમાં આપેલ શબ્દોને ચિત્રો સાથે જોડી કે લખી  શકે છે.","આપેલ કોયડામાં શબ્દોમાં  ખૂટતા અક્ષરો મૂકી શકે છે.","આપેલ ચિત્રો ફરતે શિક્ષાની સુચના અનુસાર નોધી શકે છે.","ચિત્રમાં કે આસપાસના પર્યાવરણમાં ઉપલબ્ધ પ્રાણીઓના નામ ઉચ્ચારી શકે છે.","વાર્તાને સંભાળીને તેના આધારે વાક્યોને ઘટના ક્રમમાં ગોઠવી શકે છે.","વસ્તુઓના નામ એક વચન અને બહુ વચનમાં સ્પષ્ટ રીતે ઓળખી શકે અને બોલી શકે છે.","Action Songs યોગ્ય હાવભાવ અને અભિનય સાથે  વ્યક્તિગત/સમુહમાં ગાય છે.","જુદા જુદા Action words નો ઉપયોગ કરી કાવ્યને પૂર્ણ કરી શકે છે.","આપેલ શબ્દોને શબ્દકોશમાં શોધી શકે છે અને તેને શબ્દકોશના ક્રમમાં ગોઠવી શકે છે.","જુદા જુદા Action words નો ઉપયોગ કરી ટૂંકા વાક્યો બનાવી શકે છે."]}]},"4":{"1":[{"id":"4_guj","sheet":"4 Guj","name":"ગુજરાતી","chapters":[{"title":"ખિસ્સામાં પહેલવાન? હા!","span":4},{"title":"તેને તે ઉગશે ?","span":4},{"title":"શંખલાની બહેન છીપલી","span":4},{"title":"સિંહ ઘુંઘવે બકરો ભાગે","span":4},{"title":"પવન ખીજાય તો ગોળ ઝપાટો","span":4}],"objectives":["કાવ્યાત્મક લખાણમાંથી વિગતો શોધે છે.","આપેલ ચિત્રનું અવલોકન કરીને તેના આધારે પ્રશ્નોત્તર કરી શકે છે.","પ્રાદેશિક ભાષાનો ઉપયોગ કરીને શ્રવણ, વાંચન કે ચિત્ર આધારિત વર્ણનો કરી શકે છે.","કાવ્યનું વ્યક્તિગત કે સામૂહિક રીતે લયતાલ સાથે ગાન કરી શકે છે.","વાક્ય રચનાના જુદા જુદા ભાગોને ઓળખાવી શકે છે.","આપેલા શબ્દોનો ઉપયોગ કરી અર્થપૂર્ણ વાક્યની રચના કરી શકે છે.","માહિતીલક્ષી લખાણમાંથી વિગતો વચ્ચેનો સંબંધ સમજે છે.","વાર્તા કે અન્ય લખાણને સમજીને તેમાંથી તર્કલક્ષી પ્રશ્નોના ઉત્તરો આપી શકે છે.","10 શબ્દો સુધીના સાદા વાક્યોનું શ્રુતલેખન કરી શકે છે.","આપેલ શબ્દ પરથી અન્ય અર્થપૂર્ણ શબ્દો બનાવી તેવા શબ્દોનો વાક્ય પ્રયોગ કરી શકે છે.","કાવ્યનો રસાસ્વાદ માણી તેના આધારે પ્રશ્નોના ઉત્તરો આપી શકે છે.","કાવ્ય કે વાર્તાને નાટ્ય સંવાદમાં રૂપાંતર કરી અભિનય રજૂ કરી શકે છે.","જૂથ કે જોડીમાં એક પરિચ્છેદ નું વાંચન કરી નવા શબ્દોના અર્થ સમજી શકે છે.","એક શબ્દના આધારે અન્ય શબ્દો બનાવી તેને શબ્દકોશના ક્રમમાં ગોઠવી શકે છે.","ટંગ ટ્વીસ્ટર (જભતોડ) શબ્દો કે વાક્ય બોલી શકે છે.","વ્યવહારિક વ્યાકરણનો બોલચાલની ભાષામાં ઉપયોગ કરી શકે છે.","વાક્યના શબ્દોના પ્રકારને ઓળખી શકે છે. જેમકે ક્રિયાપદ, કર્મ વગેરે","સમાનાર્થી શબ્દો શોધી વાક્ય પ્રયોગ કરે છે.","આપેલ શબ્દોના વિરુદ્ધાર્થી શબ્દો શોધી શકે છે.","આપેલ પરીચ્છેદ નું સુંદર અને સુવાચ્ય અક્ષરે અનુલેખન કરી શકે છે."]},{"id":"4_maths","sheet":"4 Maths","name":"ગણિત","chapters":[{"title":"ઈંટોની ઈમારત","span":3},{"title":"લાંબૂ અને ટુંકુ","span":2},{"title":"ભોપાલનો પ્રવાસ","span":2},{"title":"ટીક ટીક ટીક","span":5},{"title":"દુનિયા જોવાનો રસ્તો","span":3},{"title":"ભંગાર વેચનાર","span":3},{"title":"જગ અને મગ","span":2}],"objectives":["ઈટોના આકાર અને તેની ગોઠવણી ની પેટન જાણે","૧૦,૦૦૦ સુધીની સંખ્યાઓ ની સ્થાન કિંમત ને આધારે સંખ્યા વાંચે અને લખી શકે","સરવાળા બાદબાકી ગુણાકાર અને ભાગાકાર કરી શકે","અંતરના નાના-મોટા એકમ જાણે અને રૂપાંતર કરે","ઊંચાઈ સેમી મીટર ના સંદર્ભમાં સમજે અને રૂપાંતર કરે","બે અને ત્રણ અંકી સંખ્યાઓના એક અંક સાથે ગુણાકાર ભાગાકાર કરી શકે","ગુણાકાર ભાગાકાર ના આંતર સબન્ધોથી સમય અંતર રૂપિયા પૈસા ના વ્યવહારુ કોયડા ઉકેલે","ઘડિયાળનો સમયમાં છે તથા આપેલા સમય આધારિત કલાક કાંટો મિનિટ કાટો દોરે","સમયના સંદર્ભમાં દિવસ અઠવાડિયા અને વર્ષ વિશે સમજી","સમયના સંદર્ભમાં કેલેન્ડર સમજે","૧૨ કલાક અને ૨૪ કલાક ઘડિયાળનો સંબંધ શોધી શકે","રોજિંદા જીવનની આગળ પાછળ ઘટનાઓના સમયગાળા વિશે સમજે અને ક્રમ આપે","વસ્તુઓને બધી બાજુએથી જોતા કેવી દેખાશે તેના વિશે જાણે સમજે અને દોરે","નકશા આધારિત રસ્તાઓ સમજે","આસપાસ જોઇને કાચો નકશો દોરે","વાસ્તવિક જીવનની પરિસ્થિતિઓ સાથે જોડાયેલ રૂપિયા-પૈસાના ગુણાકાર અને ભાગાકાર કરી શકે","રૂપિયા પૈસા આધારિત વ્યવહાર ઉકેલી શકે છે","હજાર સુધી નોટ સિક્કાના સરવાળા કરે છે","વાસણોની ગુંજાશ મિલી અને લિટરમાં જાણે સમજે","ગુંજાશ આધારિત  વ્યવહારિક કોયડા ઉકેલે"]},{"id":"4_evs","sheet":"4 EVS","name":"પર્યાવરણ","chapters":[{"title":"રોજ નિશાળે જઈએ","span":3},{"title":"કાનથી કાન","span":1},{"title":"નંદુ સાથે એક દિવસ","span":1},{"title":"અમૃતાની વાર્તા","span":2},{"title":"અનીતા અને મધમાખી","span":2},{"title":"રિયાની મુસાફરી","span":1},{"title":"રિયાની ટ્રેન મોડી પડી","span":1},{"title":"રિયાની પંહોચી મામા ને ઘેર","span":1},{"title":"બદલાતા કુટુંબો","span":2},{"title":"કબડ્ડી ...કબડ્ડી ..","span":2},{"title":"વાડીમાં","span":2},{"title":"બદલાતો સમય","span":2}],"objectives":["વાહનવ્યવહારના વિવિધ સાધનો વિષે જાણે છે.","મેદાન ના વિવિધ પ્રકારો વિશે જાણે છે.","બાળ મજૂરી અને પ્રાણીમાત્ર પ્રત્યે તથા અપંગો પ્રત્યે સહાનુભૂતિ ધરાવેછે.","વિવિધ પ્રાણીઓના કાનના આકાર અને પ્રકાર વિશે જાણે છે.","હાથી વગેરે પ્રાણીઓમાં રહેલ સમૂહભાવના વિશે જાણેછે.","પર્યાવરણના પ્રાકૃતિક તત્વો પ્રત્યે પ્રેમભાવ કેળવે છે.","વિવિધ પ્રકારના વૃક્ષો ,પશુઓ ,પક્ષીઓ વિશે જાણે છે.","મધમાખી ,કીડી જેવા જીવજંતુઓના વર્તન વ્યવહાર ને સમજે છે.","ચલણી નાણાં ને ઓળખી ને ઉપયોગ કરતાં શીખે છે.","અવલોકન અને અનુભવ ના આધારે મૌખિક અભિપ્રાય આપે છે.","પ્રવાસ પર્યટન ના અનુભવ લખી ને વ્યક્ત કરે છે.","ટ્રેન ,બસ વગેરેના સમય પત્રક વાંચી ને સમજે છે.","કુટુંબ વ્યવસ્થા વિશે જાણે છે.","કુટુંબ માં થતાં ફેરફાર વિશે સમજે છે.","કબડ્ડી જેવી રમતો ખેલદિલી થી રમે છે.","રમતવીરોના સંઘર્ષ અને સફળતા વિશે જાણે છે.","ફૂલોને તેના રંગરૂપ થી ઓળખે છે.","ફૂલોના વિવિધ ઉપયોગ વિશે જાણે છે.","મકાન વગેરે ના બાંધકામ ની પ્રક્રિયા વિશે જાણે છે.","નકશામાં જિલ્લા અને તાલુકા ઓળખી દર્શાવે છે."]},{"id":"4_eng","sheet":"4 Eng","name":"અંગ્રેજી","chapters":[{"title":"1. Let's Celebrate","span":4},{"title":"2. Aniimals - Our Faithful Friends","span":4},{"title":"3. My Actions","span":4},{"title":"4. I Love My Family","span":4},{"title":"5. I Can","span":4}],"objectives":["Rhyming words, ખૂટતા અક્ષરો મૂકી મૂકી શબ્દ લખી શકે છે.","આપેલ શબ્દોને Alphabet ના ક્રમમાં ગોઠવી શકે છે.","કાવ્યને સાંભળી તેનો આનંદ મેળવી શકે છે અને ગઈ શકે છે.","ઉદાહરણ મુજબ આપેલ શબ્દોનો ઉપયોગ કરી વાક્ય બનાવી શકે છે.","શબ્દોને અનુરૂપ ચિત્ર સાથે જોડી  શકશે","એકવચનના શબ્દો પરથી બહુવચનના શબ્દો બનાવતા શીખે.","This  નો ઉપયોગ કરી વાક્ય બનાવી શકે છે.","This is અને These are નો ઉપયોગ કરતા શીખે.","Action words (ક્રિયા વાચક) શબ્દો ને ઓળખે અને તે મુજબ કરે છે.","રંગોના નામ પ્રમાણે ચિત્રોમાં યોગ્ય રીતે રંગ પુરાની કરી શકે છે.","વાર્તાને સાંભળી તેના આધારે વાક્યને  ખરા કે ખોટા (True/False) કરી શકે છે.","ફકરાનું સુંદર અને સુવાચ્ય અક્ષરે અનુલેખન કરી શકે છે.","કુટુંબના સભ્યોના સંબંધને અંગ્રેજીના શબ્દોમાં જાણે.","વાર્તા પરથી સારી કે ખરાબ બાબતને ઓળખી શકે છે.","વસ્તુના સ્થાને In. On. Under, Behind, Over શબ્દને આધારે દર્શાવી શકે છે.","પોતાના વિશે ટૂંકમાં પરિચય આપી શકે છે.","Can શબ્દ વિશે મહાવરો કરી તેના ઉપયોગ વિશે જાણે.","બીલ કે રીસીપ્ટનો અભ્યાસ કરી તેના પ્રશ્નોના જવાબ આપી શકે છે.","વ્યવસાયકારોને ઓળખી તમના નામ જણાવી શકે છે.","સાદા વાકયોનું અનુલેખન કરી શકશે ."]}],"2":[{"id":"4_guj_2","sheet":"4 Guj (2)","name":"ગુજરાતી","chapters":[{"title":"ભાઈબંધ મારો બોલ્યો કુહૂ","span":4},{"title":"ખોટો જાદુ ખોટો બાવો?","span":3},{"title":"ટામેટાની દળી રમે દાદા દાદી","span":4},{"title":"કમળજળ કમળજળ કમળજળ કમળજળ","span":5},{"title":"રંગે સંગે કામ કરો, ફરી એક લટાર","span":4}],"objectives":["વાક્ય સંરચનાના જુદા જુદા પાસા ઓળખાવે અને તેમનો ઉપયોગ કરે છે.","નામ ઓળખાવ્યા વિના વ્યાકરણના ઘટકો ઓળખે અને પ્રયોજે છે.","નવા શબ્દોના અર્થની ધારણા કરે છે.","માહિતીલક્ષી લખાણમાંથી વિગતો શોધી શકે છે.","જોડાક્ષરોનું શ્રાવણ, વાંચન અને લેખન સ્પષ્ટ રીતે કરે છે.","સમાનાર્થી તેમજ વિરુદ્ધાર્થી શબ્દ શોધે અને ઓળખાવે છે.","ભાવાત્મક વલણ દર્શાવે છે.","શબ્દનો રૂપાંતર કરી અન્ય શબ્દ બનાવે છે.","વાર્તા, કાવ્ય, ગીત સાંભળી/ વાંચી તેના અંશોનું લેખન કરે છે.","વર્તમાન, ભૂત અને ભવિષ્ય સૂચક વાક્ય ઓળખાવે અને પરિસ્થિતિ મુજબ ઉપયોગ કરે છે.","લિંગ ઓળખાવી લિંગ અને વચન અનુસાર વાક્ય બનાવી શકે છે.","ક્રિયાપદ અને વિશેષણ ઓળખાવી વાક્ય બનાવી શકે છે.","અભિનય સાથે કાવ્યા ગાન કરી શકે છે.","સંયોજકો (પણ, છતાં, પરંતુ, તેથી, અથવા, કેમ કે વગેરે) નો વાક્યમાં પ્રયોગ કરી શકે છે.","ચિત્રાનુ વર્ણન 7-8 વાક્યો માં લખી શકે છે.","આપેલ ઘટના કે પ્રસંગની તે પછીની ઘટના કે પ્રસંગની ધારણા કરી શકે છે.","લાયાત્મક કાવ્ય ગાન કરે છે.","ગદ્ય અને પદ્ય લખાણમાંથી વિગતો શોધે છે.","મનો શારીરિક કેળવણી ની રમતો રમે છે.","શબ્દો હાવ ભાવ કે સંકેતો દ્વારા ભાવાત્મક પ્રતિભાવ આપે છે."]},{"id":"4_maths_2","sheet":"4 Maths (2)","name":"ગણિત","chapters":[{"title":"ગાડુ અને પૈડા","span":3},{"title":"અડધુ અને પા","span":3},{"title":"પેટર્નની રમત","span":2},{"title":"ઘડિયા અને ભાગાકાર","span":2},{"title":"કેટલુ ભારે કેટલુ હલકુ","span":3},{"title":"ખેતર અને વાડ","span":3},{"title":"સ્માર્ટ ચાર્ટ","span":2},{"title":"વ્યવહારુ ગણિત","span":2}],"objectives":["વર્તુળનું કેન્દ્ર ત્રિજ્યા અને વ્યાસ વિશે સમજે છે","વર્તુળ આધારે ડિઝાઈન  દોરે","આસપાસ જોવા મળતી વર્તુળાકાર વસ્તુઓ જાણે","આકારો વસ્તુઓના ૧/૨,૧/૪ અને ૩/૪ ભાગ સમજે","ભાગ આધારિત વ્યવહારુ કોયડા ઉકેલે","રુપિયા પૈસા વજન ના ભાગ આધારિત કોયડા","આજુબાજુમાં દેખાતી પેટન સમજી અને આગળ વધારે","વિવિધ આકારો ની સંખ્યાત્મક પેટન તેમજ મુળાક્ષરો ની પેટન સમજે","ઘડિયા સમજે અને બનાવે","ઘડિયા અને ભાગાકાર આધારિત વ્યવહારુ કોયડા ઉકેલે","વજન ના નાના મોટા એકમો સમજે અને રૂપાંતર કરે","સાદા ત્રાજવાની મદદથી હલકી ભારે વસ્તુઓ નક્કી કરે","વજન અને રૂપિયા પૈસા ના આંતરસબંધો ધરાવતા વ્યવહારુ કોયડ ઉકેલે","સાદી ભૌમિતિક આકૃતિઓ ની પરિમિત શોધી શકે","ક્ષેત્રફળ નો ખ્યાલ સમજે","પરિમિતિ અને ક્ષેત્રફળ આધારિત સાદા કોયડા ઉકેલે","સંગ્રહિત માહિતી નું અર્થઘટન કરે","માહિતી નું કોષ્ટક બનાવે અને આલેખમાં દર્શાવી શકે","સરવાળા - બાદબાકીને લગતા વ્યવહારુ કોયડા ઉકેલી શકે.","ગુણાકાર - ભાગાકારને લગતા વ્યવહારુ કોયડા ઉકેલી શકે."]},{"id":"4_evs_2","sheet":"4 EVS (2)","name":"પર્યાવરણ","chapters":[{"title":"નદીની સફર","span":3},{"title":"બજારથી ઘર સુઘી","span":1},{"title":"કામનો મહિનો","span":2},{"title":"તેજલ અમદાવાદમાં","span":1},{"title":"ગામ ગામનાં પાણી","span":2},{"title":"સાથે જમીએ","span":1},{"title":"ખોરાક અને મજા","span":1},{"title":"૫ટોળા","span":2},{"title":"દેશ ૫રદેશ","span":2},{"title":"મસાલેદાર કોયડા","span":2},{"title":"મારો જીલ્લો","span":3}],"objectives":["આસપાસ જોવા મળતી વનસ્પતિના મૂળ, ફૂલ અને ફળોના સદા લક્ષણોને ઓળખે છે.","રોજીંદા જીવનમાં (ખેતી, બાંધકામ, કલા, હસ્તકલા વગરે) કૌશલ્યોનું વર્ણન કરે છે.","દૈનિક જરૂરિયાતો જેવી કે ખોરાક, પાણી, કપડાનાં ઉત્પાદન અને પ્રાપ્ત કરવાની પ્રક્રિયા સમજે.","ખોરાક, પાણી, કપડાં જેવી મૂળભૂત જરૂરિયાતોના ઉત્પાદન અને વિસ્તરણની પ્રક્રિયા સમજે.","પક્ષીઓ અને પ્રાણીઓમાં રહેલી વિવિધતાઓને ઓળખે છે.","મોટા કે નાના સમુહમાં રહેતા પ્રાણીઓમાં રહેલ ફેરફારોને સમજે.","વિસ્તૃત બનતા કુટુંબના સભ્યો સાથે પોતાના અને સભ્યો સાથેના પરસ્પરના સબંધોને ઓળખે છે.","મૂળભૂત જરૂરિયાત જેવી કે ખોરાક, પાણી કપડાં મેળવવાની જગ્યાઓ વિષે જાણકારી પ્રાપ્ત કરે.","પ્રમાણિત અને બિનપ્રમાણિત એકમોની ચકાસણી કરે.","જોયેલી અને અનુભવેલ (શાળા/પરિવાર/ ફળિયા) બાબતોને સમજાવે છે.","પોતાના મુલાકાત લીધેલ સ્થળો અંગે અવલોકનો અને અનુભવોને આધારે યોગ્ય નોંધ લખે છે.","વારસાગત મળેલ વિવિધ કૌશલ્યો જેવા કે ખેતી,બાંધકામ,કલા અને હસ્તઉદ્યોગ વગેરેની દૈનિક જીવનમાં ભૂમિકા વર્ણવે છે.","લુપ્ત થતી જતી હસ્તકારીગરીને કાયમ રાખવા કરવા પડતા સંઘર્ષો અને તેનાં કારીગરોની મનોદશા સમજે.","પોતાના અવલાકનો,અનુભવો,વસ્તુ અંગેની માહિતિ, પ્રવૃત્તિઓ, મહત્વની ઘટનાઓ, મુલાકાત લીધેલ સ્થળો અલગ રીતે નોંધશે.","ભારત દેશના લોકો,પહેરવેશ,વાહનવ્યવહાર,મકાનો, આબોહવાની અન્ય દેશો સાથેની સમાનતા અને ભિન્નતા વિશે","પાતાની આસપાસમાં ઉગતા વૃક્ષો ,ફૂલો ,અને ફળોને તેના આકાર,રંગ,સુગંધ જેવા લક્ષણોને આધારે ઓળખશે.","અવલોકનક્ષમ લક્ષણોના આધારે પ્રાણીઓ,પક્ષીઓ,છોડ,પદાર્થો વગેરેનાં જૂથ પાડે અને પર્યાવરણનું જતન કરવા પ્રેરાય.","ગુજરાત રાજયનાં જિલ્લાઓનાં નામ જાણે.","પોતાનાં જિલ્લાનાં તાલુકાઓની માહિતિ મેળવે, તેના વિશેની ભૌગોલિક બાબતોનું જ્ઞાન મેળવે.","સકતા,વસ્તુઓનુ સ્થાન,શાળા અને આસપાસના વિસ્તારનાં નકશા વગેરેનો ઉપયોગ કરીને માર્ગદર્શન આ૫શે."]},{"id":"4_hindi_2","sheet":"4 Hindi (2)","name":"હિન્દી","chapters":[{"title":"नई राह","span":3},{"title":"बढ़ते कदम","span":3},{"title":"गिनती १ से २०","span":3},{"title":"अपने बारे में","span":2},{"title":"धम्मक धम्मक आता हाथी","span":3},{"title":"टपका का डर","span":3},{"title":"झूला","span":1},{"title":"चतुर चूहा","span":2}],"objectives":["हिंदी के लिपि संकेत को समझते हैं।","वर्णों का शुद्ध उच्चारण एवं लेखन करते हैं।","सामान्य शब्दों को सजिक रूप से लिख सकते है।","मातृभाषा तथा हिंदी की वर्ण ध्वनियों के बीच का अंतर समझते हैं।","शब्द और सरल वाक्य का शुद्ध रूप से उच्चारण एवं लेखन करते हैं।","कौन, क्यों, कब और कहाँ वाले प्रश्नों को समझते हैं।","1 से 20 तक के अंकों को सुनकर पढ़कर समझते हैं।","1 से 20 तक की गिनती अंकों में लेखन करते हैं।","1 से 20 तक की गिनती शब्दों में लेखन करते हैं।","परिचित परिस्थितियों में सामान्य सूचनाओं को पढ़कर समझते हैं।","परिचित सरल गीत का सामूहिक दान करते हैं।","चित्र का वर्णन करते हैं।","श्रव्य या वाक्य सामग्री में से अंतर्निहित मूल्य विकसित करते हैं।","परीक्षित विषय पर चार  पांच वाक्य बोलते हैं।","सरल शब्दों का वाक्य में प्रयोग करते हैं।","परिचित गद्य और पद्य सुनकर समझते हैं।","वाक्यों का विरामचिह्नो के साथ अनुलेखन करते है।","समानार्थी विरुद्धार्थी शब्दों का वाक्य में प्रयोग करते हैं।","सूचना अनुसार अभिनय करते हैं।","चित्र के आधार पर कहानी का वर्णन करते हैं।"]},{"id":"4_eng_2","sheet":"4 Eng (2)","name":"અંગ્રેજી","chapters":[{"title":"6. The Sky is Falling","span":4},{"title":"7. Did it Yesterday, Do it Today","span":4},{"title":"8. My Moods, My Feellings","span":4},{"title":"9. Our Words","span":4},{"title":"10. Safety First","span":4}],"objectives":["Action Songs યોગ્ય હાવ ભાવ અને અભિનય સાથે ગાય છે.","વિવિધ રમતો ભાષા રમતો અંગેની સૂચનાઓ અંગ્રેજીમાં સાંભળે છે અને અનુસરે છે.","યોગ્ય વિરામચિહ્નોનો ઉપયોગ કરી સાદા અંગ્રેજી વાક્યોનું અનુલેખન કરે છે.","ભૂતકાળની ક્રિયાઓનું વર્ણન કરે છે ઉદાહરણ. : Yesterday was Sunday.","વાર્તા કાવ્ય સાંભળીને અને વાંચીને સમજે છે અને પ્રશ્નોના જવાબ આપી શકે છે.","વસ્તુના કદ આકાર રંગ સંખ્યા અને વજન વિશે ચાર થી પાંચ શબ્દો જણાવે છે.","આપેલ લખાણ સમજપૂર્વક વાંચે છે અને લખાણની વિગતો સમજે છે.","પોતાના પરિચય ક્ષેત્રના શબ્દો શબ્દકોશમાંથી શોધે છે.","આપેલ શબ્દોના સમાન ઉચ્ચાર વાળા શબ્દો શોધી શકે છે.","પોતાના માતા પિતા ભાઈ બહેન અને મિત્રોનો સામાન્ય પરિચય આપે છે.","In, Into, On, Under શબ્દોનો ઉપયોગ કરી વસ્તુના સ્થાનને દર્શાવી શકે છે.","વિરામચિન્હનો ઉપયોગ કરી સાદા અંગ્રેજી વાક્યોનું અનુલેખન કરે છે.","આશરે 300 જેટલા લોન વર્ડ્સ જાણે અને તેનો ઉપયોગ શીખે.","શબ્દકોશ માંથી શબ્દો શોધી Alphabets ના ક્રમમાં ગોઠવી શકે છે..","શબ્દોનો ઉપયોગ કરીને ટૂંકા સાદા વાક્યો લખે છે.","And', 'But', 'Or' નો ઉપયોગ કરીને શબ્દો કે વાક્યોને જોડે છે.","101 થી 10000 સુધીની સંખ્યાને અંગ્રેજી અંકોમાં વાંચે અને લખે છે. તથા વ્યવહારમાં ઉપયોગ કરે છે.","ચિત્રમાં રહેલા તફાવત શોધી શકે છે.","પોતાનો સામાન્ય પરિચય આપી શકે છે.","મોબાઇલમાં SMS લખી કે અન્ય વિગતો શોધી શકે છે."]}]},"5":{"1":[{"id":"5_guj","sheet":"5 Guj","name":"ગુજરાતી","chapters":[{"title":"મજા તો : માળીયામાં, કતારીયામાં","span":4},{"title":"બે વરસાદને પાંચ પીપર","span":4},{"title":"સવારે સળવળ","span":4},{"title":"તડકો અધમણ ડાંગર ઝલમલ","span":4},{"title":"ધોયો અને ખાધો","span":4}],"objectives":["જોડાક્ષરોનું શ્રવણ, વાંચન અને લેખન સ્પષ્ટ રીતે કરે છે.","વાક્યો અને પરીચ્છેદનું શ્રુત લેખન કરી શકે છે.","લેખન માટેની પાયાની જરૂરિયાત શબ્દ અને વાક્યોનું સંકેતીકરણ કરી શકે છે.","જરૂરી વિગતો શોધે છે.","વિગતો વચ્ચેનો સબંધ નિશ્ચિત કરી શકે છે.","માહિતી સાંભળી તેના પ્રશ્નોના ઉત્તર આપી શકે છે.","કાવ્યનું ભાવવાહી પઠન કરે અને ગાન કરી શકશે","સાદી અને જાણીતી બાબતો વિશે ખચકાયા વિના સહજ રીતે બોલી શકશે","જિજ્ઞાસા પ્રશ્નો અને તેના જવાબ આપી તેમજ લખી શકશે","યોગ્ય મરોડ સાથે બે શબ્દો વચ્ચે યોગ્ય અંતર રાખી વિરામ ચિન્હો અનુલેખન કરી શકશે","અધુરી કાવ્યપંક્તિ પૂર્ણ કરશે તથા પત્ર અને મુદ્દા પરથી વાર્તા લેખન કરી શકશે","સ્થાનિક બોલી અને ભાષાના શબ્દ નો માન્ય ભાષામાં અર્થ શોધી શબ્દકોશનો ઉપયોગ કરી શકશે","સંકેત ના બોર્ડ સમય પત્ર સમાચાર પત્રો સામયિકોનું સમજપૂર્વક વાંચન કરશે અને ઉપયોગ કરી શકશે","વિરામ ચિન્હો લિંગ વચન ક્રિયાપદ વિશેષણ નો સમજીને ઉપયોગ કરે છે","સાદા અને સંયુક્ત વાક્યો તથા ક્રીયાપદોને ઓળખે છે.","વિધાન વાક્ય, પ્રશ્ન વાક્ય, ઉદ્ગાર વાક્ય, ને ઓળખે છે અને ઉપયોગ કરી લખી શકે છે.","સર્વનામ અને વિશેષણ ને ઓળખે છે અને તેનો ઉપયોગ કરી શકે છે.","આરોહ અવરોહ સાથે વાર્તા રજુ કરે છે.","કાવ્ય પંક્તિઓ પુરણ કરે છે.","ચિત્રનું વર્ણન સાત-આઠ વાક્યમાં લખી શકે છે."]},{"id":"5_maths","sheet":"5 Maths","name":"ગણિત","chapters":[{"title":"રાષ્ટ્રીય ફળ કેરી","span":3},{"title":"આકાર અને ખૂણા","span":3},{"title":"કેટલા ચોરસ","span":3},{"title":"ભાગ અને પૂર્ણ","span":4},{"title":"તે સરખું દેખાય છે","span":3},{"title":"હું મારો ગુણક હું તારો અવયવ","span":2},{"title":"તમે પેટર્ન જોઈ શકો છો?","span":2}],"objectives":["દસ કરોડ સુધીની સંખ્યા ઓ જાણે છે","કેરી આધારિત વિવિધ ભાત ચિત્રો આકાર છે અપૂર્ણાકો વિશે સમજ મેળવે","કોયડા ઉકેલ અને વાહનોને ગતિ અંતર સમયના આંતર સંબંધો સમજે","બંધ અને ખુલ્લા આકારો વિષે સમજે છે","ખૂણા ના વિવિધ પ્રકારો વર્ગીકરણ કરે અને દોરે","ઘડિયા નો સમય તથા બે કાંટા વચ્ચે બનતા ખૂણા વિશેષ સમજે અને દોરી શકે","ભાત ચિત્રો ને આધારે પેટન ની ગણતરી કરી ચોક્કસ આકાર બનાવે","પરિમિતિ સમજી શકે છે અને તેના આધારિત કોયડા ઉકેલે","ક્ષેત્રફળ વિશે સમજે છે અને ગ્રાફ પેપર ની મદદથી શેત્રફળ શોધો","આકારો અને તેના વિવિધ ભાગો વિશે સમજે","આપેલ અપૂર્ણાંકોને ઓળખે અને એના સમ અપૂર્ણાંક બનાવે","દશાંશ અપૂર્ણાંક માં રૂપાંતર કરે","દશાંશ અપૂર્ણાંક આધારિત કોયડા ઉકેલ","આકારો કે વસ્તુઓની પ્રતિબિંબની સમિતિ વિશે જાણે અને સમજે","વિવિધ દ્વિપરિમાણીય આકારો ને તેમના પરિભ્રમણથી ઓળખે","પેટન ના નિયમાનુસાર દાખલા ગણતરી કરી શકે","સંખ્યાના અવયવ અને અવયવી વિશે સમજે છે","તેમના આધારિત કોડા ઉકેલે છે અને તેમની વચ્ચે નો ભેદ તારવી શકે છે","વિવિધ ચિત્રાત્મક નું પરિભ્રમણ સમજે અને ફેરવે છે","વિવિધ સંખ્યાત્મક આકારાત્મક પેટર્ન સમજે અને આગળ વધારે"]},{"id":"5_evs","sheet":"5 EVS","name":"પર્યાવરણ","chapters":[{"title":"મજાની ઇન્દ્રિયો","span":2},{"title":"સાપ અને મદારી","span":1},{"title":"સ્વાદથી પાચન સુધી","span":1},{"title":"કેરીઓ બારેમાસ","span":2},{"title":"બીજ બીજ બીજ","span":2},{"title":"જળ એ જીવન","span":2},{"title":"પાણી સાથેના પ્રયોગો","span":3},{"title":"મચ્છર અને રોગો","span":1},{"title":"ચઢીએ ઊંચા ચઢાણ","span":2},{"title":"દીવાલોની કહાણી","span":2},{"title":"સુનીતા અવકાશમાં","span":2}],"objectives":["પ્રાણીઓની વિશિષ્ટ શક્તિઓ અને અસામાન્ય લક્ષણો તેમજ પ્રકાર, ધ્વનિ અને ખોરાક પ્રત્યેના પ્રતિચારોને વર્ણવે છે.","સ્થાનિક પર્યાવરણમાં ઉપલબ્ધ બિન ઉપયોગી સામગ્રીનો ઉપયોગ કરીને પોસ્ટર ડિઝાઇન કે મોડેલ્સ બનાવી તેનો ઉપયોગ કરે છે.","પ્રાણીઓ વનસ્પતિઓ અને મનુષ્યના પરસ્પર અવલંબન સંબંધો વર્ણવે છે.","સ્વચ્છતા, સ્વાસ્થ્ય અને કચરાના વ્યવસ્થાન પણ વિશે જાણે છે અને આપત્તિ વ્યવસ્થાપન વિશે વર્ણવે છે.","રોજિંદા જીવનની મૂળભૂત જરૂરિયાતો મેળવવાની પ્રક્રિયા અને તેમાં ટેકનોલોજીના ઉપયોગને સમજાવે છે.","સાધનોને જાળવણી બચાવ માટેના ઉપાયો સૂચવે છે તથા વંચિતો પ્રત્યે સંવેદનશીલતા દર્શાવે છે.","વનસ્પતિ અને મનુષ્યના પરસ્પર અવલંબન સંબંધોને વર્ણવે છે.","આકાર સ્વાદ રંગ રચના ધ્વનિ વગેરે ગુણધર્મોને આધારે પદાર્થ કે સામગ્રીનું વર્ગીકરણ કરે છે.","રોજિંદા જીવનમાં પાણીના મહત્વ વિશે અને તેના ઉપયોગ વિશે જાણકારી મેળવે છે.","પાણીના વ્યયના ઉપાયો વિશે સમજે છે.","રોજિંદા જીવનમાં વિવિધ સંસ્થાઓની ભૂમિકા અને કાર્યો સમજાવે છે.","પ્રમાણભૂત એકમો દ્વારા પાણીનું માપન કરે છે અને તેને શુદ્ધતા ચકાસવા પ્રયોગ કરે છે.","પાણીને પ્રદૂષિત કરનારા તથ્ય વિશે જાણકારી મેળવી તેના ઉપાયો સમજાવે છે.","મચ્છરો થી થતા રોગોની જાણકારી મેળવી તેનાથી બચવાના ઉપાયો વિશે જાણકારી મેળવે છે.","ભૂમિ પ્રદેશો આબોહવા સંસાધનો અને સાંસ્કૃતિક જીવન વચ્ચે જોડાણ સાથે છે.","આસપાસના કે મુલાકાત લીધેલ સ્થળોના નકશા બનાવે છે તે વિશે જોડકણા કવિતાઓ કે સૂત્રો લખે છે.","સિક્કાઓ ચિત્રો સ્મારકો સંગ્રહાલયો વગેરેની મુલાકાત તેમજ વડીલો સાથેના સંવાદ દ્વારા પરંપરામાં આવેલ પરિવર્તન નું અનુમાન કરે છે.","નકશામાં દર્શાવેલ ચિન્હ દિશાઓ વસ્તુઓની સ્થિતિ કે દર્શાવેલ સ્થળની મુલાકાત લીધેલ સ્થળને નકશામાં ઓળખે છે.","અવકાશી જથ્થો અને સમય અંગે સાદા પ્રમાણભૂત એકમો દ્વારા અંદાજ કાઢે છે.","અવલોકનો અનુભવ અને માહિતીની વ્યવસ્થિત નોંધ કરે છે અને તેના આધારે અનુમાન કરે છે."]},{"id":"5_hindi","sheet":"5 Hindi","name":"હિન્દી","chapters":[{"title":"१. यातायात","span":4},{"title":"२. गिनती","span":2},{"title":"३. नन्हा मुन्ना रही हु..","span":3},{"title":"४. सोच अपनी अपनी","span":3},{"title":"५. चिडयाघर की सैर","span":3},{"title":"६. हंसी का पिटारा","span":3},{"title":"७. खाना खजाना","span":2}],"objectives":["परिचित शब्दसरल वाक्य, बातचीत सुनकर एवं पढ़कर समझ सकेंगे।","सरल प्रश्नों के लिखित उत्तर देते है।","क्या', 'कौन', 'क्यों', 'कब' और 'कैसे' वाले प्रश्नं को सुनकर और पढ़कर समझते हैं।","छपी हुई सामग्री पढ़ाकर समझते हैं ।","21 से 50 तक की गिनती सुनकर और पढ़कर समझते हैं।","शब्दों में और अंको में २१ से ५० तक की गिनती का उच्चारण एवं लेखन करते हैं।","गीत, कविता सुनकर और पढ़कर समझते है।","व्यक्तिगत और सामूहिक रूप से काव्यगान कर सकेंगे।","समानार्थी एवं विरुद्धार्थी शब्दों का वाक्य में प्रगोग करते हैं।","क्या', 'कौन', 'क्यों', 'कब' और 'कैसे' वाले प्रश्नं का लिखित उत्तर देते हैं।","परिचित विषय पर साहजिक रूप से लिखते है।","चित्र के आधार पर लिखते है।","सरल वाक्य बातचीत, संवाद के आधार पर समझते है।","शबदकोश के क्रम के बार में जानते है।","संयुक्ताक्षरयुक्त शब्दों का शुध्ध रूप से उच्चारण करते एवं लिखते है।","गीत, सरल कविता, पहेलियाँ, चुटकुले सुनकर समझते है।","परिचित विषय या चित्र के आधार पर पाछे गए प्रश्नों के मौखिक उत्तर देते है।","समानार्थी एवं विरुद्धार्थी शब्दों का वाक्य में प्रगोग करते हैं।","कहावतो का वाक्य में प्रयोग करते है।","वचन को समझकर वक्यामे प्रयोग करते है।"]},{"id":"5_eng","sheet":"5 Eng","name":"અંગ્રેજી","chapters":[{"title":"1. Smile Please","span":4},{"title":"2. Helping Hands","span":4},{"title":"3. Nature Gods Gift","span":4},{"title":"4. Animal The Living Wonders","span":4},{"title":"5. A Beatiful Bond","span":4}],"objectives":["Rhymes, Action Songs, Poems, Prayers યોગ્ય હાવ ભાવ અને અભિનય સાથે ગાય છે.","લોનવડ સહિત આશરે 500 જેટલા શબ્દો જાણે છે, ઓળખે છે અને લેખનમાં તેનો ઉપયોગ કરે છે.","પ્રાસ વાળા શબ્દો વાંચીને ઓળખે છે તેની જોડી બનાવે છે. જેમ કે Bat, Cat, Rat, But, Cut વગેરે...","before, after, behind, near, between વગેરે જેવા શબ્દોનો ઉપયોગ કરી વસ્તુઓનો નિર્દેશ કરે છે.","વાર્તા, કવિતા, પરિચ્છેદ અને વિવિધ પ્રકારની સામગ્રી ચાર્ટ વગેરેનું વાંચન કરી અર્થગ્રહણ કરે છે.","યોગ્ય વિકલ્પો વડે આપેલ સંવાદ પૂર્ણ કરે છે.","વિરામચિનો નો ઉપયોગ કરી સાદા અંગ્રેજી વાક્યોનું અનુલેખન કરી શકે છે.","શબ્દકોશ નો ઉપયોગ કરી શબ્દ વિશેની માહિતી મેળવે છે અને તેનો વાક્યમાં પ્રયોગ કરે છે.","મુદ્દાને આધારે ચિત્રનું મૌખિક કે લેખિત વર્ણન કરે છે.","ભવિષ્યની ક્રિયાઓનું વર્ણન કરે છે. દા.ત. Tomorrow will be holiday.","પરિચિત પરિસ્થિતિ પ્રમાણે ટૂંકી અને સરળ સૂચનાઓ સાંભળે છે અને તેનો પ્રતિભાવ આપે છે.","સાદા અંગ્રેજી વાક્યોનું શ્રુતલેખન કરી શકે છે.","વાક્યને અનુરૂપ ચિત્ર સાથે જોડી શકે છે.","વસ્તુના કદ આકાર રંગ સંખ્યા અને વજન વિશે ચાર પાંચ વાક્યમાં જણાવે છે.","Wh પ્રકારના પ્રશ્નો ના લેખિતમાં કે મૌખિક રીતે જવાબ આપી શકે છે.","જુદા જુદા પ્રકારના સર્વનામો વિશે જાણકારી મેળવી તેનો ઉપયોગ કરે છે.","અંગ્રેજી અંકોને વાંચે અને લખે છે તેમ જ વ્યવહારમાં તેનો ઉપયોગ કરે છે.","પોતાના માતા પિતા, ભાઈ બહેન, મિત્રો, પ્રવાસ, અનુભવ વગેરે વિશે ચારથી પાંચ વાક્યોમાં મૌખિક અથવા લેખિતમાં જણાવે છે.","સ્થાનિક પર્યાવરણમાં ઉપલબ્ધ લખાણ પોસ્ટર ચાર્ટ સૂચના વગેરે વાંચન કરી શકે છે.","વાક્યમાંથી ક્રિયાપદ શોધી શકે છે."]}],"2":[{"id":"5_guj_2","sheet":"5 Guj (2)","name":"ગુજરાતી","chapters":[{"title":"અખિયોં કે ડિબિયા મે ચાંદો, સુરજ, પહાડ","span":4},{"title":"ઢેબરાંનો ન્યાય","span":4},{"title":"લીલાછમ ખેતરનો રખેવાળ","span":4},{"title":"મારે પણ આવો ભાઈ હોય!","span":4},{"title":"ડુંગરો ભેરુ","span":4}],"objectives":["ગદ્ય અને પદ્ય સામગ્રીમાંથી વિગતો શોધે છે.","વાર્તા, કાવ્ય, ગીત સાંભળી /વાંચી તેના અંશોનું લેખન કરે છે.","સામગ્રીને લગતી રજૂઆત કરવા માટે સ્થાનિક ભાષાનો ઉપયોગ કરે છે.","ક્રિયા વિશેષણ ને ઓળખે છે અને ઉપયોગ કરે છે.","વાર્તા પરથી પૂછાયેલા મૌખિક પ્રશ્નોના જવાબ આપે અને પાત્રો ભજવી શકે છે.","આપેલા શબ્દોનો ઉપયોગ કરી અર્થપૂર્ણ વાક્યની રચના કરે છે.","સંયોજકોનો યોગ્ય અયોગ્ય ઉપયોગ ઓળખાવે અને વાક્યમાં પ્રયોજે.","ઘટના/ પ્રસંગ/ વાર્તા કે સંવાદની પછીની ઘટના/ પ્રસંગ/ વાર્તા કે સંવાદનું અનુમાન કરી શકે છે.","આપેલા શબ્દો કે શબ્દ સમૂહને આધારે સંવાદ કે પરિચ્છેદની રચના કરી શકે છે.","આપેલ વાક્યો માંથી ભાષાકીય ક્ષતિઓ શોધી સુધારો કરી શકે છે.","પારિભાષિક શબ્દોના અર્થ સંદર્ભના આધારે ઓળખે છે અને તારવે છે.","ભાવાત્મક અભિવ્યક્તિ માટે યોગ્ય શબ્દ અને વિવિધ વાક્ય રચનાઓ પ્રયોજે છે.","આપેલ ગદ્ય અને પદ્ય સામગ્રીમાંથી વિગતો તારવી પ્રશ્નોના જવાબ આપી શકે છે.","આરોહ અવરોહ અને લયતાલ સાથે કાવ્યનું વ્યક્તિગત કે સામૂહિક ગાન કરી શકે છે.","પોતાના અનુભવો સાથે ભાવાત્મક ઘટનાનો પાત્રોનું અનુસંધાન કરે છે.","શારીરિક કેળવણીની વ્યક્તિગત અને સામૂહિક રમતો રમે છે.","આપેલ ફકરા કે કાવ્ય પંક્તિઓને આધારે પ્રશ્નોના લેખિત જવાબ આપી શકે છે.","ચિત્ર નું વર્ણન 7-8 વાક્યોમાં લખી શકે છે.","શબ્દ પરિવર્તન કરી વાક્ય રચના કરી શકે છે.","ભાષામાં ઉપયોગી એવા ભાવત્મક સંકેતો ઓળખે છે."]},{"id":"5_maths_2","sheet":"5 Maths (2)","name":"ગણિત","chapters":[{"title":"નકશા આલેખન","span":2},{"title":"ખોખા અને રેખા ચિત્ર","span":3},{"title":"દસમા અને સોમો ભાગ","span":3},{"title":"ક્ષેત્રફળ અને પરિમિતિ","span":3},{"title":"સ્માર્ટ chats","span":3},{"title":"ગુણાકાર અને ભાગાકાર ની રીતો","span":3},{"title":"કેટલું મોટું કેટલું ભારે","span":3}],"objectives":["વિવિધ નકશાઓ જોઈ અને તેના સ્થળો સમજી શકે છે","સ્થળોનું નકશા ઉપર આલેખન કરી શકે તેમજ પ્રમાણમાપ નક્કી કરી શકે","ખોખા અને તેની ખુલ્લી જાળીઓ વિશે જાણે છે","વસ્તુઓના વાસ્તવિક ચિત્રો સમજે","સમઘન ની ગોઠવણી ને આધારે વિવિધ આકારો બનાવે છે","લંબાઈ વજન અને કદ ના નાના મોટા એકમો જાણે અને રૂપાંતર કરે","લંબાઈ વજન કદના અને સમયના વ્યવહારુ કોયડા ઉકેલી શકે છે","વિવિધ રાજ્ય શહેરના સમય આધારિત તાપમાનમાં થતા ફેરફાર જાણે","પરિમિતિ આધારિત દાખલાની ગણતરી કરી શકે છે","શેત્રફળ આધારિત વિવિધ કોયડા ઉકેલી શકે છે","અનિયમિત આકારના ક્ષેત્રફળ શોધી શકે છે","રોજિંદા જીવનની વિવિધ માહિતી નું વિશ્લેષણ કરી શકે છે","માહિતીને આધારે વિતરણ કોષ્ટક બનાવી શકે છે અને અર્થઘટન કરે છે","આપેલ માહિતી પરથી નિર્માણ કરી આ લેખ દોરી શકે છે","2,3 અને 4 અંકી સંખ્યાઓના ગુણાકાર કરી શકે છે","2 3 અને 4 અંકની સંખ્યાઓના ભાગાકાર કરી શકે છે","ગુણાકાર અને ભાગાકાર આધારિત વ્યવહારુ કોયડા ઉકેલ","વિવિધ વસ્તુઓની કદની સરખામણી કરે છે","વ્યવહારુ જીવનમાં વપરાતા વજન આધારિત  સરખામણી ના કોયડા ગણી શકે","ઘન પદાર્થોના ઘનફળ વિશે અનુમાન કરે અને ચકાસી શકશે"]},{"id":"5_evs_2","sheet":"5 EVS (2)","name":"પર્યાવરણ","chapters":[{"title":"પહાડી રહેઠાણ","span":4},{"title":"જયારે ધરતી ધ્રુજી ઉઠી!","span":2},{"title":"ઠંડું કે ગરમ","span":1},{"title":"સ્વચ્છતા આપણું કામ","span":2},{"title":"દીવાલ ઓળંગી લીધી","span":1},{"title":"હવે અમે ક્યાં જઈએ ?","span":2},{"title":"બીજ કહે છે ખેડૂતની વાર્તા","span":2},{"title":"જંગલો કોનાં ?","span":2},{"title":"જેવા પિતા તેવી દીકરી","span":1},{"title":"ફરી ઉપડ્યા","span":1},{"title":"અમે ગુજરાતી","span":2}],"objectives":["સ્વચ્છતા, સ્વાસ્થ્ય, કચરાનું વ્યવસ્થાપન, જમીન, ઇંધણ, જંગલો ની જાળવણી માટેના ઉપાયો સૂચવે છે.","ભૂમિ પ્રદેશો, આબોહવા, સંસાધનો અને જીવન વચ્ચે જોડાણ સાધે છે.","પ્રાણીઓ, વનસ્પતિઓ અને મનુષ્યના પરસ્પરાવલંબન સંબંધો વર્ણવે છે.","ભૂમિપ્રદેશો, આબોહવા, સંસાધનો ( ખોરાક, પાણી, રહેઠાણ) અને સાંસ્કૃતિક જીવન વચ્ચે જોડાણ સાધે છે.","કોઈ ઘટના અંગેની પરિસ્થિતિઓ, ગુણધર્મો અંગે અનુમાન કરે છે.","સ્વચ્છતા, સ્વાસ્થ્ય, કચરાનું વ્યવસ્થાપન, જમીન, ઇંધણ, જંગલો ની જાળવણી માટેના ઉપાયો સૂચવે છે.","ભૂમિપ્રદેશો, આબોહવા, સંસાધનો ( ખોરાક, પાણી, રહેઠાણ) અને સાંસ્કૃતિક જીવન વચ્ચે જોડાણ સાધે છે.","સિક્કાઓ, ચિત્રો, સ્મારકો, સંગ્રહાલયો વગેરેની મુલાકાત તેમજ વડીલો સાથે સંવાદ પરિવર્તનનું અનુમાન કરે છે.","સ્વચ્છતા, સ્વાસ્થ્ય, કચરાનું વ્યવસ્થાપન, જમીન, ઇંધણ, જંગલો ની જાળવણી માટેના ઉપાયો સૂચવે છે.","સમાજની મહત્વની સમસ્યાઓમાં અવલોકન કે અનુભવોને આધારે પ્રવૃત્તિઓ વિશે અભિપ્રાય આપે છે.","ભૂમિપ્રદેશો, આબોહવા, સંસાધનો ( ખોરાક, પાણી, રહેઠાણ) અને સાંસ્કૃતિક જીવન વચ્ચે જોડાણ સાધે છે.","સ્વચ્છતા, સ્વાસ્થ્ય, કચરાનું વ્યવસ્થાપન, જમીન, ઇંધણ, જંગલો ની જાળવણી માટેના ઉપાયો સૂચવે છે.","રોજિંદા જીવનની મૂળભૂત જરૂરિયાતો (ખોરાક, પાણી) મેળવવાની પ્રક્રિયા ટૅકનોલૉજીના ઉપયોગો સમજાવે છે.","સિક્કાઓ, ચિત્રો, સ્મારકો, સંગ્રહાલયો વગેરેની મુલાકાત તેમજ વડીલો સાથે સંવાદ પરિવર્તનનું અનુમાન કરે છે.","સમાજની મહત્વની સમસ્યાઓમાં અવલોકન કે અનુભવોને આધારે પ્રવૃત્તિઓ વિશે અભિપ્રાય આપે છે.","સ્વચ્છતા, સ્વાસ્થ્ય, કચરાનું વ્યવસ્થાપન, જમીન, ઇંધણ, જંગલો ની જાળવણી માટેના ઉપાયો સૂચવે છે.","સ્મારકો, સંગ્રહાલય મુલાકાત, વડીલોસાથે સંવાદદ્વારા રીત-રિવાજોમાં આવેલ પરિવર્તનનું અનુમાન કરે છે","ભૂમિપ્રદેશો, આબોહવા, સંસાધનો ( ખોરાક, પાણી, રહેઠાણ) અને સાંસ્કૃતિક જીવન વચ્ચે જોડાણ સાધે છે.","નકશામાં દર્શાવેલ ચિહ્નો, દિશાઓ, વસ્તુની સ્થિતિ કે દર્શાવેલ સ્થળ સ્થળોને નકશામાં ઓળખે છે","નકશામાં રાજ્યની વિગતો શોધી શકે છે અને તેની નોંધ કરે છે.( સ્થળો, નદીઓ, ખેતી, ડુંગરો, લોકજીવન)"]},{"id":"5_hindi_2","sheet":"5 Hindi (2)","name":"હિન્દી","chapters":[{"title":"कैसा शोर?","span":4},{"title":"सीखो","span":2},{"title":"सच्चा बालक","span":2},{"title":"दुमदुमा गाँव के बच्चे","span":3},{"title":"स्वच्छता","span":2},{"title":"हम भारत की शान है।","span":2},{"title":"खरगोश और हाथी","span":3},{"title":"पहेलियाँ","span":2}],"objectives":["परिचित विषय पर साहजिक रूप से लिखते हैं।","चित्र के आधार पर लेखन करते हैं।","मुहावरों का अर्थ समझकर वाक्य में प्रयोग कर सकते हैं।","चित्र के आधार पर कहानी का कथन करते हैं।","संज्ञा विशेषण और क्रिया को पहचानते हैं।","एक वाक्य को अलग-अलग तरिको से अभिव्यक्त करते हैं।","परिचित विषय के बारे में साहजिक रूप से बोलते हैं।","सरल शब्दों एवं समानार्थी विरुद्धार्थी शब्दों का वाक्य में प्रयोग करते हैं।","सरल प्रश्नों के मौखिक और लिखित उत्तर देते हैं।","संकट में कही हुई बात को समझ कर विवरण देते हैं।","परिचित परिस्थितियों में सामान्य सूचनाओं को सुनकर और पढ़कर समझते हैं।","दृश्य या घटना को देखकर वर्णन करते हैं।","दी गई स्थिति के बारे में सोचकर अपनी राय देते हैं।","एक वाक्य को अलग-अलग तरीकों से अभिव्यक्त करते हैं।","सरल प्रश्नों के मौखिक एवं लिखित उत्तर देते हैं।","चित्र का अवलोकन करके भेद ढूंढते हैं।","छात्र में निर्णय शक्ति स्व जागृति जैसे जीवन कौशल लिया विकसित करते हैं।","गीत,सरल कविता, पहेलियां,बाल कहानी और चुटकुले सुनकर और पढ़कर समझते हैं।","शब्दों का वचन परिवर्तन करते हैं।","सरल शब्दों का वक्यामे प्रयोग करते है।"]},{"id":"5_eng_2","sheet":"5 Eng (2)","name":"અંગ્રેજી","chapters":[{"title":"6. Cleanliness Habits","span":5},{"title":"7. Think Differently","span":5},{"title":"8. Sharing is Caring","span":5},{"title":"9. Friendship","span":2},{"title":"10. Life Skills","span":3}],"objectives":["Rhymes, Action Songs, Poems, Prayers યોગ્ય હાભાવ અને અભિનય સાથે ગાય છે અને તેને આગળ વધારે છે.","ઉલટ પ્રશ્નો તેમજ WH Questions ના મૌખિક અને લેખિતમાં ચારથી પાંચ વાક્યમાં જવાબ આપે છે.","પરિસ્થિતિ મુજબ ટૂંકી અને સરળ સૂચનાઓ સાંભળી પ્રતિભાવ આપે છે.","લોનવર્ડ્સ સહિત આશરે 500 જેટલા શબ્દો જાણે અને ઉપયોગ કરે છે.","સ્થાનિક પર્યાવરણમાં ઉપલબ્ધ લખાણ વાંચી શકે છે.","પ્રાસ વાળા શબ્દો (Rhyming words) વાંચી ઓળખે છે અને તેની જોડ બનાવે છે.","ભવિષ્યની ક્રિયાઓનું વર્ણન કરે છે. Ex. Tomorrow will be holyday.","ટૂંકી પરિચિત વાર્તા, પ્રસંગ કે ઘટના સાંભળી પૂછેલી વિગતોના પ્રશ્નોના જવાબ આપે છે.","શબ્દોના વાંચન અને ઉચ્ચાર વચ્ચેનો સંબંધ અને ભેદ પારખે છે.","પોતાના કે માતા પિતા કે ભાઈ બહેન વિશે ચારથી પાંચ વાક્યમાં મૌખિક વર્ણન કરી શકે છે.","I, me, my, myself, we, us, our જેવા સર્વનામોનો ઉપયોગ કરે છે.","ચિત્રને આધારે આપેલા શબ્દોનો ઉપયોગ કરી વર્ણન કરી શકે છે.","Before, After, Behind, Near, Between વગેરે જેવા શબ્દોનો ઉપયોગ કરી વસ્તુઓનો નિર્દેશ કરે છે.","વસ્તુ, વ્યક્તિ, સ્થાન, વ્યવસાયકાર, પશુ પક્ષી  વગેરે વિશે ચાર થી પાંચ વાક્યમાં જણાવી શકે છે.","વાક્યમાં રહેલ ક્રિયાપદ ઓળખાવી શકે છે.","શબ્દ /શબ્દ સમૂહ કે વાક્યોનો અનુલેખન કરી શકે છે.","ટેબલ, ગ્રાફ, બિલ, નકશા વગેરે આધારે પ્રશ્નોના જવાબ આપી શકે છે.","યોગ્ય શબ્દ વડે આપેલ સંવાદ પૂર્ણ કરે છે.","આપેલ શબ્દોને શબ્દકોશના ક્રમ અનુસાર ગોઠવી શકે છે.","10,000 થી વધુ અને એક કરોડથી નાના અંગ્રેજી અંકને શબ્દોમાં લખી શકે છે."]}]},"6":{"1":[{"id":"6_guj","sheet":"6 Guj","name":"ગુજરાતી","chapters":[{"title":"પર્વત તારા","span":2},{"title":"વાર્તા રે વાર્તા","span":2},{"title":"ચોમાસામાં સૌન્દર્ય સૃષ્ટિ","span":2},{"title":"દ્રષ્ટી પારની સૃષ્ટિ","span":2},{"title":"જય જય ગરવી ગુજરાત","span":2},{"title":"રાષ્ટ્રીય શાયર ઝવેરચંદ મેઘાણી","span":2},{"title":"નવી નવાઈનું સરઘસ","span":2},{"title":"રામ રાખે તેમ રહીએ","span":2},{"title":"નામનો મોહ છૂટ્યો","span":2},{"title":"લેખણ ઝાલી નો રહી","span":2}],"objectives":["લય અને ઢાળ પ્રમાણે કાવ્યા ગાન કરે.","વર્ણમાલા ના પરિચયને આધારે સ્પષ્ટ ઉચ્ચારણ કરે.","વાર્તા કે સંવાદને રજૂ કરી શકે છે.","વ્યક્તિવાચક, સમૂહવાચક, જાતિવાચક, દ્રવ્યવાચક અને ભાવવાચક નામને ઓળખે અને ઉપયોગ કરે.","વાતચીત સાંભળે અને તેનો ભાવ સમજીને પ્રતિભાવ આપે.","વાક્યમાં રહેલ વિશેષણ અને ક્રિયાવિશેષણ ને ઓળખે અને ઉપયોગ કરે.","શબ્દોનો ઉપયોગ કરી અર્થપૂર્ણ વાક્ય સંવાદ કે પરિચ્છદની રચના કરે છે.","શબ્દના લિંગ અને વચન ઓળખી શબ્દનો રૂપાંતર કરી અન્ય શબ્દ બનાવે.","ભાવવાહી કાવ્ય ગાન કરે. પોતાને મનગમતું કાવ્ય કંઠસ્થ કરે.","સ્થાનિક ભાષાના શબ્દોને માન્ય ભાષા ના શબ્દો સાથે સરખામણી કરે.","તળપદા શબ્દોને શિષ્ટ શબ્દોથી જુદા તારવે અને તેવા શબ્દોનો વાક્ય પ્રયોગ કરે.","ભાવાત્મક અભિવ્યક્તિ માટે યોગ્ય શબ્દ અને વાક્ય રચનાઓ પ્રયોજે.","ગધ્યની વર્ણાત્મક સામગ્રીમાંથી વિગતો શોધે સમજે અને પ્રશ્નોના ઉત્તર આપી શકે છે.","સુંદર અક્ષરોમાં શ્રુતલેખન કરી શકે છે.","કાવ્યના ભાવને સમજી તેને સમજ આપી શકે છે કે પ્રશ્નોત્તર કરી શકે છે.","પરિચ્છેદ ના પ્રશ્નો ની રજૂઆત કરવા માટે સ્થાનિક ભાષાનો વિવેકપૂર્ણ ઉપયોગ કરે.","ટૂંકી વાર્તા કે કથનનું સભાનતા પૂર્વક શ્રવણ કરે છે.","અગાઉ શીખી ગયેલા ભાષા રચનાના બે કે તેથી વધારે ઘટકોનો ઉપયોગ કરી વાક્ય રચના કરે.","વિધાન વાક્ય પ્રશ્નાર્થ વાક્ય ઉદગાર વાક્ય વગેરે વાક્ય પ્રકાર ઓળખી શકે છે.","લેખન કરવાના પ્રસંગોમાં પોતાની ભાષાકીય સજ્જતાનો ઉપયોગ કરે."]},{"id":"6_maths","sheet":"6 Maths","name":"ગણિત","chapters":[{"title":"1. પેટર્ન અને શ્રેણી","span":4},{"title":"2. રેખાઓ અને ખૂણાઓ","span":4},{"title":"3. સંખ્યા ની રમત","span":4},{"title":"4.  માહિતીનું નિયમન અને રજૂઆત","span":4},{"title":"5. અવિભાજ્ય સંખ્યાઓ","span":4}],"objectives":["આસપાસના પર્યાવરણ અને ભૌમિતિક આકારોમાં રહેલી પેટર્ન ઓળખે છે અને શ્રેણીને આગળ વધારે છે","સંખ્યાઓની પેટર્ન ને સમજે છે","પેટર્નનું અવલોકન કરીને ચલ ની મદદથી સામાન્ય નિયમ તારવે છે","પોતાની કલ્પના શક્તિ નો ઉપયોગ કરીને સંખ્યાઓ અને આકારોની નવી પેટર્ન રચે છે અને તેના નિયમો બનાવે છે","ભૂમિતિના મૂળભૂત ખ્યાલો જેમ કે બિંદુ રેખાખંડ રેખા અને કિરણ વચ્ચેનો ભેદ ઉદાહરણ સહિત સમજે છે","ખૂણાઓનું વર્ગીકરણ લઘુકોણ કાટકોણ ગુરુકોણ સરળકોણ અને વિપરીતકોણ(પ્રતિબિંબ કોણ) માં કરે છે","કોણમાપકનો સાચો ઉપયોગ કરીને ખૂણાઓ માપે છે અને આપેલા માપના ખૂણાઓની રચના કરે છે","પોતાના આસપાસના વાતાવરણમાં જોવા મળતા વિવિધ ખૂણાઓ અને રેખાઓને ઓળખે છે અને તેનું માપન અંદાજિત કરે છે","સંખ્યાઓના આપેલા કૌષ્ટક માં વિશિષ્ટ ખાના (સુપર સેલ ) ને ઓળખે છે","સંખ્યાઓ, સમય અને તારીખોમાં પેલિન્ડ્રોમ પેટર્ન ને ઓળખે છે","કોઈ 3-અંક અને 4-અંક ની સંખ્યા પર કાપરેકર પ્રકિયા લાગુ પાડે છે","કોલાત્ઝ ના અનુમાન ના નિયમ નો અભ્યાસ કરે છે.","રોજિંદા જીવનની માહિતી એકત્ર કરે છે અને આવૃત્તિ ચિન્હોની મદદથી કૌષ્ટક બનાવેલ છે","ચિત્ર આલેખ અને લંબાલેખનું બારીકાઈ અવલોકન કરી અર્થઘટન કરે છે અને પ્રશ્નોના જવાબ આપે છે","યોગ્ય પ્રમાણમાં પસંદ કરી આપેલી માહિતી પરથી સચોટ લંબ આલેખ દોરે છે","સમાચાર પત્રો કે સામાયિકોમાં આપેલા આલેખોનો પૃથ્થકરણ કરીને તેમાંથી ઉપયોગી તારણો અને માહિતી મેળવે છે","અવિભાજ્ય અને વિભાજય સંખ્યાઓનો તફાવત ઉદાહરણ આપીને બરાબર સમજે છે અને એક થી 100 સુધીનું વર્ગીકરણ કરે છે","ઈરેટોસ્થેનિસ ની ચાળણી પદ્ધતિનો ઉપયોગ કરીને 1 થી 100 વચ્ચેની અવિભાજ્ય સંખ્યાઓ સરળતાથી શોધે છે","જોડ અવિભાજ્ય અને સહ- અવિભાજ્ય સંખ્યાઓને ઓળખે છે","વિભાજ્યતાની ચાવીઓનો ભાગાકારમાં ઉપયોગ કરે છે."]},{"id":"6_sci","sheet":"6 Sci","name":"વિજ્ઞાન","chapters":[{"title":"1. વિજ્ઞાનની અદભુત દુનિયા","span":3},{"title":"2. સજીવ સૃષ્ટિમાં વિવિધતા","span":3},{"title":"3. ઉચિત આહાર : સ્વસ્થ શરીરનો માર્ગ","span":4},{"title":"4. ચુંબક ને જાણીએ","span":4},{"title":"5.  લંબાઈ નું માપન અને ગતિ","span":3},{"title":"6. આપણી આસપાસ ની સામગ્રી","span":3}],"objectives":["પોતાની આસપાસ બનતી ઘટનાઓનું બારીકાઈથી અવલોકન કરે છે અને તે પાછળનું કારણ જાણવા માટે પ્રશ્નો ઊભા કરે છે","વિજ્ઞાનના ક્ષેત્રો વિશે પ્રાથમિક માહિતી મેળવે છે અને તેમાં રસ કેળવે છે","વૈજ્ઞાનિક સાધનોની ઓળખ કરે છે અને તેનો પ્રાથમિક ઉપયોગ સમજવા પ્રયત્ન કરે છે","સજીવ અને નિર્જીવ વચ્ચેના તફાવત છે અને તેની વિશેષતાઓ સહિત સ્પષ્ટ કરે છે","વનસ્પતિ અને પ્રાણીઓની બાહ્ય લાક્ષણિકતાઓ આકાર અને નિવાસ્થાના આધારે તેમનું યોગ્ય વર્ગીકરણ કરે છે","વિવિધ પર્યાવરણ રણ પાણી જંગલમાં ટકી રહેવા માટે સજીવોમાં જોવા મળતા અનુકૂલન સ્પષ્ટ કરે છે","ખોરાકમાં રહેલા વિવિધ પોષક દ્રવ્યોને ઓળખે છે અને તેમના સ્ત્રોત જાણે છે","સમતોલ આહાર નું મહત્વ સમજે છે અને પોતાના દૈનિક આહાર નું મૂલ્યાંકન કરે છે","વિટામીન અને ખનીજ ક્ષારની ઉણપથી થતા વિવિધ રોગોના કારણો અને લક્ષણો સ્પષ્ટ કરે છે","મિલેટસ-પોષણથી ભરપુર અનાજ વિષે સમજે છે","વિવિધ પદાર્થોનું ચુંબકીય પદાર્થો અને બિનચુંબકીય પદાર્થોમાં વર્ગીકરણ કરે છે","ચુંબકના ધ્રુવો અને તેની લાક્ષણિકતાઓ સમજે છે","સમાન અને અસમાન ધ્રુવો વચ્ચે થતું આકર્ષણ અને અપાકર્ષણ પ્રયોગ દ્વારા સાબિત કરે છે","દિશા જાણવા માટે હોકાયંત્રનો ઉપયોગ કરતા શીખે છે","માપન માટે પ્રમાણિત એકમો ની જરૂરિયાત સમજે છે અને ચોકસાઈ પૂર્વક લંબાઈનું માપન કરે છે","વિવિધ ગતિઓ વચ્ચેનો તફાવત ઉદાહરણ આપીને સમજાવે છે","વક્ર રેખા ની લંબાઈ નું માપન કરતા શીખે છે","પોતાની આસપાસની વસ્તુઓ નું વિવિધ લક્ષણોના આધારે વિવિધ જૂથોમાં વર્ગીકરણ કરે છે","પ્રયોગો દ્વારા પદાર્થોને દ્રાવ્ય અદ્રાવ્ય પારદર્શક અપારદર્શક પારભાસક અને પાણીમાં તરતા ડૂબતા પદાર્થો તરીકે ઓળખે છે","કોઈ ચોક્કસ વસ્તુ બનાવવા માટે ચોક્કસ પદાર્થ શા માટે પસંદ કરવો તેની પાછળનું વૈજ્ઞાનિક અને તાર્કિક કારણ સ્પષ્ટ કરે છે"]},{"id":"6_ss","sheet":"6 SS","name":"સામાજિક વિજ્ઞાન","chapters":[{"title":"1. પૃથ્વી પર સ્થાનોની સ્થિતિ","span":3},{"title":"4. ઈતિહાસની સમયરેખા અને તેના સ્રોત","span":3},{"title":"2. મહાસાગરો અને ખંડો","span":3},{"title":"7. ભારતનાં સાંસ્કૃતિક મૂળ","span":2},{"title":"9. કુટુંબ અને સમુદાય","span":3},{"title":"10. મૂળભૂત લોકશાહી તંત્ર - ભાગ 1 : શાસન","span":3},{"title":"13. કાર્યનું મૂલ્ય","span":3}],"objectives":["કોષ્ટકો, ચાર્ટ, આકૃતિઓમાં આપવામાં આવેલા માનવ જીવનના વિવિધ પાસાઓ સંબંધિત વિશ્લેષણ કરે છે.","નકશાઓના સ્વરૂપમાં આપવામાં આવેલી માહિતીનું વિશ્લેષણ કરે છે.","નકશામાં આપેલ વિવિધ રૂઢ સંજ્ઞાઓ સમજે અને તેનો નકશામાં યોગ્ય ઉપયોગ કરે છે.","માનવ જીવનના ઐતિહાસિક, ભૌગોલિક અને સામાજિક પાસાઓને સમજવા માટે માહિતીનું અર્થઘટન કરે છે.","ભૂતકાળમાં થયેલા મુખ્ય ઐતિહાસિક ફેરફારો અને સમાજ પર તેની અસરોનું વિશ્લેષણ અને સમજૂતી આપે છે.","ઈતિહાસને સમજવા વિવિધ સ્ત્રોતો વડે માહિતી એકત્ર કરે છે.","નકશાઓ વડે ખંડો ની રચનાને સમજે છે. મહાસાગરોની ઉપયોગીતા વિષે સમજે છે.","વિવિધ ભૌગોલિક વિસ્તારોમાં પાણી, કૃષિ, કાચો માલ, સેવાઓ જેવા સંસાધનોના વિતરણને ઓળખે છે.","સમાજમાં થઈ રહેલા સંરક્ષણના પ્રયાસોનું નિરૂપણ કરે છે અને તેના મહત્વની હિમાયત કરે છે.","વિવિધ બોલીઓ, ભાષાઓ, રિવાજો, ધાર્મિક વિચારો ઓળખીને ભારતની સાંસ્કૃતિક વિવિધતાને સમજાવે છે અને તેને જાળવી રાખે છે.","ભારતીય આયુર્વેદ, યોગ, વેપાર અને વાણિજ્ય વગેરેને ઓળખીને ભારતની સાંસ્કૃતિક વિવિધતાને સમજાવે છે અને તેને જાળવી રાખે છે.","પોતાના વિસ્તારમાં સામાજિક જૂથો અને સમુદાયો વચ્ચેના સંઘર્ષો પાછળના કારણો અને સમાજ પર તેની અસર ઓળખે છે.","પોતાના વિસ્તાર અને માનવ સમાજ માટે તેના મહત્વને સમજે છે.","પોતાના કુટુંબ, વિસ્તાર અને પ્રદેશમાં પ્રચલિત અસમાનતા અને ભેદભાવના વિવિધ સ્વરૂપોને ઓળખે છે અને સમજાવે છે.","સામાજિક અને રાજકીય સંસ્થાઓ વિશેની માહિતી એકત્રિત કરે છે, વ્યવસ્થિત કરે છે અને તેનું અર્થઘટન કરે છે","કોઈપણ દેશ માટે, ખાસ કરીને ભારત જેવા દેશ માટે બંધારણની જરૂરિયાત વિશે ચર્ચા કરે છે.","ભારતીય બંધારણની રચનાની પ્રક્રિયા સમજાવે છે અને તેમાં ભારતીય રાષ્ટ્રીય આંદોલનના આદર્શોનું મુલ્યાંકન કરે છે.","પોતાના વિસ્તાર અને પ્રદેશમાં પ્રચલિત અસમાનતા અને ભેદભાવના વિવિધ સ્વરૂપોને ઓળખે છે.","સમાજમાં વ્યક્તિઓ/જૂથોના પૂર્વગ્રહો, રૂઢિચુસ્ત વિચારો અને ભેદભાવના અન્ય સ્વરૂપો વિશે પ્રશ્નો ઉઠાવે છે.","વેપાર અને વાણિજ્યના મુખ્ય તત્વો અને તેની વ્યક્તિગત જીવન અને સમાજ પર થતી અસરો સમજાવે છે."]},{"id":"6_hindi","sheet":"6 Hindi","name":"હિન્દી","chapters":[{"title":"दयालु शिकारी","span":2},{"title":"एक जगत, एक लोक","span":2},{"title":"समझदार नन्ही","span":2},{"title":"गिनती ५१ से १००","span":2},{"title":"धरती को महकाएं","span":3},{"title":"सुबह","span":3},{"title":"बूझो तो जानें","span":3},{"title":"राजा का हिस्सा","span":3}],"objectives":["परिचित शब्द, वाक्य और सरल बातचीत सुनकर एवं पढ़कर समझते हैं ।","वर्णों पर से शब्दों की रचना करते हैं ।","वाक्य में प्रयुक्त संयुक्ताक्षरवाले शब्दों को समझते हैं ।","परिचित गीत, कविता, पहेलियाँ सुनकर एवं पढ़कर समझते हैं ।","घटना का वर्णन करते हैं ।","वाक्यों को सही क्रम में रखकर कहानी बनाते हैं ।","छपी हुई सामग्री पढ़कर समझते हैं ।","शब्दों और अंकों में 51 से 100 तक की गिनती का उच्चारण एवं लेखन कर सकते हैं ।","समानार्थी शब्द, विरुधार्थी शब्दों का वाक्य में प्रयोग करते हैं ।","संकेतों का अर्थघटन करते हैं ।","काव्य पंक्तियों को पढ़कर उनमें निहित भावों और विचारों को व्यक्त करते हैं ।","'कौन' कारक के रूपों वाले प्रश्नों के उत्तर मौखिक और लिखित रूप से देते हैं |","वचन परिवर्तन करके उसका वाक्य में प्रयोग करते हैं।","यूथचर्चा में अपने भावों एवं विचारों को मुक्त रूप से व्यक्त करते हैं ।","समान प्रासवाले शब्द बना सकते हैं ।","संज्ञा, सर्वनाम और विशेषण को समझकर वाक्य में प्रयोग करते हैं ।","चित्र देखकर या विवरण पढ़कर अनुमान लगाते हैं ।","बालकहानी, चुटकुले, एकांकी और पत्र सुनकर एवं पढ़कर समझते हैं ।","शब्दकोश का उपयोग करते हैं ।","छात्र में श्रव्य या वाच्य सामग्री में से अंतर्निहित मूल्य विकसित होते हैं ।"]},{"id":"6_eng","sheet":"6 Eng","name":"અંગ્રેજી","chapters":[{"title":"Health is Wealth","span":4},{"title":"Manners Matter","span":4},{"title":"Strength of Nature","span":4},{"title":"Circle of Love","span":4},{"title":"Around the World","span":4}],"objectives":["લોનવર્ડ્સ સહિત આશરે 500 જેટલા નવીન શબ્દો જાણી અને તેનો ઉપયોગ કરે છે.","વસ્તુઓના સ્થાન અને સ્થળોનો નિર્દેશ કરે છે.","વાર્તા/ પરિચ્છેદનું વાંચન કરી અર્થગ્રહણ કરે છે.","ચિત્ર કે વસ્તુઓનું ત્રણ કે પાંચ વાકયોમાં વર્ણન કરે છે.","ઘટના તેમજ વાર્તાના પાત્રો, સ્થળો અને ઘટના ક્રમની વિગતોની તારવણી કરે છે.","પરિચિત પરિસ્થિતિમાં સંવાદ કરે છે.","ચિત્ર અને પરિચ્છેદની વિગતોનું વર્ગીકરણ કરે છે.","શબ્દકોશનો ઉપયોગ કરે છે.","નામને અનુરૂપ ક્રિયા સૂચક શબ્દોનો ઉપયોગ કરી કાવ્ય(rhymes)ને આગળ વધારે છે.","ટૂંકી પરિચિત વાર્તાઓ સાંભળી અને સહાયક સામગ્રીનો ઉપયોગ કરી વાર્તા કહે છે.","પોતાની અને અન્યની શક્તિઓ અને ક્ષમતાઓ અંગે પ્રશ્નો પૂછી અને તેવાં પ્રશ્નોનાં જવાબ આપે છે.","આપેલી વિગતોમાંથી અતાર્કિક શબ્દો તારવી તેને બદલે યોગ્ય શબ્દોનો ઉપયોગ કરે છે.","માહિતી મેળવવા Wh (When, Where, What, How many)પ્રશ્નો પૂછી અને તેવા પ્રશ્નોના જવાબ આપે છે.","પત્ર, ઈ-મેલ લખે છે અને તેનો જવાબ આપે છે.","પરિચિત ક્ષેત્રમાં બનેલી ક્રિયાનું વર્ણન કરે છે.","સ્થાનિક પ્ર્યાવરણમાં ઉપલબ્ધ પરિચ્છેદ અંગ્રેજીમાં વાંચે છે.","શબ્દો,શબ્દસમૂહો, અન્ય માહિતી પરથી પરિચ્છેદ લખે છે.","વર્તમાન અને ભૂતકાળની ઘટનાઓની વિગતો અલગ તારવે છે.","ટેબલ,ગ્રાફ,નકશા,પરિચ્છેદના આધારે વિગતો તારવી જણાવે છે.","અર્થપૂર્ણ વાક્યનું અનુલેખન કરે છે."]},{"id":"6_sanskrit","sheet":"6 Sanskrit","name":"સંસ્કૃત","chapters":[{"title":"चित्रपदानि १ त: ४","span":2},{"title":"आकाश: पतति","span":2},{"title":"लेखनम","span":2},{"title":"सड्ख्या","span":2},{"title":"हस्ती हस्ती हस्ती","span":2},{"title":"सप्तवासरा:","span":2},{"title":"करोति","span":2},{"title":"काकस्य चातुर्यम","span":3},{"title":"समय:","span":3}],"objectives":["સરળ ગુજરાતી શબ્દો અને સાદાં વાક્યોનો સંસ્કૃતમાં અનુવાદ કરે છે.","ચિત્રોના આધારે તે વસ્તુનું નામ કે ક્રિયા ઓળખે અને સંસ્કૃતમાં લખે છે.","સરળ સાદા શબ્દો અને વાક્યોનું શુદ્ધ ઉચ્ચારણ સાથે પઠન કરે છે અને સમજે છે.","સાદા પ્રશ્નોના જવાબ એક શબ્દમાં કે નાના વાક્યોમાં લખે છે.","સાદા શબ્દોનું અનુલેખન કરે છે.","સાદા શબ્દોનું શ્રુતલેખનકરે છે.","1 થી 12 સુધીની સંખ્યા સમજીને બોલે છે.","1 થી 12 સુધીની સંખ્યા તેમજ સમયનું વાંચન કરે છે.","સરળ પદ્યો (સુભાષિતો પ્રહેલિકા અને ગીતો) અને ટૂંકા વાક્યો સાંભળીને સમજે છે.","સરળ પદ્યો (સુભાષિતો, પ્રહેલિકા અને ગીતો) અને ટૂંકા વાક્યો શુદ્ધ ઉચ્ચાર સાથે બોલે છે.","ઉદાહરણ અથવા આપેલ નિર્દેશને આધારે સંસ્કૃત ભાષામાં નવા શબ્દો અને વાક્યોની રચના કરે છે.","પાઠ્યપુસ્તકમાં સમાવિષ્ટ સુભાષિતો તેમજ શ્લોકો અંગે સભાનતા કેળવે છે. અને વ્ય.માં ઉપયોગ કરે છે.","સ્વ પરિચયને લગતા ટૂંકા પ્રશ્નો સમજે છે.","સ્વ-પરિચયને લગતા ટૂંકા પ્રશ્નોના મૌખિક ઉત્તર આપે છે.","સાદા વાક્યો સાંભળીને સમજે છે.","સાદાં વાક્યો ( બેથી ત્રણ શબ્દો વાળાં ) બોલે છે.","સરળ વાક્યોનું અનુલેખન કરે છે.","પૂર્ણકલાકમાં સમય સાંભળીને સમજે છે.","પૂર્ણ કલાકમાં સમય સમજીને બોલે છે.","ઘડિયાળમાં પૂર્ણ સંખ્યામાં સમયનું વાંચન કરે છે."]}],"2":[{"id":"6_guj_2","sheet":"6 Guj (2)","name":"ગુજરાતી","chapters":[{"title":"દુર શું? નજીક શું?","span":2},{"title":"અપરાજેય","span":2},{"title":"પરોપકારી મનુષ્યો","span":2},{"title":"એક ઇડરનો વાણિયો","span":2},{"title":"બે રૂપિયા","span":2},{"title":"શેરીએ આવે સાદ","span":2},{"title":"સાપુતારાનો પ્રવાસ","span":2},{"title":"એકલો જાને રે","span":2},{"title":"કોઈ દેખાડો","span":2},{"title":"વ્યવહારિક વ્યાકરણ","span":2}],"objectives":["કાવ્ય માંથી પ્રાસ વાળા શબ્દો શોધી તેની જોડી બનાવી શકે છે.","પદ્યમાંથી ગદ્ય માં રૂપાંતર કરી શકે છે.","આપેલ માહિતીને સમજી ક્યાં, ક્યારે, કેમ, શું, વગેરે જેવા પ્રશ્નો બનાવી શકે છે.","ઘટનાના ક્રમ મુજબ વાક્યો ગોઠવી શકે છે.","શબ્દ સમૂહ માટે એક શબ્દ આપી શકે છે.","આપેલ વાક્યો કે ફકારામાંથી અયોગ્ય /અતાર્કિક શબ્દો શોધી સુધારી શકે છે.","અનુભવેલી ઘટનાઓને આધારે યોગ્ય ઉકેલ મેળવી શકે છે.","સંજ્ઞાના પ્રકાર ઓળખે છે. તથા તેના આધારે શબ્દો અલગ તારવી શકે છે.","શબ્દોનો ઉપયોગ કરી સંવાદ, પરિચ્છદ કે વાર્તાની રચના કરે છે.","શબ્દના લિંગ અને વચન ઓળખી શબ્દનો રૂપાંતર કરી અન્ય શબ્દ બનાવે.","ભાવવાહી કાવ્ય ગાન કરે. પોતાને મનગમતું કાવ્ય કંઠસ્થ કરે.","સ્થાનિક ભાષાના શબ્દોને માન્ય ભાષા ના શબ્દો સાથે સરખામણી કરે.","ગદ્યની વર્ણાત્મક સામગ્રીમાંથી વિગતો શોધે સમજે અને પ્રશ્નોના ઉત્તર આપી શકે છે.","સ્થાનિક ભાષાના શબ્દોને માન્ય ભાષા ના શબ્દો સાથે સરખામણી કરે.","તળપદા શબ્દોને શિષ્ટ શબ્દોથી જુદા તારવે અને તેવા શબ્દોનો વાક્ય પ્રયોગ કરે.","ભાવ વાચક સંજ્ઞાને લગતા શબ્દો શોધી લખી શકે છે.","કાવ્યના ભાવને સમજી તેને સમજ આપી શકે છે કે પ્રશ્નોત્તર કરી શકે છે.","પરિચ્છેદ ના પ્રશ્નો ની રજૂઆત કરવા માટે સ્થાનિક ભાષાનો વિવેકપૂર્ણ ઉપયોગ કરે.","લેખન કરવાના પ્રસંગોમાં પોતાની ભાષાકીય સજ્જતાનો ઉપયોગ કરે.","વિધાન વાક્ય પ્રશ્નાર્થ વાક્ય ઉદગાર વાક્ય વગેરે વાક્ય પ્રકાર ઓળખી શકે છે."]},{"id":"6_maths_2","sheet":"6 Maths (2)","name":"ગણિત","chapters":[{"title":"6.પરિમિતિ અને ક્ષેત્રફળ","span":4},{"title":"7.અપૂર્ણાંકો","span":4},{"title":"8.રચનાઓ સાથે રમત","span":4},{"title":"9.સંમિતિ","span":4},{"title":"10.શૂન્યની બીજી બાજુ","span":4}],"objectives":["ચોરસ અને લંબચોરસ ની પરિમિતિ નું માપન કરે છે","નિયમિત બહુકોણ ની પરિમિતિ શોધે છે","ચોરસ, લંબચોરસ અને ત્રિકોણ ના ક્ષેત્રફળ નું માપન કરે છે.","પરિમિતિ અને ક્ષેત્રફળનો રોજિંદા જીવનમાં ઉપયોગ કરે છે","શુદ્ધ ,અશુદ્ધ અને મિશ્રિત અપૂર્ણાંક ની સમજ કેળવે છે.","અપૂર્ણાંકોનું અતિસંક્ષિપ્ત (પ્રમાણિત)સ્વરૂપ શોધે છે.","અપૂર્ણાંકના સરવાળા બાદબાકી કરે છે","અપૂર્ણાંકોનો વ્યવહારમાં ઉપયોગ કરતા શીખે છે.","કલાકૃતિઓની સમજ કેળવે છે","ચોરસ અને લંબચોરસની રચના કરે છે","ચોરસ અને લંબચોરસ ના વિકર્ણોનું અન્વેષણ કરે છે.","આપેલા બે બિંદુઓથી સમાન અંતરે આવેલા બિંદુઓ- ઘરની રચના કરે છે.","એક કરતાં વધુ સમપ્રમાણની રેખાઓ ધરાવતી આકૃતિઓ ઓળખે છે","સમપ્રમાણતાની રેખાઓ ધરાવતા આકારો બનાવે છે","પ્રતિબિંબિત સંમતિ અને પરિભ્રમણીય સંમતિ વિશે સમજ કેળવે છે.","રેડિયલ ભુજાઓ અને સંમતિના ખૂણાઓ વિશે જાણે છે.","પૂર્ણાંક સંખ્યાઓ નો પરિચય કેળવે છે","પૂર્ણાંક સંખ્યાઓના સરવાળા બાદબાકી કરે છે","સંખ્યારેખા ની મદદથી પૂર્ણાંક સંખ્યાઓના સરવાળા બાદબાકી કરે છે","પૂર્ણાંક સંખ્યાઓના વ્યવહારિક કોયડાઓ ઉકેલે છે."]},{"id":"6_sci_2","sheet":"6 Sci (2)","name":"વિજ્ઞાન","chapters":[{"title":"7.તાપમાન અને તેનું માપન","span":3},{"title":"8.જળની વિવિધ અવસ્થાઓની યાત્રા","span":4},{"title":"9.દૈનિક જીવનમાં અલગીકરણની રીતો","span":3},{"title":"10.સજીવ વિશેષતાઓ નું અન્વેષણ","span":4},{"title":"11.પ્રકૃતિની અમૂલ્ય સંપદા","span":3},{"title":"12.પૃથ્વીની આગળ","span":3}],"objectives":["થર્મોમીટરના વિવિધ પ્રકારો વિશે જાણે છે","તાપમાનના પ્રમાણિત એકમોની જરૂરિયાત અને ઉપયોગો વિશે સમજાવે છે","તાપમાનના સાધનોના અસરકારક ઉપયોગ માટેની રીતોનો નિદર્શન કરે છે","પાણીના સામાન્ય ગુણધર્મોનો ઉપયોગ કરીને ઘન,પ્રવાહી અને વાયુમાં જુદા પાડે છે.","રોજિંદા જીવનમાં બાષ્પીભવન અને ઘનીભવનની ઘટના સમજાવે છે.","માટીના માટલા નો ઉપયોગ કરીને \"પોટ-ઈન-પોટ\" રેફ્રિજરેટર બનાવે છે.","જળચક્રની ઘટના અથવા આંતરક્રિયા ની રેખાકૃતિ/ફલો ચાર્ટ રજૂ કરે છે.","મિશ્રણમાં રહેલા ઘટકોના ગુણધર્મોને આધારે અલગીકરણની વિવિધ પદ્ધતિઓ સમજાવે છે (ઉદા. કદ, ઘનતા)","મિશ્રણમાં ઘટકોના ગુણધર્મને આધારે યોગ્ય અલગીકરણની વિવિધ પદ્ધતિઓનું નિદર્શન કરે છે (ઉદા. ઘનતા,રંગ, કદ, દ્રવ્યતા વગેરે )","પદાર્થોના અલગીકરણના આધારે શુદ્ધ પદાર્થને મિશ્રણથી અલગ પાડે છે.","સજીવ નિર્જીવ અને મૃત વસ્તુઓ વિશે ભેદ પારખે છે.","ઉત્તેજના (જેમ કે પ્રકાશ, પાણી, રસાયણો, ગરમી વગેરે) સામે સજીવના પ્રતિભાવની તપાસ કરે છે.","સજીવોની વૃદ્ધિની નોંધ રાખે છે.(ઉદા. દેડકા, પતંગિયા, મચ્છર નું જીવન ચક્ર)","બીજના અંકુરણ અને વનસ્પતિની વૃદ્ધિ માટે અનુકૂળ પરિસ્થિતિઓની તપાસ કરે છે.","જીવનના અસ્તિત્વ માટેના મર્યાદિત પરિબળો જેમ કે હવા પાણીની ગુણવત્તા અને પ્રાપ્તતાનું વિશ્લેષણ કરે છે.","કુદરતી સંસાધનોની સમજ અને તેમને બચાવવા માટેની પદ્ધતિ ઓળખે છે","સંસાધનોના સંરક્ષણમાં મદદરૂપ થતી પદ્ધતિઓ સક્ષમ બનાવવામાં વિજ્ઞાનની ભૂમિકા પ્રસ્થાપિત કરે છે","ગ્રહો, તારાઓઅને ધૂમકેતુઓ નું સ્થાન, તેજસ્વીતા અને પેટર્નના આધારે ઓળખ કરે છે","સ્કેલ મોડલ નો ઉપયોગ કરીને સૌરમંડળની વિશાળતાનું વર્ણન કરે છે","કુદરતી અને કૃત્રિમ ઉપગ્રહો, મંદાકિની આકાશગંગા અને બ્રહ્માંડ વિશે સમજ કેળવે છે"]},{"id":"6_ss_2","sheet":"6 SS (2)","name":"સામાજિક વિજ્ઞાન","chapters":[{"title":"3. ભૂમિ સ્વરૂપો અને જન જીવન","span":3},{"title":"૮. વિવિધતામાં એકતા","span":3},{"title":"૫. ઇન્ડિયા અર્થાત ભારત","span":3},{"title":"૧૧. મૂળભૂત લોકશાહી-ભાગ : ૨","span":3},{"title":"૬. ભારતીય સભ્યતાનો પ્રારંભ","span":2},{"title":"૧૨. મૂળભૂત લોકશાહી-ભાગ : ૩","span":3},{"title":"૧૪. આપણી આસપાસની આર્થિક પ્રવૃત્તિઓ","span":3}],"objectives":["વિવિધ ભૂમિ સ્વરૂપો સાથે આજીવિકા સાંકળે છે.","સંસાધનો અને જીવનની તરાહ સમજે છે.","આબોહવા અને પરિસ્થિતિ સાથે જીવન સાંકળે છે.","ભારતની સાંસ્કૃતિક વિવિધતા અને પરંપરાગત રિવાજો ઓળખે છે.","ભાષાઓ અને ધાર્મિક વિચારો ઓળખે છે.","સાંસ્કૃતિક વિવિધતા જાળવી રાખે સમજવા પ્રયાસ કરે છે.","ભારતીય ભૂમિની વિવિધતા અને ભૌગોલિકતા શોધે છે.","અર્ધ શુષ્ક ઝોન તથા દરિયાકાંઠાના વિસ્તારો વિશે જાણે છે.","સમૃદ્ધ જૈવ વિવિધતા ની શોધ કરે છે.","સ્થાનિક સ્વરાજની સંસ્થાઓ વિશે જાણે છે.","સ્થાનિક સ્વરાજની સંસ્થાઓના કાર્યોને સમજે છે.","લોકશાહી ની જાળવણીનું મહત્વ સમજે છે.","ઐતિહાસિક ફેરફારનો વિશ્લેષણ કરે છે.","સામાજિક જૂથો વચ્ચેના સંઘર્ષો ઓળખે છે.","સ્થાનિક સ્વરાજની સંસ્થાઓની કાર્યપદ્ધતિ સમજે છે.","વહીવટી માળખું સમજે છે.","છેવાડાના સ્તરે લોકશાહી જાળવી રાખવા પ્રયાસ કરે છે.","વેપાર અને વાણિજ્ય ના મુખ્ય તત્વ સમજે છે.","ઉત્પાદન અને મૂડીના ખ્યાલો ને સમજે છે.","સમાજ તથા વ્યક્તિગત જીવન પર થતી અસરો સમજે છે."]},{"id":"6_hindi_2","sheet":"6 Hindi (2)","name":"હિન્દી","chapters":[{"title":"1 इतनी शक्ति हमें देना","span":3},{"title":"2 अनूठे इन्सान","span":3},{"title":"3 जरा मुस्कुराइए","span":2},{"title":"4 पुस्तक - हमारी मित्र","span":3},{"title":"5 जय विज्ञान की","span":3},{"title":"6 न्याय","span":3},{"title":"7 यह भी एक परीक्षा","span":3}],"objectives":["परिचित कविता सुनकर एवं पढकर समझते हैं।","कौन कारक के रूपोवाले प्रश्नों के उत्तर दे सकते हैं।","समानार्थी शब्दों का वाक्य में प्रयोग करते हैं।","वाक्य में प्रयुक्त संयुक्ताक्षरवाले शब्दों को समझते हैं।","घटना का वर्णन करते हैं।","संज्ञा और विशेषण को समझकर वाक्य में प्रयोग करते हैं।","चुटकुले सुनकर एवं पढकर समझते हैं।","शब्द पर से वाक्य बनाते हैं।","पत्र सुनकर एवं पढकर समझते हैं।","संकेतो का अर्थघटन करते हैं।","परिस्थिति अनुसार सरल भाषा में चिट्ठी लिख सकते हैं।","रोजमर्रा के व्यवहार की शब्दावली समझते हैं।","समान प्रासवाले शब्द बनाते है।","परिचित विषय पर अपने विचार मौखिक रूप से व्यक्त कर सकते है।","कहानी सुनकर एवं पढकर समझते है।","वाक्यों को सही क्रम में रखकर कहानी बना सकते है।","क्रिया को समझकर उसका वाक्य में प्रयोग करते है।","लिंगभेद को समझकर उसका वाक्य में प्रयोग कर सकते है।","वचन परिवर्तन करके उसका वाक्य में प्रयोग करते है।","जुझ चर्चा में अपने भावों एवं विचारों को मुक्त रूप से व्यक्त करते है।"]},{"id":"6_eng_2","sheet":"6 Eng (2)","name":"અંગ્રેજી","chapters":[{"title":"6. Unity in Diversity","span":4},{"title":"7. Be a Champion","span":4},{"title":"8. I am Capable","span":4},{"title":"9. Techno - Tour","span":4},{"title":"10. School of Skills","span":4}],"objectives":["અર્થપૂર્ણ સંદર્ભમાં આપેલ શબ્દો, વાક્યોનું અનુલેખન કરી શકે છે.","લોનવર્ડ્સ સહિત આશરે 500 જેટલા નવીન શબ્દો જાણી અને તેનો ઉપયોગ કરે છે.","આપેલ વિગતોમાંયી અતાકિંક અંશો દુર કરી તેને સુધારી શકશે.","આપેલ કોષ્ટક/ચિત્રોનો અભ્યાસ કરી પ્રશ્નોના ઉત્તર આપી શકે છે.","ઘટના તેમજ વાર્તાના પાત્રો, સ્થળો અને ઘટના ક્રમની વિગતોની તારવણી કરે છે.","નામને અનુરૂપ શબ્દોનો ઉપાયોગ કરી કાવ્ય લખી શકે છે.","શબ્ઘ્કોશનો ઉપયોગ કરી શબ્દો શોધી શકશે","ટેબલ, ગ્રાફ ,નકશાની માહિતીને વાક્યના સ્વરૂપમાં રજૂ કરી શકશે","આપેલ શબ્દોના Rhyming words શોધી લખી શકે છે.","સૂચનાઓ સમજી આપેલ સૂચના મુજબ વર્તન કરી શકશે","ઘટના અને વાર્તાને યોગ્ય ક્રમમાં ગોઠવી શકશે","આપેલ પશ્નોના \"Yes\",\"No\" માં યોગ્ય રીતે ઉત્તર લખી શકે છે.","આપેલા શબ્દોનો ઉપયોગ કરી યોગ્ય વાક્ય રચના કરી શકે છે.","ચિત્રનો અભ્યાસ કરી પ્રશ્નોના જવાબ આપી શકે છે.","યોગ્ય નામપદ/સર્વનામ નો ઉપયોગ કરી ખાલી જગ્યા ભરી શકે છે.","પોતાની અને અન્યની માહિતી મેળવવા પ્રશ્રો પૂછી શકશે અને તેવા પ્રશ્નોના જવાબ આપી શકશે.","વાક્યોમા પદ ક્રમ ગોઠવી શકશે અને વિરામયિન્હોનો યોગ્ય ઉપયોગ કરી શકશે","વાક્યોને and, but, so જેવા સંયોજકો વડે જોડી શકે છે.","આપેલ શબ્દ સમૂહ માંથી અતાર્કિક શબ્દો અલગ કરી શકે છે.","માહિતી મેળવવા Wh પ્રકારના પ્રશ્નો કરી શકે છે."]},{"id":"6_sans_2","sheet":"6 Sans (2)","name":"સંસ્કૃત","chapters":[{"title":"1 मम अंगानि","span":1},{"title":"2 दक्षिणपादम्","span":2},{"title":"3 करोमि","span":2},{"title":"4 प्रहेलिकाः","span":2},{"title":"5 मम विद्यालयः","span":3},{"title":"6 भवतु भारतम्","span":2},{"title":"7 सुभाषितानि","span":3},{"title":"8 जन्मोदिनोत्सवः","span":3},{"title":"9 सूक्तयः","span":2}],"objectives":["સાદા શબ્દોનું અનુલેખન કરે છે.","સરળ પદ્યો (સુભાષિતો, પ્રહેલિકા અને ગીતો) અને ટૂંકા વાક્યો સાંભળીને સમજે છે.","સાદા, સરળ અને ગેય સુભાષિતો અને ગીતોનું લયબદ્ધ પઠન કરી શકે છે અને ગાન કરે છે.","સ્વ પરિચયને લગતા ટૂંકા પ્રશ્નો સમજી શકે છે.","સ્વ પરિચયને લગતા ટૂંકા પ્રશ્નોના મૌખિક ઉત્તર આપી શકશે.","સરળ પદ્યો, સુભાષિતો અને ટૂંકા વાક્યો શુદ્ધ ઉચ્ચાર સાથે બોલી શકશે.","ઉદાહરણ અથવા આપેલ નિર્દેશને આધારે સંસ્કૃત ભાષામાં નવા શબ્દો અને વાક્યોની રચના કરી શકશે.","પૂર્ણ કલાકમાં સમય સાંભળીને સમજી શકશે.","પૂર્ણ કલાકમાં સમય બોલીને સમજી શકશે.","સરળ ગુજરાતી શબ્દોનો સંસ્કૃતમાં અનુવાદ કરી શકશે.","કંઠસ્થ કરેલ સુભાષિત કે પદ્યના કોઈ","પાઠ્યપુસ્તકમાં સમાવિષ્ટ વિષયવસ્તુના આધારે ભારતીય સંસ્કૃતિના સનાતન મૂલ્યો અંગે જાગૃત થશે, તેમજ તેના પાલન માટે તત્પરતા કેશવે છે.","સરળ પદ્યો (સુભાષિતો, પ્રહેલિકા અને ગીતો) અને ટૂંકા વાક્યો શુદ્ધ ઉચ્ચાર સાથે બોલે છે.","સરળ વાક્યોનું અનુલેખન કરી શકે છે.","સરળ સાદાં શબ્દો અને વાક્યોનું શુદ્ધ ઉચ્ચારણ સાથે પઠન કરે છે અને સમજે છે.","સાદા વાક્યો સાંભળીને સમજે છે.","વિવિધ ઉત્સવોની ઉજવમીમાં બારતીય પરંપરાઓના પાલન માટે પ્રતિબદ્ધ બનશે.","સાદાં વાક્યો (બેથી ત્રણ શબ્દોવાળાં) બોલે છે.","સરળ વાક્યો, સૂક્તિઓ અને સુભાષિતોમાં આવેલ વિસર્ગ અને અનુસ્વારવાળા પદોનું વાચન કરી શકશે.","પાઠ્યપુસ્તકમાં સમાવિષ્ટ સુભાષિતો તેમજ શ્લોકો અંગે સબાનતા કેળવશે અને વ્યવહારમાં ઉપયોગ કરશે."]}]},"7":{"1":[{"id":"7_guj","sheet":"7 Guj","name":"ગુજરાતી","chapters":[{"title":"પ્રાણી માત્રને","span":2},{"title":"ગુપ્તદાન","span":2},{"title":"અમારી કામધેનું","span":2},{"title":"ચાલો ચરણ ઉપાડો","span":2},{"title":"તમે સાપથી ડરો છો કે?","span":2},{"title":"અવિરામ યુદ્ધ","span":2},{"title":"હરી ઘરે આવોને!","span":2},{"title":"સાહેબ, બધા જોડાઈ ગયા છે.","span":3},{"title":"રત્ન ભોજન","span":3}],"objectives":["લય ઢાળ પ્રમાણે કાવ્ય ગાન કરે.","શબ્દ શબ્દ સમૂહ નો ઉપયોગ કરી વાક્ય રચના કરે.","વાક્ય વાક્ય વચ્ચેનો ઘટના ક્રમ સમજે.","ક્રિયાપદનું વાક્યમાં મહત્વ સમજે અને ક્રિયાપદ નો પ્રયોગ કરી વાક્ય રચના કરે.","ગદ્ય સામગ્રીમાંથી વિગતો શોધી પ્રશ્નોત્તર કરી શકે છે.","સામગ્રીની સમજ મેળવી તેને વિકસાવવા જરૂરી પૂછપરછ કરે.","કાવ્ય ગાન કરે શ્રવણ કરે અને ભાવાર્થ ને સમજે.","જોડાક્ષરો ઓળખે તથા તેના ઉચ્ચારણ અને લેખન વિશે સમજ કેળવે.","વિશેષણ અને ક્રિયાવિશેષણ વિશે સમજ મેળવી તેને ઓળખે.","અર્થપૂર્ણ વાક્ય સંવાદ ને સમજે અને અસરકારક રીતે રજૂ કરે.","વાતચીત સાંભળે સમજે અને પ્રતિભાવ આપે.","વાક્યમાં રહેલ કાળ, વચન અને લિંગ ઓળખી તે મુજબ વાક્ય રચના કરે.","ભાવાત્મક શબ્દોના અર્થ શોધે અને તેનો ઉપયોગ કરે.","પસંદગીના કાવ્ય કે ગીતની પંક્તિઓને કંઠસ્થ કરે.","સંજ્ઞા સર્વનામ નામ પદ અને અનુગ ઓળખાવે અને વાક્યમાં પ્રયોગ કરે.","વિજાણું માધ્યમ દ્વારા થતી અભિવ્યક્તિનો શ્રવણ કરી પ્રતિભાવ આપે.","આપેલા શબ્દો કે શબ્દ સમૂહ નો ઉપયોગ કરી સંવાદની રચના કરે.","વાકય ના પ્રકારો ને સમજી અલગ તારવે.","ભાષા સંરચનાની ક્ષતિઓ શોધીને તેને સુધારી પુનઃ લેખન કરે.","લેખન કરવાના પ્રસંગોમાં પોતાની ભાષાકીય સજ્જતા નો ઉપયોગ કરે."]},{"id":"7_maths","sheet":"7 Maths","name":"ગણિત","chapters":[{"title":"પૂર્ણાંક સંખ્યાઓ","span":3},{"title":"અપૂર્ણાંક અને દશાંશ સંખ્યાઓ","span":2},{"title":"માહિતીનું નિયમન","span":3},{"title":"સાદા સમીકરણ","span":4},{"title":"રેખા અને ખૂણા","span":4},{"title":"ત્રિકોણ અને તેના ગુણધર્મો","span":4}],"objectives":["પૂર્ણાંક સંખ્યાઓના સરવાળા-બાદબાકી વિશેના ગુણધર્મોનું સામાન્યીકરણ કરે છે અને તે ગુણધર્મોનો ઉપયોગ કરી ગાણિતિક ક્રિયાઓ સરળ રીતે કરે છે.","પૂર્ણાંક સંખ્યાઓના ગુણાકાર કરે છે તથા તેને લગતા વ્યવહારુ કોયડાઓ ઉકેલે છે.","પૂર્ણાંક સંખ્યાઓના ભાગાકાર કરે છે તથા તેને લગતા વ્યવહારુ કોયડાઓ ઉકેલે છે.","અપૂર્ણાંક સંખ્યાના ગુણાકાર/ભાગાકાર માટે વિવિધ રીતનો ઉપયોગ કરે છે.","દશાંશ સંખ્યાના ગુણાકાર/ભાગાકાર માટે વિવિધ રીતનો ઉપયોગ કરે છે","આપેલ માહિતી પરથી સરાસરી અને બહુલક શોધે છે.","આપેલ માહિતી પરથી મધ્યસ્થ શોધે છે.","માહિતી પરથી લંબ આલેખ અને દ્વિલંબ આલેખનું અર્થઘટન કરે છે.","વિધાનોને સમીકરણ સ્વરૂપમાં લખે છે.","આપેલ ચલની કિંમત સમીકરણની શરત સંતોષે છે કે નહીં તે કહે છે તેમજ પ્રયત્ન અને ભૂલની રીતે સમીકરણ ઉકેલે છે.","આપેલ સમીકરણનો ઉકેલ શોધે છે.","સમીકરણના ઉકેલ પરથી સમીકરણની રચના કરે છે.","આપેલ આકૃતિમાં વિવિધ ખૂણાઓની જોડને ઓળખે છે.","આકૃતિના આધારે માંગેલ ખૂણાઓની જોડ લખે છે.","બે સમાંતર રેખાઓની છેદિકાથી બનતા ખૂણાઓની જોડ ઓળખે છે તેમજ એક ખૂણાના આપેલા માપ પરથી અન્ય ખૂણાના માપ શોધે છે.","બે રેખાઓની છેદિકાથી બનતા ખૂણાની લાક્ષણિકતા ચકાસી આપેલ રેખાઓ માટે સમાંનતરત્વની ચકાસણી કરે છે.","ત્રિકોણની મધ્યગા અને વેધની સમજ કેળવે છે.","ત્રિકોણના બહિષ્કોણના ગુણધર્મની મદદથી ખૂણાના માપ શોધે છે.","વિશિષ્ટ ત્રિકોણ જેવા કે સમબાજુ અને સમદ્વિબાજુની સમજ કેળવે છે.","ત્રિકોણની બે બાજુની લંબાઈના સરવાળાના ગુણધર્મો આધારિત કોયડા ઉકેલે છે."]},{"id":"7_sci","sheet":"7 Sci","name":"વિજ્ઞાન","chapters":[{"title":"વનસ્પતિમાં પોષણ","span":3},{"title":"પ્રાણીઓમાં પોષણ","span":3},{"title":"ઉષ્મા","span":3},{"title":"એસીડ, બેઇઝ અને ક્ષાર","span":4},{"title":"ભૌતિક અને રાસાયણિક ફેરફારો","span":3},{"title":"સજીવોમાં શ્વસન","span":4}],"objectives":["વનસ્પતિઓમાં ખોરાક માટેની  પ્રકાશસંશ્લેષણ ની પ્રકિયા સમજે છે.","રાસાયણિક પ્રક્રિયા માટેના શબ્દ સમીકરણ લખે છે.","વનસ્પતિઓમાં પોષણ નાં અન્ય પ્રકારો વિશે જાણે છે.","મનુષ્યનાં  પાચનતંત્ર વિશે સમજ કેળવે છે.","દાંતની ગોઠવણી અને તેનાં પ્રકારો વિશે જાણે છે.","ઘાસ ખાતા પ્રાણીઓની પાચન ક્રિયા  સમજે છે.","તાપમાન નું માપન કરતા શીખે છે.","થર્મોમીટરનાં પ્રકારો વિશે જાણે છે.","ઉષ્માના પ્રસરણની ઘટના સમજાવે છે.","એસિડ,બેઇઝ પદાર્થોને તેમના ગુણધર્મો ને આધારે જુદા પાડે છે.","રાસાયણિક પ્રક્રિયા માટેના શબ્દ સમીકરણ લખે છે.","પોતાની આસપાસમાંથી મળી આવતી વસ્તુનો ઉપયોગ કરી નમૂનાઓનું નિર્માણ કરે છે અને તેની કાર્યપદ્ધતિ વર્ણવે છે.","હળદરપત્ર અને જાસુદપત્ર નો રોજિંદા જીવનમાં ઉપયોગ કરે છે.","પદાર્થો ને તેમના ગુણધર્મો/ લાક્ષણિકતાના આધારે ભૌતિક ફેરફાર અને રાસાયણિક ફેરફારમાં વર્ગીકૃત કરે છે.","રાસાયણિક પ્રક્રિયા માટેના શબ્દ સમીકરણ લખે છે.","લોખંડ નું કટાવું, સ્ફટિકરણ જેવી પ્રકિયા અને ઘટનાઓને સમજાવે છે.","જારકશ્વસન અને અજારકશ્વસનની રાસાયણિક પ્રક્રિયા માટેના શબ્દ સમીકરણ લખે છે.","મનુષ્યના શ્વસનતંત્રની નામ-નિર્દેશનવાળી આકૃતિ/ફ્લોચાર્ટ દોરે છે.","અન્ય પ્રાણીઓમાં શ્વાસોઉચ્છવાસ ની ક્રિયા વિશે જાણે છે.","વનસ્પતિની  શ્વસનક્રિયા વિશે સમજ કેળવે છે."]},{"id":"7_ss","sheet":"7 SS","name":"સામાજિક વિજ્ઞાન","chapters":[{"title":"રાજપૂતયુગ","span":2},{"title":"પૃથ્વીની આંતરિક રચના","span":2},{"title":"દિલ્લી સલ્તનત","span":3},{"title":"પર્યાવરણનાં ઘટકો","span":2},{"title":"લોકશાહીમાં સમાનતા","span":2},{"title":"મુઘલ સામ્રાજ્ય","span":2},{"title":"રાજ્ય સરકાર","span":3},{"title":"મધ્યયુગીન સ્થાપત્યો,","span":2},{"title":"વાતાવરણની સજીવો પર અસરો","span":2}],"objectives":["મધ્યયુગીન સમયગાળા દરમ્યાન એક સાથે (અલગ અલગ સ્થળે) થતી મુખ્ય ઐતિહાસિક પ્રગતિઓ દર્શાવે છે.","મધ્યયુગીન સમયગાળા દરમ્યાન થયેલ સામાજિક-રાજકીય અને આર્થિક ફેરફારોનું વિશ્લેષણ કરે છે.","પૃથ્વીનાં મુખ્ય આંતરિક સ્તરો, ખડકોના પ્રકારો અને વાતાવરણના સ્તરોને આકૃતિ દ્વારા ઓળખે છે.","વિવિધ પરિબળો/ઘટનાઓને કારણે રચાતા ભૂમિસ્વરૂપના નિર્માણનું વર્ણન કરે છે","વિવિધ રાજ્યો દ્વારા અપનાવવામાં આવેલા લશ્કરી નિયંત્રણ માટે લીધેલા વહીવટી પગલાંઓનું વિશ્લેષણ.","જુદા-જુદા શાસકોની નીતિઓની સરખામણી કરે છે.","મંદિરો, કબરો અને મસ્જિદોનાં ઉદાહરણો દ્વારા વિશિષ્ટ શૈલી અને ટેક.થી બંધાયેલાં સ્થાપત્યોનું વર્ણન કરે છે.","પર્યાવરણના વિવિધ ઘટકો અને તેમની વચ્ચેના સંબંધને વર્ણવે છે.","પર્યાવરણના પ્રદૂષણ માટે જવાબદાર પરિબળોનું વિશ્લેષણ કરે છે અને રોકવા માટેનાં પગલાંઓ જાણે છે.","લોકશાહીમાં સમાનતાનું મહત્વ સમજે છે.","સમાનતાના અધિકારના સંદર્ભમાં પોત-પોતાનાં ક્ષેત્રમાં સામાજિક, રાજકીય અને આર્થિક મુદ્દાઓનું અર્થઘટન કરે છે","વિવિધ રાજ્યો દ્વારા લશ્કરી નિયંત્રણ માટે લીધેલા વહીવટી પગલાં અને વ્યુહરચનાઓનું વિશ્લેષણ.","જુદા-જુદા શાસકોની નીતિઓની સરખામણી કરે છે.","સ્થાનિક સરકાર અને રાજ્ય સરકાર વચ્ચે તફાવત સમજે છે.","વિધાનસભા ચૂંટણી પ્રક્રિયા વર્ણવે છે.","રાજ્ય/કેન્દ્રશાસિત પ્રદેશના વિધાનસભા મતક્ષેત્રના નકશા પરના પોતાના મત વિસ્તારની શોધ કરે છે","મધ્યયુગીન સમયગાળા દરમ્યાન એક સાથે (અલગ અલગ સ્થળે) થતી મુખ્ય ઐતિહાસિક પ્રગતિઓ દર્શાવે છે.","મંદિરો, કબરો અને મસ્જિદોનાં ઉદાહરણો દ્વારા વિશિષ્ટ શૈલી અને ટેક. થી બંધાયેલાં સ્થાપત્યોનું વર્ણન કરે છે.","પૃથ્વીના ગોળા અથવા દુનિયાના નકશા પર  વિવિધ આબોહવાકીય વિસ્તારો દર્શાવે છે.","ભારત અને વિશ્વના વિવિધ આબોહવાકીય પ્રદેશો અને તેમાં રહેતા લોકોના જીવન વચ્ચેના આંતરિક સંબંધને મૂલવે છે."]},{"id":"7_hindi","sheet":"7 Hindi","name":"હિન્દી","chapters":[{"title":"चित्र के संग संग","span":2},{"title":"तब याद तुम्हारी आती है !","span":2},{"title":"कुत्ते की वफादारी","span":2},{"title":"कथनी और करनी","span":2},{"title":"हिन्द देश के निवासी","span":3},{"title":"डॉ. विक्रम साराभाई","span":3},{"title":"ढूंढते रह जाओगे","span":3},{"title":"दोहा अष्टक","span":3}],"objectives":["छपी हुई और हस्त लिखित पाठ्यसामग्री पढ़कर समझते हैं ।","कोई घटना, प्रसंग, संवाद, चुटकुले और कहानी को मौलिक भाषा में अभिव्यक्त करते हैं |","गीत, कविता, पहेलियाँ और दोहे सुनकर एवं पढ़कर समझते हैं ।","‘क्या’, ‘कौन', 'कब', 'कहाँ', 'क्यों' और ‘कैसे’ वाले प्रश्नों के उत्तर मौखिक एवं लिखित रूप से देते हैं|","कहानियाँ, चुटकुले, एकांकी, पत्र और सरल वर्णन सुनकर एवं  पढ़कर समझते हैं ।","परिच्छेद को पढ़कर समझते हैं ।","अपरिचित शब्द, वाक्य, सरल बातचीत और संवाद सुनकर एवं पढ़कर समझते हैं ।","विरामचिह्न का योग्य स्थान पर प्रयोग करते हैं |","‘गीत', ‘कविता', ‘पहेलियाँ', ‘दोहे'का आरोह-अवरोहयुक्त सामूहिक एवं व्यक्तिगत गान करते हैं |","शब्दों को उचित क्रम में रखकर अर्थपूर्ण वाक्य बनाते हैं |","शब्द के लिंग परिवर्तन को जानकर उसका व्यवहार में प्रयोग करते हैं |","परिच्छेद का मातृभाषा में अनुवाद करते हैं |","शब्दकोश का उपयोग करते हैं |","छात्र में रचनात्मक विचार, तार्किक चिंतन, विवेचनात्मक सोच जैसे कौशल विकसित होते हैं |","पहेलियाँ और चुटकुलों का निर्माण करते हैं |","शब्द के वचन परिवर्तन को जानकर उसका व्यवहार में प्रयोग करते हैं |","रोजमर्रा के व्यवहार की शब्दावली का प्रयोग करते हैं |","समानार्थी शब्दों, विरुद्धार्थी शब्दों, मुहावरों और कहावतों का वाक्य में प्रयोग करते हैं |","संज्ञा, सर्वनाम और विशेषण के प्रकार को समझते हैं |","किसी भी विषय या घटना पर अपनी राय देते हैं |"]},{"id":"7_eng","sheet":"7 Eng","name":"અંગ્રેજી","chapters":[{"title":"1. Water","span":4},{"title":"2. fairs and Fastivals","span":4},{"title":"3. The Guardians of The Green","span":4},{"title":"4. Success","span":4},{"title":"5. Nation First","span":4}],"objectives":["E7111: આઠ-દસ વાક્યની પાઠ્યસામગ્રી શ્રવણ અને વાંચન દ્વારા ચાવીરૂપ વિગતો તારવી બતાવે છે.","E7112: વાચન સામગ્રી આધારિત ઘટના અંગેના સંભવિત કારણોમાંથી યોગ્ય કારણ પસંદ કરે છે.","E7511: કેપિટલ અક્ષરો અને વિરામચિહ્નો (. / ? / ! / \" \") ને ઓળખી, ઉપયોગ કરી વાક્યો લખે છે.","E7122: પાઠ્યસામગ્રીના ભાવદર્શક શબ્દો (happy, sad, surprise...) શોધી તેનો વાક્યમાં પ્રયોગ કરે છે.","E7213: પોતે બનાવેલા વાક્યોને અનુભવના આધારે યોગ્ય ઘટનાક્રમ મુજબ લખે છે.","E7211: ઘટનાઓના વર્ણન (ચિત્ર, ફકરા, કોષ્ટક જેવા સ્વરૂપ)ને આધારે પરિચિત અને નવા શબ્દોની યાદી બનાવે છે.","E7215: આપેલ વિષય પર યોગ્ય શરૂઆત અને અંત સાથે મુદ્દાના આધારે ફકરામાં લખાણ લખે છે.","E7216: ફકરા સ્વરૂપે લખેલી વિગતોને યોગ્ય શીર્ષક આપે છે.","E7131: વિવિધ પાઠ્યસામગ્રીના મુખ્ય વિચારોને ઓળખી બતાવે છે.","E7132: પાઠ્યસામગ્રીમાં રહેલા પાત્રો, ઘટના, પ્રસંગો વિશે પોતાના ગમા-અણગમા વર્ગ સમક્ષ રજૂ કરે છે.","E7133: પાઠ્યસામગ્રી આધારિત ગમા-અણગમાના કારણો લેખિત સ્વરૂપે રજૂ કરે છે.","E7227: આસપાસના પર્યાવરણમાં ઉપલબ્ધ લખાણ અંગે પ્રશ્નોના જવાબ આપે છે.","E7412: આપેલ ગદ્ય સ્વરૂપમાં રહેલી વાચનસામગ્રીનો કેન્દ્રવર્તી વિચાર મૌખિક રીતે રજૂ કરે છે.","E7413: આપેલ નાટક જેવાં અન્ય સાહિત્ય સ્વરૂપોની વાચનસામગ્રીમાંથી સારસંદેશ રીતે રજૂ કરે છે.","E7414: પદ્યને શુદ્ધ ઉચ્ચાર, આરોહ-અવરોહ અને તાલ સાથે લયબદ્ધ રીતે મૌખિક રજૂ કરે છે.","E7611: ટૂંકા (short) અને લાંબા (long) સ્વર ધ્વનિઓમાં તફાવત ઓળખી શબ્દોનો ઉચ્ચાર કરે છે. (e.g. sit-seat, hit-heat, lid-lead)","E7221: સામાજિક અને સાંસ્કૃતિક વાતાવરણ આધારિત મુદ્દાના આધારે છ થી આઠ વાક્યો લખે છે.","E7222: આપેલ શબ્દોના આધારે પરિસ્થિતિનું વર્ણન લેખિત સ્વરૂપે 5 થી 7 વાક્યોમાં રજૂ કરે છે.","E7311: અનૌપચારિક પત્ર વાંચી તેનું વિષયવસ્તુ વર્ગ સમક્ષ પોતાની ભાષામાં રજૂ કરે છે.","E7312: આપેલ શબ્દોનો ઉપયોગ કરી પત્ર પૂર્ણ કરે છે. (જન્મદિવસ ભેટ માટે આભાર વ્યક્ત, શુભેચ્છા આપતા પત્રો વગેરે)"]},{"id":"7_sanskrit","sheet":"7 Sanskrit","name":"સંસ્કૃત","chapters":[{"title":"चित्रपदानि १ त: ३","span":2},{"title":"मेघो वर्षति","span":2},{"title":"कोरुक:","span":2},{"title":"हास्ययोग:","span":2},{"title":"चटक ! चटक !","span":2},{"title":"संख्या","span":2},{"title":"विश्वासौ नैव कर्तव्य:","span":2},{"title":"समय:","span":3},{"title":"आम्लं द्राक्षाफलम","span":3}],"objectives":["સરળ જોડાક્ષર યુક્ત શબ્દોનું અનુલેખન કરે છે.","ચિત્રોના આધારે તે વસ્તુઓનું નામ કે ક્રિયા ઓળખે અને સંસ્કૃતમાં લખે છે.","સરળ જોડાક્ષર યુક્ત શબ્દો સાથેના વાક્યોનું અનુલેખન કરે છે.","ઉદાહરણ અથવા આપેલ નિર્દેશને આધારે સંસ્કૃત ભાષામાં નવા શબ્દો અને વાક્યોની રચના કરે છે.","પરિચિત પરિસ્થિતિમાં સાદી સૂચનાઓ, આદેશો અને પ્રશ્નો સાંભળીને સમજે છે.","પરિચિત પરિસ્થિતિમાં ટૂંકી વાતચીત અને સંવાદ કરે છે.","ચિત્રો અને અભિનયનો ઉપયોગ કરીને પૂછાયેલા દૈનિક વ્ય.ના પ્રશ્નોના જવાબ સંસ્કૃતમાં આપે છે.","સાદા તથા જોડાક્ષર યુક્ત શબ્દો અને વાક્યોનું સસ્વર વાંચન કરે છે અને સમજે છે.","સરળ પદ્યો (સુભાષિતો, પ્રહેલિકા અને ગીતો) તેમજ ટૂંકી, સરળ ચિત્રવાર્તાઓ સાંભળીને સમજે છે.","સાદા, સરળ જોડાક્ષર યુક્ત શબ્દો સાથેના ગેય સુભાષિતો, ગીતોનુ લયબદ્ધ પઠન અને ગાન કરે છે.","1 થી 50 સુધીની સંખ્યા સાંભળીને સમજે છે.","1 થી 50 સુધીની સંખ્યા સમજીને બોલે છે.","સરળ જોડાક્ષર યુક્ત શબ્દો સાથેના વાક્યોનું શ્રુતલેખન કરે છે.","પાઠ્યપુસ્તકના આધારે ફકરા, કાવ્યપંક્તિ વગેરેના આધારે પૂછેલા પ્રશ્નોના જવાબ સંસ્કૃતમાં લખે છે.","પા, અડધા અને પોણા કલાક સાથેનો સમય સાંભળીને સમજે છે.","પા, અડધા અને પોણા કલાક સાથેના સમયનું કથન કરે છે.","ઘડિયાળમાં જોઇને પા, અડધા અને પોણા કલાક સાથેના વાંચન કરે છે.","ટૂંકી વાતચીત અને સંવાદ સાંભળીને સમજે છે.","સરળ પદ્યોનો શુદ્ધ પાઠ કરે છે તેમજ ટૂંકી અને સરળ ચિત્ર વાર્તાઓ કહે છે.","કંઠસ્થ કરેલ સુભાષિત કે પદ્યના કોઈ ભાગનું લેખન કરે છે."]}],"2":[{"id":"7_guj_2","sheet":"7 Guj (2)","name":"ગુજરાતી","chapters":[{"title":"વાગે છે રે વાગે છે","span":2},{"title":"સરહદની સફરે","span":2},{"title":"સમરથલાલનો સન્માન સમારંભ","span":2},{"title":"રે પંખીડા સુખેથી ચણજો","span":2},{"title":"દાદાજીનો પત્ર","span":2},{"title":"આખરે ચૂલો ચેત્યો !","span":2},{"title":"સફળ યાત્રા","span":2},{"title":"અંતિમ પ્રયાસ","span":2},{"title":"ઘડવૈયા","span":2},{"title":"જાદુઈ થેલો","span":1},{"title":"મોતીમાળા","span":1}],"objectives":["કાવ્યને સાંભળી વાંચીને તેના ભાવાર્થને સમજે છે.","શબ્દમાં લગતા પ્રત્યયને ઓળખે અને તેવા અન્ય શબ્દો બનાવી શકે છે.","અનુભવેલ ઘટનાનું વર્ણન લેખિત સ્વરૂપમાં કરી શકે છે. (અહેવાલ લેખન કરી શકે છે.)","એકમમાં કે વ્યવહારમાં વપરાતા તળપદા શબ્દોના શિષ્ટ અર્થ આપી શકે છે.","આપેલા શબ્દો કે શબ્દ સમુહમાં આવતા ભાવને ઓળખી શકે છે. (દેખાવ, ગુણ, ક્રિયા વગેરે)","આપેલા શબ્દોના લિંગને ઓળખી તેમાં ફેરફાર કરી નવા શબ્દોકે વાક્યો બનાવી શકે છે.","કાવ્યને લય તાલ સહિત સમૂહ ગણ કરી શકે છે. કંઠસ્થ કરે.","પદ્યમાંથી ગદ્યમાં રૂપાંતર કરે છે.","પત્ર લેખનના મહત્વના મુદા વિશે ખ્યાલ મેળવી. પત્રલેખન કરે.","સર્વનામ અને તેના પ્રકારો વિશે જાણે અને તે મુજબ વાક્ય ફેરફાર કરી શકે.","આપેલ વાક્ય આધારે પ્રશ્ન સૂચક શ્બદોના આધારે પ્રશ્ન વાક્ય બનાવી શકે છે.","અનુભવેલ ઘટના કે પ્રસંગોને આધારે યોગ્ય તારણ કાઢી શકે છે.","સંયોજકો વિશે જાણી સમજીને તેવા શબ્દો શોધી શકે તથા વાક્ય રચનામાં ઉપયોગ કરી શકે છે.","આપેલ માહિતી કે ફકરા આધારે પ્રશ્નોના જવાબ આપી શકે છે.","વિશેષણ ના પ્રકાર ઓળખે અને વાક્ય પ્રયોગ કરી શકે અથવા વાક્યમાં વપરાયેલ વિશેષણ શોધી શકે.","શબ્દકોશનો ઉપયોગ કરી શકે.  (શબ્દકોશના ક્રમમાં શબ્દો ગોઠવવા કે નવા શબ્દો ઉમેરવા)","કાવ્યમાં વપરાયેલ પ્રાસયુક્ત શબ્દો શોધી શકે છે. તથા અન્ય શબ્દો બનાવી શકે છે.","કાવ્યને કંઠસ્થ કરી કાવ્ય પૂર્તિ કરી શકે છે.","વાક્યોને ઘટનાક્રમ અનુસાર લખી શકે છે. ઘટનાક્રમ ને સમજે છે.","આપેલ દુહા, ચોપાઈ, હાઇકુ, મુક્તક કે સુક્તિનો વિચાર વિસ્તાર કરી શકે છે."]},{"id":"7_maths_2","sheet":"7 Maths (2)","name":"ગણિત","chapters":[{"title":"રાશિઓની તુલના","span":3},{"title":"સંમેય સંખ્યાઓ","span":3},{"title":"પરિમિતિ અને ક્ષેત્રફળ","span":2},{"title":"બીજ ગણિતિય પદાવલી","span":4},{"title":"ઘાત અને ઘાતાંક","span":3},{"title":"સંમિતિ","span":2},{"title":"ઘન આકારો નું પ્રત્યક્ષીકરણ","span":3}],"objectives":["ટકાનું ગુણોતર અને ગુણોતરને ટકામાં રૂપાંતર કરી કોયડા ઉકેલે છે.","રોજિંદજીવન વ્યવહારમાં મૂળ રાશિમાં થતાં વધારા કે ઘટાડાને ટકામાં દર્શાવે છે તથા તેના આધારિત કોયડાઓ ઉકેલે છે.","સૂત્રની મદદથી સાદાવ્યાજની ગણતરી કરે છે.","સંમેય સંખ્યા ની ઓળખ અને સંખ્યારેખા પર નિરૂપણ કરી શકે","અપૂર્ણાકોના સરવાળા અને બાદબાકી કરી શકે છે","અપૂર્ણાકોના ગુણાકાર અને ભાગાકાર કરી શકે છે","સમાંતરબાજુ ચતુષ્કોણ અને ત્રિકોણ નું ક્ષેત્રફળ શોધે છે.","સુત્રની મદદથી વર્તુળનો પરિઘ અને ક્ષેત્રફળ શોધે છે.","પદાવલિ ની રચના સમજ તેમજ તેના પ્રકારો સમજે છે","સજાતીય  અને વિજાતીય પદ વિશે સમજ કેળવે છે.","બેઝિક પદાવલીઓ ના સરવાળા બાદબાકી કરે છે","પદાવલિ ની કિંમત શોધી શકે છે","પુનરાવર્તિત ગુણાકારને ઘાત સ્વરૂપે દર્શાવે છે.","ઘાતાંકના નિયમો જાણે અને ઉપયોગ થતો હોય તેવા ઉદાહરણ","દશાંશ સંખ્યા ને પ્રમાણિત સ્વરૂપમાં નિરૂપણ કરે છે","બહુકોણ માટે સંમિતિની સંખ્યા તેમજ તેના પ્રકાર સમજે છે","પરિભ્રમનીય સમિતિ ના ઉદાહરણો અને કક્ષા ની સમજ કેળવે છે.","ત્રિ-પરિમાણીય આકારો રજૂ કરે છે.તથા ફલક,ધાર, અને શિરોબિંદુ વિશે સમજે છે.","સમતલીય આકૃતિઓ અને ઘન આકારો ની સંકલ્પના સમજે","isometric dot paper અને ગ્રાફ પેપર ની મદદથી વિવિધ આકારો દોરી શકે છે"]},{"id":"7_sci_2","sheet":"7 Sci (2)","name":"વિજ્ઞાન","chapters":[{"title":"પ્રાણીઓ & વનસ્પતિઓમાં વહન","span":4},{"title":"વનસ્પતિઓમાં પ્રજનન","span":4},{"title":"ગતિ અને સમય","span":2},{"title":"વિદ્યુતપ્રવાહ & તેની અસરો","span":3},{"title":"પ્રકાશ","span":3},{"title":"જંગલો","span":2},{"title":"દુષિત પાણી","span":2}],"objectives":["પ્રાણીઓમાં રુધિરનુંવહન તથા રુધિરના ઘટકો વિશે સમજે છે.","હદય ની રચનાં તથા તેનું  મહત્વ સમજે છે.","મનુષ્યનાં ઉત્સર્જન તંત્ર વિશે જાણે છે.","વનસ્પતિઓમાં ઘટકોના વહન વિશે સમજે છે.","વનસ્પતિઓમાં પ્રજનનના પ્રકારો સમજે છે","પરાગનયન તથા તેના પ્રકારો વિશે સમજે છે.","ફલનની ક્રિયા અને તેનુ મહત્વ જાણે છે","બીજનો ફેલાવો કેવી રીતે થાય છે તે વિશે જાણે છે.","ઝડપ નું સૂત્ર સમજે અને તેને આધારે સાદી ગણતરી કરે છે","અંતર સમયનો આલેખ અને તેનું અર્થઘટન કરે છે","વિધુત ના ઘટકો ની સંજ્ઞાઓ જાણે તેમજ વિધુત પરિપથ ની આકૃતિ દોરી શકે","વિદ્યુતપ્રવાહની ઉષ્મીય & ચુંબકીય અસરો વિશે સમજે છે.","M.C.B નાં ઉપયોગ અને વિદ્યુત ઘંટડી ની રચના & કાર્ય પધ્ધતિ વિશે જાણે છે.","અરીસા અને લેન્સને દેખાવ રચના અને કાર્ય જેવા લક્ષણોને આધારે ઓળખે છે","અંતર્ગોળ અને બહિર્ગોળ અરીસા માં મળતા પ્રતિબિંબ ના સ્થાન ને જાણે છે","પ્રકાશના વિભાજનની ઘટના સમજે અને અન્ય ઉદાહરણો  જાણે","જંગલોનુ મહત્વ જાણે અને તેના રોજીંદા ઉપયોગની સમજ","વરસાદ અને જમીનના ધોવાણ અટકાવવાના ઉપાયો જાણે","પાણી નુ મહત્વ તેનું પ્રદૂષણ તેમજ વોટર ટ્રીટમેન્ટ ની પ્રક્રિયા જાણે છે અને દૂષિત પાણી થી થતા નુકસાન સમજે","પ્રોજેક્ટ અને નમુના નિર્માણ કાર્ય કરી શકે છે (પાણી નું પ્રદુષણ જમીન નું પ્રદૂષણ)"]},{"id":"7_ss_2","sheet":"7 SS (2)","name":"સામાજિક વિજ્ઞાન","chapters":[{"title":"એકમ -5","span":1},{"title":"એકમ -6","span":1},{"title":"એકમ -7","span":1},{"title":"એકમ -8","span":3},{"title":"એકમ -9","span":1},{"title":"એકમ -13","span":4},{"title":"એકમ -14","span":2},{"title":"એકમ -17","span":3},{"title":"એકમ -18","span":4}],"objectives":["આજીવિકાઓની રીતો અને વિસ્તારની ભૌગોલિક સ્થિતિ વચ્ચેના સંબંધ સમજશે","વિચરતી જાતિઓ વિષે માહિતી મેળવી તેમના જીવનની વિશેષતાઓ જાણવા પ્રયાસ કરે છે.","નવા ધાર્મિક વિચારો અને ચળવળોનો ઉદભવ થયો તે માટેના પરિબળોનું વિશ્લેષણ કરે છે","પ્રાદેશિક,સંસ્કૃતિક વારસાને સમજે છે.","સંસ્કૃતિના ઘડતર અને વિકાસને સમજી જાળવવાનો પ્રયાસ કરે છે.","મંદિરો,મકબરા અને મસ્જિદોના ઉદાહરણો વડે વિશિષ્ટ શૈલી અને ટેક્નોલોજીથી બંધાયેલા સ્થાપત્યોનું વર્ણન કરે છે.","અઢારમી સદીના જુદા-જુદા શાસકોની નીતિઓ વચ્ચે સરખામણી કરે છે.","કુદરતી આપત્તિઓ અને માનવસર્જિત આપત્તિઓનાં તફાવતને સમજે છે.","કુદરતી આપત્તિઓ વખતે લેવાના પગલાઓ વિષે સમજાવે છે.","માનવસર્જિત આપત્તિઓ વખતે લેવાના પગલાઓ વિષે સમજાવે છ","પુર,ભૂકંપ,દુષ્કાળ વગેરે કુદરતી આપત્તિઓ આવવાના કારણોનું વિશ્લેષણ કરે છે","કુદરતી સ્ત્રોતો નાં સંરક્ષણ ની જરૂરિયાત પ્રત્યે સંવેદનશીલ બને છે.જેમકે હવા,પાણી,ઉર્જા","ભારત અને વિશ્વના વિવિધ આબોહવાકીય પ્રદેશો અને તેમાં રહેતા લોકોના જીવન વિષે જાણે છે","સમાજના જુદા-જુદા વિભાગોની મહિલાઓ દ્વારા સામનો કરાયેલા અત્યાચારો અને કારણોનું વિશ્લેષણ કરે છે","ભારતના વિવિધ પ્રદેશોમાં વિવિધ મહિલાઓની સિધ્ધિઓ જાણે છે","યોગ્ય ઉદાહરણો સાથે વિવધ ક્ષેત્રોમા મહિલાઓ નું યોગદાન દર્શાવે છે","સમાચાર પત્રોના યોગ્ય ઉદાહરણ સાથે મીડિયાની કામગીરી સમજે છે","જાહેરાત પત્રો બનાવે છે","વિવિધ પ્રકારના બજારોનો તફાવત સમજે છે.","વિવિધ પ્રકારના બજારો કે સ્થળો સુધી કેવી રીતે માલસામાન પહોચાડવામાં આવે છે તે જાણે છે."]},{"id":"7_hindi_2","sheet":"7 Hindi (2)","name":"હિન્દી","chapters":[{"title":"1 बेटी","span":2},{"title":"2 हम भी बने महान","span":2},{"title":"3 सच्चा हीरा","span":2},{"title":"4 देश के नाम संदेश","span":2},{"title":"5 धरती की शान","span":2},{"title":"6 मालवजी फौजदार","span":3},{"title":"7 बढे चलो","span":2},{"title":"8 मुस्कान के मोती","span":2},{"title":"9 समय सारणी","span":1},{"title":"10 अंदाज अपना अपना","span":2}],"objectives":["कविता को सुनकर एवं पढकर समझते है।","विरुद्धार्थी शब्दों का वाक्य में प्रयोग करते है।","सरल वर्णन सुनकर एवं पढकर समझते है।","विशेषण के प्रकारों को समझते है।","कहानी को सुनकर एवं पढकर समझते है।","शब्दों को उचित क्रम में रखकर अर्थपूर्म वाक्य बनाते है।","पत्र सुनकर एवं पढकर समझते है।","किसी भी विषय या घटना पर अपनी राय देते है।","गीत सुनकर एवं पढकर समझते है।","क्या, कौन, कहाँ, कब, क्यों और कैसे वाले प्रश्नों के उत्तर देते है।","एकांकी सुनकर एवं पढकर समझते है।","समानार्थी शब्दों का वाक्य में प्रयोग करते है।","अपरिचित शब्द, वाक्य, सरल बातचीत और संवाद सुनकर और पढकर समझते है।","कहानी का विकास और विस्तार करते है।","भाषा की शाब्दिक वाक्य संबंधित खूवियों को जानकर उसका उचित प्रयोग करते है।","चुटकुले सुनकर एवं पढकर समझते है।","जुथचर्चा, प्रश्नोत्तर आदि में हिस्सा लेते है।","समय सारिणी (पाठशाला, बस या रेल अड्डा तथा प्रसारलमाध्यमों) का उपयोग करते है।","शब्द के लिंग परिवर्तन को जानकर उसका व्यवहार में प्रयोग करते है।","शब्द के वचन परिवर्तन को जानकर उसका व्यवहार में प्रयोग करते है।"]},{"id":"7_eng_2","sheet":"7 Eng (2)","name":"અંગ્રેજી","chapters":[{"title":"6. Value the Values","span":4},{"title":"7. Teamwork","span":4},{"title":"8. Express Yourself","span":4},{"title":"9. Feel It, Live It","span":4},{"title":"10. Life Skills","span":4}],"objectives":["Action Song યોગ્ય હવાબહાવ અને અભિનય સાથે ગાય છે.","વિવિધ રમતો, ભાષાકીય રમતો અંગેની સૂચનાઓ સંભાળે છે અને અનુસરે છે.","યોગ્ય વિરામચિન્હો નો ઉપયોગ કરી સાદા અંગ્રેજી વાક્યોનો અનુલેખન કરે છે.","ભૂતકાળની ક્રિયાઓનું વર્ણન કરે છે ઉદા.: Yesterday was Sunday.","વાર્તા, કાવ્ય સાંભળીને અને વાંચીને સમજે છે અને પ્રશ્નોના જવાબ આપી શકે છે.","વસ્તુના કદ આકાર રંગ સંખ્યા અને વજન વિશે ચારથી પાંચ શબ્દો જણાવે છે.","આપેલ લખાણ સમજપૂર્વક વાંચે છે અને લખાણની વિગતો સમજે છે.","પોતાના પરિચય ક્ષેત્રના શબ્દો શબ્દકોશમાંથી શોધે છે અને તેનો ઉપયોગ કરી શકે છે.","આપેલ શબ્દોના સમાન ઉચ્ચાર વાળા શબ્દો શોધી શકે છે.","પોતાના માતા-પિતા, ભાઈ, બહેન અને મિત્રોનો સામાન્ય પરિચય આપે છે.","in, into, on, under જેવા શબ્દોનો ઉપયોગ કરી વસ્તુના સ્થાનને દર્શાવી શકે છે.","આપેલ શબ્દોનો ઉપયોગ કરી સાદા અંગ્રેજી વાક્યો બનાવી શકે છે.","આપેલ શબ્દોને શબ્દકોશના કે Alphabates ના ક્રમમાં ગોઠવી શકે છે.","આપેલ ફકરા કે માહિતી પરથી સરળ પ્રશ્નોનો ઉત્તર લખી શકે છે.","And, But, or નો ઉપયોગ કરી શબ્દ કે વાક્યોને જોડી શકે છે.","ચિત્રમાં રહેલા તફાવતોને શોધી શકે છે.","102 થી 10000 સુધીની સંખ્યાને વાંચી અને લખી શકે છે તેમજ વ્યવહારમાં ઉપયોગ કરી શકે છે.","પોતાના સામાન્ય પરિચય આપી અને સમજી શકે છે.","સ્થાનિક પર્યાવરણમાં રહેલ વસ્તુઓના માધ્યમથી અંગ્રેજી વાંચી શકે છે.","અધૂરી વાર્તાને આપેલ શબ્દોથી આગળ વધારી લખી શકશે."]},{"id":"7_sans_2","sheet":"7 Sans (2)","name":"સંસ્કૃત","chapters":[{"title":"1 प्रहेलिकाः","span":3},{"title":"2 वार्तालापः","span":3},{"title":"3 सुभाषितानि","span":3},{"title":"4 धरा गूर्जरी","span":2},{"title":"5 योजकः तत्र दुर्लभः","span":3},{"title":"6 विज्ञानस्य चमत्काराः","span":3},{"title":"7 सूक्तयः","span":3}],"objectives":["સરળ પદ્યો (સુભાષિતો, પ્રહેલિકા અને ગીતો) તેમજ ટૂંકી અને સરળ ચિત્રવાર્તાઓ સાંભળીને સમજે છે.","સરળ જોડાક્ષર યુક્ત શબ્દોનું અનુલેખન કરે છે.","સાદા તથા જોડાક્ષર યુક્ત શબ્દો અને વાક્યોનું સસ્વર વાચન કરે છે અને સમજે છે.","ટૂંકી વાતચીત અને સંવાદ સાંભળીને સમજી શકશે.","ચિત્રો અને અભિનયનો ઉપયોગ કરીને પૂછાયેલાં દૈનિક વ્યવહારના પ્રશ્નોના જવાબ શક્યતઃ સંસ્કૃતમાં આપી શકશે.","પરિચિત પરિસ્થિતિમાં ટૂંકી વાતચીત અને સંવાદ કરી શકશે.","સરળ પદ્યોનો શુદ્ધ પાઠ કરી શકશે તેમજ ટૂંકી અને સરળ ચિત્ર વાર્તાઓ કહે છે.","પાઠ્યપુસ્તકમાં સમાવિષ્ટ સુભાષિતો, સૂક્તિઓ તેમજ શ્લોકો અંગે સભાનતા કેળવશે અને વ્યવહારમાં ઉપયોગ કરશે.","સાદા, સરળ જોડાક્ષર યુક્ત શબ્દો સાથેના ગેય સુભાષિતો અને ગીતોનું લયબદ્ધ પઠન અને ગાન કરે છે.","ઉદાહરણ અથવા આપેલ નિર્દેશને આધારે સંસ્કૃત ભાષઆમાં નવા શબ્દો અને વાક્યોની રચના કરે છે.","વિવિધ ઉત્સવોની ઉજવણીમાં ભારતીય પરંપરાઓના પાલન માટે પ્રતિબદ્ધ બનશે.","પરિચિત પરિસ્થિતિમાં સાદી સુચનાઓ, આદેશો અને પ્રશ્નો સાંભળીને સમજી શકશે.","પાઠ્યપુસ્તકના આધારે પૂછેલા સાદા પ્રશ્નોના જવાબ સંસ્કૃતમાં લખી શકશે.","સરળ જોડાક્ષર યુક્ત શબ્દો સાથેના વાક્યોનું અનુલેખન કરી શકશે.","પા, અડધા અને પોણા કલાક સાથેનો સમય સાંભળીને સમજે છે.","ચિત્રો અને અભિનયનો ઉપયોગ કરીને પૂછાયેલાં દૈનિક વ્યવહારના પ્રશ્નોના જવાબ શક્યતઃ સંસ્કૃતમાં આપી શકશે.","ચિત્રના આધારે તે વસ્તુનું નીમ કે ક્રિયા સંસ્કૃતમાં લખી શકશે.","કંઠસ્થ કરેલ સુભાષિત કે પદ્યના કોઈ ભાગનું લેખન કરે છે.","પાઠ્યપુસ્તકમાં સમાવિષ્ટ વિષયવસ્તુના આધારે ભારતીય સંસ્કૃતિના સનાતન મૂલ્યો અંગે જાગૃત થશે તેમજ તેના પાલન માટે તત્પરતા કેળવે છે.","સરળ ગુજરાતી શબ્દો તથા વાક્યોનો સંસ્કૃતમાં અનુવાદ કરે છે."]}]},"8":{"1":[{"id":"8_guj","sheet":"8 Guj","name":"ગુજરાતી","chapters":[{"title":"આ તો ઈશ તણો આવાસ","span":2},{"title":"સાઈકલ-સવારીની ખાટી મીઠી","span":2},{"title":"ગઢની રઢ છોડો!","span":2},{"title":"અષાઢે","span":2},{"title":"ખોટો જવાબ","span":2},{"title":"બકોર પટેલનો કારેલાં પ્રયોગ","span":2},{"title":"ભૈ માણસ છે!","span":2},{"title":"ઘર","span":2},{"title":"મજાનો ખજાનો","span":2},{"title":"દુનિયા અમારી","span":2}],"objectives":["આપેલા મુદ્દાઓને લક્ષ્યમાં રાખીને શ્રવણ દ્વારા વિગતો તારવી બતાવે છે.","કાવ્ય પંક્તિઓનોને સમજી અર્થ આપી શકે છે/.","શબ્દસમૂહ માટે એક શબ્દ, રૂઢીપ્રયોગ વગરેનો અર્થ સમજી વ્યવહારમાં ઉપયોગ કરતા શીખે છે.","લેખન કરવાના પ્રસંગોમાં પોતાની ભાષાકીય સજ્જતાનો ઉપયોગ કરે છે.","ભાવાત્મક અભિવ્યક્તિ કરવા માટે સમુચિત શબ્દો અને વક્યરચનાઓ પ્રયોજે છે.","પાઠ્યસામગ્રીના નમૂનાઓ અને પોતાના અનુભવોની સરખામણી રજૂ કરે છે.","કલાત્મક અક્ષરાંકન કરે છે.","સ્વરથી શરૂ થતા અને સ્વરાંત શબ્દોની યાદી બનાવે છે.","ચોક્કસ વ્યક્તિ,કાર્યરીતિ,ભાવ,સ્થિતિ,સ્થળને અનુરૂપ પરિપૃચ્છા કરવા માટે જરૂરી પ્રશ્નો (શું,કોણ,ક્યાં,ક્યારે,કેવી રીતે,કેમ,કેટલું)તૈયાર કરે છે.","શબ્દ બદલીને વાક્યરચનાઓ નિપજાવે છે.","તારવેલી વિગતોના ટૂંકા પરિચ્છેદમાં લેખિત સ્વરૂપે રજૂ કરે છે.","શીખી ગયેલા ભાષાના ઘટકોનો લેખનમાં ઉપયોગ કરી બતાવે છે.","શબ્દોનો અંગવિસ્તાર કરે છે.","શબ્દ,શબ્દ્સમૂહ,કહેવત અને રૂઢિપ્રયોગનો ઉપયોગ કરી અર્થપૂર્ણ વાક્ય,સંવાદ,પરિચ્છેદ,વાર્તા અને કાવ્યની રચના કરે છે.","શબ્દસમૂહ માટે એક શબ્દનો ઉપયોગ કરે છે.","એકોક્તિ,મૂક અભિનય અને પાત્ર અભિના રજૂ કરે છે.","પોતાના કે અન્યના સામાજિક અનુભવો જણાવે છે,સાંભળે છે; તેને લગતી લાગણી વ્યક્ત કરે છે અને તે માટેનાં કારણો આપે છે.","અગાઉ શીખી ગયેલા ભાષારચનાના ઘટકો(રૂઢિપ્રયોગ,કહેવતો અને ઉખાણાં) નો ઉપયોગ નવા ઘટકો શીખવા માટે કરે છે.","અપરિચિત શબ્દો(વિશેષત: બોધાત્મક અને ભાવાત્મક)ના અર્થની ધારણા કરે છે. શોધખોળ કરે છે અને તારવે છે.","પુસ્તકોમાંથી ગુણાત્મક માહિતી પ્રાપ્ત કરવા પ્ર્યુક્તિઓનું અંવેષણ શોધખોળ કરે છે."]},{"id":"8_maths","sheet":"8 Maths","name":"ગણિત","chapters":[{"title":"સંમેય સંખ્યાઓ","span":2},{"title":"એક ચલ સુરેખ સમીકરણ","span":3},{"title":"ચતુષ્કોણની સમજ","span":3},{"title":"માહિતીનું નિયમન","span":4},{"title":"વર્ગ અને વર્ગમૂળ","span":4},{"title":"ઘન અને ઘનમૂળ","span":4}],"objectives":["પેટર્ન/ઉદાહરણ દ્વારા સંમેય સંખ્યાઓના બેઝીક ક્રિયાઓ વિશેના ગુણધર્મોનું સામાન્યીકરણ કરે છે અને ગુણધર્મોનો ઉપયોગ કરી સાદુરૂપ આપે છે.","સંમેય સંખ્યા માટે વિભાજનનો ગુણધર્મ જાણે છે.","એક બાજુ સુરેખ પદાવલી અને બીજી બાજુ સંખ્યા હોય તેવા સમીકરણનો ઉકેલ મેળવે છે.","બંને બાજુ ચલ હોય તેવા સમીકરણનો ઉકેલ મેળવે છે.","સમીકરણ નું સરળ સ્વરૂપ માં રૂપાંતરણ કરે છે.","બહુકોણ અને તેના વિવિધ પ્રકારો વિશે સમજે છે.","ચતુષ્કોણના ગુણધર્મોના આધારે તેના પ્રકારો ઓળખે છે.","ચતુષ્કોણના ખૂણાઓ અને બાજુઓના માપના ગુણધર્મોનો ઉપયોગ કરી કોયડા ઉકેલે છે.","આપેલ માહિતી પરથી સ્તંભ આલેખ દોરે છે.","આપેલ માહિતી પરથી વર્તુળ આલેખ દોરે છે.","તક અને સંભાવના વચ્ચેનો સંબંધ જણાવે છે.","તક અને સંભાવનાના વ્યવહારિક કોયડા ઉકેલે છે.","વર્ગ સંખ્યા અને તેની વિવિધ લાક્ષણિકતાઓ જણાવે છે.","વિવિધ રીતો દ્વારા આપેલ સંખ્યાના વર્ગ કરે છે.","આપેલ સંખ્યાને નાનામાં નાની કઈ સંખ્યા વડે ગુણવાથી કે ભાગવાથી પૂર્ણવર્ગ સંખ્યા મળે તે શોધે છે.","આપેલ સંખ્યા ધરાવતી પાયથાગોરિયન ત્રિપુટી શોધે છે.","ઘન સંખ્યા અને તેની વિવિધ લાક્ષણિકતાઓ જણાવે છે.","અવિભાજ્ય અવયવીકરણની મદદથી ઘનમૂળ શોધી શકે છે.","અનુમાનની રીતે ઘનમૂળ શોધે છે.","આપેલ સંખ્યાને નાનામાં નાની કઈ સંખ્યા વડે ગુણવાથી કે ભાગવાથી પૂર્ણઘન સંખ્યા મળે તે શોધે છે."]},{"id":"8_sci","sheet":"8 Sci","name":"વિજ્ઞાન","chapters":[{"title":"પાક ઉત્પાદન અને વ્યવસ્થાપન","span":3},{"title":"સૂક્ષ્મજીવો મિત્ર અને શત્રુ","span":4},{"title":"કોલસો અને પેટ્રોલિયમ","span":3},{"title":"દહન અને જ્યોત","span":4},{"title":"વનસ્પતિઓ અને પ્રાણીઓનું સંરક્ષણ","span":3},{"title":"પ્રાણીઓમાં પ્રજનન","span":3}],"objectives":["ખેતીના ઓજારો ને કાર્યોને આધારે વર્ગીકૃત કરે છે.","ખેતપદ્ધતિઓ નાં વૈજ્ઞાનિક ખ્યાલોને રોજિંદા જીવનમાં લાગુ કરે છે.","આધુનિક સિંચાઈ પદ્ધતિઓ વિશે માહિતગાર થાય છે. .","સૂક્ષ્મજીવોનાં વ્યાપારી અને ઔષધીય ઉપયોગ વિશે સમજ કેળવે છે..","સૂક્ષ્મજીવોની સ્લાઇડ તૈયાર કરે છે અને તેમના સૂક્ષ્મદર્શિત લક્ષણોનું વર્ણન કરે છે.","સજીવો માટેનાં હાનિકારક સૂક્ષ્મજીવો વિશે જાણે છે..","નાઈટ્રોજનચક્રની પ્રક્રિયા સમજી નામનિદર્શન વાળી આકૃતિ/ફ્લોચાર્ટ દોરે છે.","ખનીજ કોલસા ને તેમના ગુણધર્મો, લાક્ષણિકતાના આધારે વર્ગીકૃત કરે છે","પેટ્રોલિયમના શુદ્ધિકરણ વિશે સમજ મેળવે છે.","શીખેલા વૈજ્ઞાનિક ખ્યાલોને રોજિંદા જીવનમાં લાગુ કરે છે અને પર્યાવરણના રક્ષણ માટે પ્રયત્ન કરે છે.","દહનની પ્રક્રિયા અને ઘટનાઓને સમજાવે છે.","જ્યોતનું બંધારણ અને મીણબત્તી ના વિવિધ ભાગોની નામનિદર્શન વાળી આકૃતિ/ફ્લોચાર્ટ દોરે છે.","આગ ને નિયંત્રિત કરવાની કાર્યપદ્ધતિ અને તેના ઉપાયો વિશે વર્ણવે છે.","બળતણની નુકસાનકારક અસરો વિશે માહિતગાર થાય છે.","વનનાબુદી અને તેના કારણો વિશે માહિતગાર થાય છે..","વનનાબુદી ના ગંભીરપરિણામો થી પર્યાવરણના રક્ષણ માટે પ્રયત્ન કરે છે.","જંગલોની વનસ્પતિસૃષ્ટિ અને પ્રાણીસૃષ્ટિ વિશે માહિતગાર થાય છે.","પ્રજનન અંગો ની રચના અને કાર્યના આધારે તેના પ્રકારો પાડે છે.","લિંગી પ્રજનન પ્રક્રિયા અને ઘટનાઓને સમજાવે છે.","અલિંગી પ્રજનન પ્રક્રિયા અને ઘટનાઓને સમજાવે છે"]},{"id":"8_ss","sheet":"8 SS","name":"સામાજિક વિજ્ઞાન","chapters":[{"title":"ભારતમાં યુરોપિયનો અને અંગ્રેજી શાસનની સ્થાપના","span":2},{"title":"સંસાધન","span":3},{"title":"ભારતમાં બ્રિટિશ શાસન","span":2},{"title":"ખનિજ અને ઊર્જા","span":2},{"title":"ભારતીય બંધારણ","span":2},{"title":"ભારતનો પ્રથમ સ્વાતંત્ર્યસંગ્રામ","span":1},{"title":"ખેતી","span":2},{"title":"સંસદ અને કાયદો","span":4},{"title":"અંગ્રેજ સમયનાં શહેરો","span":2}],"objectives":["બ્રિટીશ ઇસ્ટ ઇન્ડિયા કંપની ભારતમાં સર્વોચ્ચ સત્તા કઈ રીતે બની તે સમજે છે અને સમજ પ્રદર્શિત કરે છે.","અંગ્રેજ શાસનના વહીવટી તંત્રને જાણે છે.","પૃથ્વી પરના માનવીય અને કુદરતી સંસાધનોના અસમાન વિતરણનું વિશ્લેષણ કરે છે.","તમામ વિસ્તારના વિકાસને જાળવી રાખવા માટે કુદરતી સંસાધનોના ન્યાયિક ઉપયોગને દર્શાવે છે.","સંસાધનોના સંરક્ષણના ઉપાયો જાણે છે.","ભારતના વિવિધ પ્રાંતોમાં બ્રિટીશ સરકારની ખેતી વિષયક ભેદભાવની નીતિની અસર સમજે છે.","જનજાતિના સમૂહોની પ્રવૃતિઓ જાણે છે.","અગત્યના કુદરતી ખનીજોનું વર્ગીકરણ દર્શાવે છે. (દા.ત.કોલસો અને ખનીજતેલના કેન્દ્રોને દર્શાવે છે.","ઉર્જાના બિનપરંપરાગત સ્ત્રોતનો ઉપયોગ જાણે છે.","ભારતીય બંધારણના સંદર્ભમાં પોતાના મૂળભૂત હકો અને ફરજોને યોગ્ય ઉદાહરણો સાથે સમજે છે.","આપેલ પરિસ્થિતિમાં પ્રોત્સાહન, રક્ષણ અને ઉલ્લંઘનના સંદર્ભમાં મૂળભૂત અધિકારોની જાણકારીનો ઉપયોગ કરે છે.","1857ના સ્વાતંત્ર્યસંગ્રામના કારણો, તેનું સ્વરૂપ, તેનો ફેલાવો અને મળેલ પદાર્થ પાઠનું વર્ણન કરે છે.","જુદા જુદા પાકોના ઉત્પાદન માટે જાણીતા મહત્ત્વના દેશોમાં જવાબદાર પરિબળોનું  વિશ્લેષણ કરે છે.","નકશામાં વિવિધ દેશો વચ્ચે ખેતી અને વિકાસ માટેની વિવિધતા દર્શાવતા રંગો પૂરે.","રાજ્ય અને સંઘ સરકાર વચ્ચેનો તફાવત સમજે છે.","લોકસભા ચૂંટણી પધ્ધતિ વર્ણવે છે,","સંસદીય મતક્ષેત્રોને નકશામાં જોઈ પોતાના મતક્ષેત્રની શોધ કરી સ્થાનિક સંસદસભ્યનું નામ આપે છે.","સંસદના બન્ને ગૃહો વિશે જાણે છે.","સંસ્થાનવાદ સમયે ભારતમાં હસ્તકલા ઉદ્યોગ અને નવા શહેરીકરણનું પૃથક્કરણ કરે છે.","અંગ્રેજ સમયના કાપડઉદ્યોગો અને લોખંડ-પોલાદ ઉદ્યોગો વિશે માહિતગાર થાય છે."]},{"id":"8_hindi","sheet":"8 Hindi","name":"હિન્દી","chapters":[{"title":"तेरी है जमीं","span":2},{"title":"ईदगाह","span":2},{"title":"अंतरिक्षपरी  सुनीता विलियम्स","span":2},{"title":"उठो, धरा के अमर सपूतो","span":2},{"title":"सवाल बालमन के","span":2},{"title":"भरत","span":2},{"title":"सोच अपनी अपनी","span":3},{"title":"मां! कह एक कहानी","span":3},{"title":"ममता","span":2}],"objectives":["अपरिचित शब्द, वाक्य, बातचीत और संवाद सुनकर एवं पढ़कर समझते हैं ।","‘क्या', 'कौन', 'कब', 'कहाँ', 'क्यों', 'कैसे' वाले प्रश्नों के उत्तर मौखिक और लिखित रूप से देते हैं ।","छपी हुई और हस्त लिखित पाठ्यसामग्री पढ़कर उसके भावार्थ को समझते हैं ।","परिचित विषय पर अपने विचार मौखिक एवं लिखित रूप से व्यक्त करते हैं ।","सरल एवं संयुक्त वाक्य और परिच्छेद का शुद्ध रूप से पठन एवं लेखन करते हैं ।","चित्र का अवलोकन करके कहानी, काव्य आदि मौलिक रूप में लिखते हैं ।","गीत, कविता, पहेलियाँ और दोहे सुनकर एवं पढ़कर समझते हैं ।","काव्य और परिच्छेद पढ़कर समीक्षा करते हैं ।","कोई घटना, प्रसंग, संवाद, चुटकुले और कहानी को मौलिक भाषा में अभिव्यक्त करते हैं ।","विरामचिह्नों का योग्य स्थान पर प्रयोग करते हैं ।","कहानियाँ, चुटकुले, एकांकी, पत्र और वर्णन सुनकर एवं पढ़कर समझते हैं ।","शब्द के लिंग परिवर्तन के नियमानुसार वाक्य प्रयोग करते हैं ।","परिच्छेद को पढकर समझते हैं ।","उपसर्ग एवं प्रत्यय का अर्थ समझकर उनका उपयोग करके नए शब्द की संरचना करते हैं |","किसी मत को कारण सहित स्वीकार या अस्वीकार करते हैं |","अपूर्ण काव्य एवं कहानी को पूर्ण करते हैं ।","समानार्थी शब्द, विरुद्धार्थी शब्द, मुहावरों और कहावतों का वाक्य में प्रयोग करते हैं ।","घटना या प्रसंग के कारणों का अनुमान करते हैं |","शब्द के वचन परिवर्तन के नियमानुसार वाक्य प्रयोग करते हैं ।","क्रिया के काल एवं उनके प्रकार को जानकर उसका प्रयोग करते हैं |"]},{"id":"8_eng","sheet":"8 Eng","name":"અંગ્રેજી","chapters":[{"title":"Q for Question","span":5},{"title":"LMBB : Learn more to be brighter","span":5},{"title":"What Where You Doing?","span":5},{"title":"Sun - Tour","span":5}],"objectives":["વાર્તા, પરિચ્છેદ અને કાવ્યને સમજી અર્થગ્રહણ કરે છે.","ઘટના તેમજ વાર્તાના પાત્રોની લાક્ષણિકતા, સ્થળો અને ઘટનાક્રમની વિગતો તારવે છે.","સ્થાનિક પર્યાવરણમાં ઉપલબ્ધ અંગ્રેજી વાંચે છે.","શબ્દકોશનો ઉપયોગ કરે છે.","વાર્તા, ઘટનાઓ, પાત્રોની અદલા-બદલી કરી તેને નવીન સ્વરૂપે રજૂ કરી શકે છે.","માહિતી મેળવવા Wh ( Who, Where, What, When, Why, H.m)પ્રશ્નો પૂછે છે અને જવાબ આપે છે.","વાચન અને ઉચ્ચાર વચ્ચેનો સંબંધ તારવે છે.","પુસ્તકાલયમાંથી વાર્તાના પુસ્તકો બાળ સામાયિકો, વર્તમાન પત્રો વાંચે છે અને ઈન્ટરનેટનો ઉપયોગ કરે છે.","ટેબલ, ગ્રાફ, નકશા, કાર્ડ, ફોર્મની માહિતીને પરિચ્છેદ સ્વરૂપે લખે છે.","પોતાના પર્યાવરણની સંદર્ભિત બાબતોની તુલના કરી રજૂઆત કરે છે.","ચિત્રોના આધારે વાર્તાઓ વાંચી પોતાના શબ્દોમાં વાર્તા લખે છે.","ચિત્ર, ગ્રાફ, નકશા, વાર્તા અને પરિચ્છેદની વિગતોનું વર્ગીકરણ કરે છે.","લોનવર્ડ્સ સહીત આશરે 800 જેટલા નવા શબ્દો જાણે છે અને તેનો ઉપયોગ કરે છે.","પત્ર, ઈ-મેલ લખે છે અને તેનો જવાબ આપે છે.","વાક્યોને અને વિગતોને and અને but વડે જોડે છે.","ઉલટ પ્રશ્નો (Inversion question) પૂછે છે અને તેવા પ્રશ્નોના જવાબ આપે છે.","વ્યવહારિક અને નાટકીય સંવાદ કરે છે.","પોતાના પરિચિત ક્ષેત્રમાં બનતી ક્રિયા અને બનેલા પ્રસંગોની ટૂંકમાં રજૂઆત કરે છે","ચિત્ર કે વસ્તુઓનું ફકરા સ્વરૂપે વર્ણન કરે છે.","શબ્દો, શબ્દસમુહો અન્ય માહિતી પરથી પરિચ્છેદ લખે છે."]},{"id":"8_sanskrit","sheet":"8 Sanskrit","name":"સંસ્કૃત","chapters":[{"title":"चित्रपदानि १,२","span":3},{"title":"आत्मश्रध्धाया: प्रभाव:","span":2},{"title":"एहि सुधिर","span":2},{"title":"शिलाया: प्रवास:","span":2},{"title":"विनोदपधानि","span":3},{"title":"सड्ख्या","span":3},{"title":"मम दिनचर्या","span":3},{"title":"भाषा सज्जता","span":2}],"objectives":["પરિચિત તેમજ કાલ્પનિક પરિસ્થિતિમાં સંવાદોમાંના વાકયો બોલી શકે છે.","ઉદાહરણના આધારે સંસ્કૃત ભાષામાં નવા શબ્દો તથા વાક્યો લખી શકે છે.","ચિત્રોના આધારે એ વસ્તુનું નામ કે ક્રિયા ઓળખે અને સંસ્કૃતમાં લખી શકે છે.","સરળ પદ્યો (સુભાષિતો, પ્રહેલિકા, ગીતો) ટૂંકીવાર્તા, બોધ કથા, પ્રસંગ કથા સાંભળીને સમજી શકે છે.","ગદ્યઅંશોનું આરોહ-અવરોહ અને હાવભાવ સાથે વાંચન કરી શકે છે.","સરળ પદ્યો (સુભાષિતો, પ્રહેલિકા અને ગીતો) નો શુદ્ધ પાઠ કરી શકશે.","પા.પુ.ના આધારે તેમજ વાતચીત, ફકરા, કા.પંક્તિના આધારે પૂછેલા પ્રશ્નોના જવાબ સંસ્કૃતમાં લખી શકે છે.","સાદી સરળ વાતચીત અને વર્ણન સાંભળીને સમજી શકે છે.","સરળ ગુજરાતી શબ્દો તથા વાક્યોનો સંસ્કૃતમાં અનુવાદ કરી શકે છે.","સાદી સરળ વાતચીત અને વર્ણનને લગતા ચાર વાકયો બોલી શકે છે.","સાદી સરળ વાતચીત અને વર્ણનને લગતા ચાર જેટલા પદવાળા વાક્યો વાંચી શકે છે.","સાદા તેમજ જોડાક્ષર યુક્ત પદો સાથેના પરિચ્છેદનું શ્રુતલેખન કરી શકે છે.","1 થી 100 સુધીની સંખ્યા સાંભળીને સમજી શકે છે.","એક થી સો સુધીની સંખ્યા વાંચી શકે છે.","એક થી સો સુધીની સંખ્યા શબ્દોમાં અને અંકોમાં લખી શકે છે.","પાંચ કે દશ મિનિટ વધારે કે ઓછી હોય તે સાથેનો સમય સાંભળીને સમજી શકે છે.","દિનચર્યા, પ્રસંગ વર્ણન તથા કથાને લગતા વાક્યોનું સ્વતંત્રલેખન કરી શકે છે.","પાંચ અને દસ મિનિટ વધારે કે ઓછા હોય તેવા સમયનું લેખન શબ્દોમાં અને અંકોમાં કરી શકે છે.","સંસ્કૃત ભાષામાં સામાન્ય વ્યવહારમાં ઉપયોગી સંભાષણ કરી શકે છે.","સંસ્કૃત ભાષાના વ્યા. વ્યાકરણ અને માતૃભાષાના વ્યાકરણ વચ્ચેની સામ્યતા જાણી શકે છે."]}],"2":[{"id":"8_guj_2","sheet":"8 Guj (2)","name":"ગુજરાતી","chapters":[{"title":"ઉત્તમે આપ્યા ઉત્તર","span":2},{"title":"ચીલઝડપ","span":2},{"title":"ચાલ મજાની આંબાવાડી","span":2},{"title":"બાબુ વીજળી","span":2},{"title":"પહેલવહેલો નિર્ણય","span":2},{"title":"જાત્રા ફળી !","span":2},{"title":"ચિત્ત તું શીદને ચિંતા ધરે","span":2},{"title":"માંડી અમારી વાત","span":2},{"title":"સિલ્વર સ્ક્રીન","span":2},{"title":"વાવી ઉજાગરો","span":2}],"objectives":["પરિચિત પરિસ્થિતિમાં સંવાદ, ચર્ચા, વર્ણન, વિશ્લેષણ કરી પોતાનાઅભિપ્રાય વ્યકત કરે છે.","આપેલ ફકારામાંથી અયોગ્ય વિગતો શોધી અલગ કરી શકે/ સુધારો કરી શકે છે.","સાંભળેલી અનુભવ જન્ય સામગ્રીમાંથી યોગ્ય તારણ કાઢી પ્રશ્નોનાં જવાબ લખે છે.","વ્યાકરણ સમજીને વ્યવહારિક બોલચાલની ભાષામાં ઉપયોગ કરી શકે છે.","વિવિધ સાહિત્ય-સ્વરૂપ  સાંભળે છે, સમજે છે અને વ્યક્તિગત કે સામુહિક ગાન કરી શકે છે.","બીલ, રીપોર્ટ, રિસીપ્ટ વગેરેનો માહિતી મેળવવા માટે ઉપયોગ કરે છે.","વાંચેલી વિગતોમાંથી તળપદા શબ્દો શોધી અર્થ આપી શકે છે.","અનુભવેલી સારી બાબતો અંગે ચિંતન કરી વિકટ પરિસ્થિતિમાં યોગ્ય ઉકેલ શોધી શકે છે.","આપેલા વાક્યોને વાર્તા, ઘટના, પ્રસંગ આધારે યોગ્ય ક્રમમાં ગોઠવી શકે છે.","એકમમાં આવતા અન્ય ભાષાના શબ્દો અલગ કરી તેનો અર્થ શોધી શકે છે.","કહેવતો, રૂઢીપ્રયોગો વગરેનો અર્થ સમજી વ્યવહારમાં ઉપયોગ કરતા શીખે છે.","આપેલા શબ્દોનો ઉપયોગ કરી અર્થપૂર્ણ વાક્ય રચના કરી શકે છે.","કાવ્યને કંઠસ્થ કરી વર્ગમાં રજુ કરી શકે છે.","કાવ્યના આધારે પ્રસંગ કે ઘટના સમજીને રજુ કરી શકે છે.","પરિચિત પરિસ્થિતિમાં સંવાદ, ચર્ચા, વર્ણન, વિશ્લેષણ કરી પોતાનાઅભિપ્રાય વ્યકત કરે છે.","વાક્યના દ્વીરુક્ત પ્રયોગ અને રવાનુકારી પ્રયોગ ના શબ્દો ઓળખી શકે છે.","સાંભળેલી અનુભવ જન્ય સામગ્રીમાંથી યોગ્ય તારણ કાઢી શકે છે.","સંવાદ સાંભળી/વાંચી પૂર્ણ કરી શકે છે.","કાવ્યમાં વપરાયેલ પ્રાસયુક્ત શબ્દો શોધી જોડી બનાવી શકે છે.","આપેલ ચિત્રનું વર્ણન કરી શકે છે./ સ્વતંત્ર લેખન કરી શકે છે."]},{"id":"8_maths_2","sheet":"8 Maths (2)","name":"ગણિત","chapters":[{"title":"રાશિઓની તુલના","span":2},{"title":"બૈજિક પદાવલિઓ અને નિત્યસમ","span":3},{"title":"માપન","span":3},{"title":"ઘાત અને ઘાતાંક","span":3},{"title":"સમપ્રમાણ અને વ્યસ્ત પ્રમાણ","span":2},{"title":"અવયવીકરણ","span":4},{"title":"આલેખનો પરિચય","span":3}],"objectives":["નફો ખોટ અને વળતર GST જેવા વ્યવહારોમાં ટકાનો ઉપયોગ કરી ગણતરી કરે છે.","સાદું વ્યાજ અને ચક્રવૃદ્ધિ વ્યાજ વગેરેને લગતા કોયડા ઉકેલે છે","સજાતિય-વિજાતીય પદો ઓળખે છે","બૈજિક પદાવલિના સરવાળા બાદબાકી કરે છે","બૈજિક પદાવલિના ગુણાકાર કરે છે","આપેલ બહુકોણને વિવધ ભાગોમાં વિભાજિત કરી ક્ષેત્રફળની ગણતરી કરે છે.","સમલંબ ચતુષ્કોણનું ક્ષેત્રફળ શોધે  છે.","ઘન,લંબઘન અને નળાકાર વસ્તુઓના પૃષ્ઠફળ અને ઘનફળ શોધે છે.","ઋણ ઘાતાંકને ઘનઘાતાંક તથા ઘન ઘાતાંકને ઋણ ઘાતાંકમાં દર્શાવે છે.","ઘાતાંકના નિયમોનો ઉપયોગ કરીને સાદુંરૂપ આપે છે/કિંમત શોધે છે","ઘાતાંકના નિયમોનો ઉપયોગ કરી નાની-મોટી સંખ્યાઓને પ્રમાણિત સ્વરૂપે દર્શાવે છે.","સમપ્રમાણ ને લગતા કોયડા ઉકેલે છે.","વ્યસ્તપ્રમાણ ને લગતા કોયડા ઉકેલે છે","સામાન્ય અવયવની રીતે પદાવલિના અવયવ શોધે છે.","(x+b)(x+b) પ્રકારના અવયવો શોધે છે.","નિત્યસમનો ઉપયોગ કરી પદાવલિના અવયવો શોધે છે.","બૈજિક પદાવલિના ભાગાકાર કરે છે","રેખીય આલેખનું અર્થઘટન કરી શકે છે.","આપેલ માહિતી પરથી રેખા આલેખ દોરે શકે છે.","આપેલ માહિતી અને આલેખ પરથી પ્રશ્નોના જવાબ આપે છે."]},{"id":"8_sci_2","sheet":"8 Sci (2)","name":"વિજ્ઞાન","chapters":[{"title":"કિશોરાવસ્થા તરફ","span":3},{"title":"બળ અને દબાણ","span":3},{"title":"ઘર્ષણ","span":3},{"title":"ધ્વનિ","span":3},{"title":"વિદ્યુત પ્રવાહની રસાયણિક અસરો","span":3},{"title":"કેટલીક કુદરતી ઘટનાઓ","span":2},{"title":"પ્રકાશ","span":3}],"objectives":["તરુણાવસ્થામાં થતા શારીરિક ફેરફારો અને તેનુ મહત્વ સમજે છે","મનુષ્યમાં પ્રજનનકાળની અવધિ અને સંતતિનું લિંગ નિશ્ચયનમા રંગસૂત્રોની ભૂમિકા સમજે છે","શરીરમાં વિવિધ અંત્ર:સ્ત્રાવોનાં ઉપયોગ વિશે સમજે છે.","બળ વિશે ઊંડાણપૂર્વક સમજી પ્રક્રિયાઓ ઘટનાઓ સમજાવે છે.","સંપર્ક બળ અને બિન સંપર્ક બળ વિશે સમજે છે.","બળ- દબાણ ને લગતા વ્યવહારો ઉપયોગને સમજે છે અને પ્રયોગ કરી શકે છે","ઘર્ષણ બળ અને તેના ઉપર અસર કરતા પરિબળો, તેમજ તેના લાભાલાભ જાણે છે","ઘર્ષણબળના વિવિધ પ્રકારો સમજે અને વ્યવહારમા ઉપયોગ કરે છે.","તરલ ઘર્ષણ વિશે સમજે છે.","ધ્વનિનું મહત્વ જાણે અને માધ્યમની સમજ કેળવે છે ધ્વનિ આધારિત વિવિધ નમૂનાનો નિર્માણ કરે છે દા.ત.ટેલિફોન","કંપનવિસ્તાર આવર્તકાળ આવૃત્તિ શ્રાવ્ય-અશ્રાવ્ય ધ્વનિ સંગીત વગેરે વિશે જાણે છે","ધ્વનિ પ્રદૂષણ તેમજ તેને અટકાવવાના ઉપાયો સમજે અને વ્યવહારમાં ઉપયોગ કરે છે","વિધુત પ્રવાહની રાસાયણિક અસરો વિશે જાણે છે.","ઇલેક્ટ્રો પ્લેટિંગનું મહત્વ સમજે છે","ઇલેક્ટ્રોમેગ્નેટિક ટેસ્ટર  તેમજ વ્યવહારમાં ઉપયોગી ઇલેક્ટ્રિક સાધનોના વપરાશના કાળજીના પગલા જાણે છે","વીજળી ભૂકંપ જેવી ઘટનાઓ થવાના કારણો જાણે છે.","કુદરતી આફતો સામે પોતાના રક્ષણ માટેના પગલા સમજે છે","પ્રકાશના પરાવર્તનના નિયમો જાણે તેનાથી મળતા પ્રતિબિંબ વિશે સમજે છે","પ્રકાશીય સાધનો તેના ઉપયોગ તેમજ આંખની દેખભાળ વિશે સજાગ રહે અને વ્યવહારુ જીવનમાં ઉપયોગ કરે છે","બ્રેઇલ લિપી વિશે જાણે છે."]},{"id":"8_ss_2","sheet":"8 SS (2)","name":"સામાજિક વિજ્ઞાન","chapters":[{"title":"એકમ ૫","span":2},{"title":"એકમ ૬","span":2},{"title":"એકમ ૧૨","span":1},{"title":"એકમ ૧૩","span":3},{"title":"એકમ ૭","span":1},{"title":"એકમ ૧૭","span":3},{"title":"એકમ ૮","span":3},{"title":"એકમ ૧૮","span":1},{"title":"એકમ ૧૯","span":1},{"title":"એકમ ૧૪","span":3}],"objectives":["ભારતમાં નવીશિક્ષણ પદ્ધતિમાં સ્થાયીકરણનું વિશ્લેષણ કરે છે.","જાતિવાદ, વિધવા લગ્ન, બાળલગ્ન ના સુધારણા માટેના કાયદાઓનું વિશ્લેષણ કરે છે.","ઈ.સ. ૧૮૭૦ થી આઝાદીકાળ સુધીના ચળવળના સીમા ચિહ્નો દર્શાવે છે.","દુનિયાના નકશામાં વસતીના અસમાન વિસ્તરણનું અર્થ ઘટન કરે છે.","વિવિધ ઉદ્યોગોનું તેના કદ, કાચામાલ અને માલિકીના આધારે વર્ગીકરણ કરે છે.","વિવિધ દેશોની વસતી દર્શાવતો સ્તંભ આલેખ દોરે છે.","ભારતના વિવિધ રાજ્યોની વસ્તીના આંકડાને આધારે આલેખ બનાવી શકે છે.","વસતી વધારાના કારણે સર્જાતી સમસ્યાઓ વિશે જાણકારી મેળવી સમજાવી શકે છે.","આધુનિક સમયમાં કલા ક્ષેત્રમાં થયેલ વિકસના સીમાચિહન રૂપ બિંદુ સમજી શકે છે.","ભારતીય ન્યાય પ્રણાલીની પદ્ધતિઓ ને સમજવાનો પ્રયત્ન કરે છે.","FIR કઈ રીતે નોધાય તેનું નિદર્શન કરે છે.","ઘરેલું હિંસાઓના, RTE, RTI વગેરે જેવા કાયદાઓ વિશે જાણી સમજાવે છે.","રાષ્ટ્રનિર્માણની પ્રક્રિયામાં સીમાચિહન રૂપ કાર્યોનું વિશ્લેષણ કરે છે.","ભારતના મહાન નેતાઓ વિષે જાણકારી મેળવે અને મહત્વ સમજે.","ભારતના સ્વતંત્રતામાં મહિલાઓના યોગદાનની નોધ કરે.","પોતાના વિસ્તારના વંચિતો અને પીડિતોના કારણોનું પૃથાથ્કરણ કરે.","પાણી, સ્વચ્છતા, માર્ગ, વીજળી વગેરે જેવી જાહેર સુવિધાઓ પૂરી પાડવામાં સરકારની ભૂમિકા ઓળખે છે.","કુદરતી અને માનવ સર્જિત આફતો વિશે સમજ કેળવે.","કુદરતી કે માનવ સર્જિત આફતો સામે રક્ષણ મેળવવાના ઉપાયો જાણે અને સમજાવે.","દાવાનળ, ભૂસ્ખલન અને ઐધયોગિક હોનારતોના ભયસ્થાનો નું માપન કરી તેના ઉપાયો શોધશે."]},{"id":"8_hindi_2","sheet":"8 Hindi (2)","name":"હિન્દી","chapters":[{"title":"1 पत्र एवं डायरी","span":2},{"title":"2 कच्छ की सैर","span":3},{"title":"3 मत बाँटो इन्सान को","span":2},{"title":"4 कर्मयोगी लालबहादुर शास्त्री","span":3},{"title":"5 दोहे","span":3},{"title":"6 तूफानो की और","span":2},{"title":"7 हार की जीत","span":2},{"title":"8 हँसना मना है","span":2},{"title":"उलझन सुलझन","span":1}],"objectives":["पत्र सुनकर एवं पढकर समफते है।","प्रश्नों के उत्तर देते हैं।","वर्णन सुनकर एवं पढकर समखते है।","क्या, कौन, कब, कहाँ, क्यों और कैसे वाले प्रश्नों के उत्तर दे सकते है।","पहेलियाँ और चुटकुलों का निर्माण कर सकते है।","अपरिचित शब्द और वाक्य सुनकर एवं पढकर समझते है।","काव्य पंक्तियों को पढकर उनका भावार्थ बता सकते है।","छात्र मे श्राव्य या वाच्य सामग्री में से निर्हित मूल्यों (आदर, प्रकृति प्रेम, विश्वबंधुत्व की भावना, राष्ट्रप्रेम) विकसित होते है।","परिच्छेद को पढकर समझते है।","परिचित विषय पर अपने विचार व्यक्त कर सकते है।","दोहे सुनकर एवं पढकर समझते है।","अव्यय का अर्थ एवं उनका भेद समझकर उपयोग करते है।","समानार्थी शब्द का वाक्य में प्रयोग करते है।","कविता सुनकर एवं पढकर समझते है।","विशेषण के प्रकार को समझते हे।","कहानियाँ पढकर समझते है।","उपसर्ग एवं प्रत्यय का अर्थ समझकर उनका उपयोग करके नए शब्द की संरछना करते है।","चुटकुले पढकर समझते है।","चुटकुले को मौलिक भाषा में अभिव्यक्त करते है।","पहेलियाँ सुनकर एवं पढकर समझ सकते है।"]},{"id":"8_eng_2","sheet":"8 Eng (2)","name":"અંગ્રેજી","chapters":[{"title":"1. I Will Be That","span":4},{"title":"2. You Love English, Don't You?","span":4},{"title":"3. Ah! Oh! Ouhc!..","span":4},{"title":"4. Tell Me Why?","span":4},{"title":"5. English Plus","span":4}],"objectives":["ગ્રાફ, ચિત્ર વાર્તા અને નકશાની વિગતોનું વર્ગીકરણ કરે છે.","Rhymes, Song, Action Song ગઈ શકે છે.","વાંચન અને ઉચ્ચાર વચ્ચેનો સબંધ તારવે છે.","ફકરાનું અનુલેખન કરી શકશે.","સામાન્ય પ્રશ્નો પૂછી તેના જવાબ આપી શકે છે.","અર્થપૂર્ણ સંદર્ભમાં આપેલ શબ્દો, વાક્યોનું મુકવાંચન કરી શકે છે.","આપેલ વિગતોમાંથી અતાર્કિક વિગતો શોધી સુધારો કરે.","પુસ્તકાલય, વર્તમાનપત્રો વગેરે આધારે માહિતી મેળવી શકે છે.","Loan Words સહીત આશરે 800 જેટલા શબ્દો જાણે છે અને તેનો ઉપયોગ કરે છે.","માહિતી મેળવવા Wh પ્રકારના પ્રશ્નો પૂછી શકે  છે.","આપેલ શબ્દ કે શબ્દ સમુહને આધારે અધુરી વિગતોને પૂર્ણ કરે છે.","સ્થાનિક ક્ષેત્ર ઉપરાંતના વ્યવસાયકારોનો પરિચય મેળવી શકશે","ટેબલ,ગ્રાફ ,નકશાકાર્ડ અને પરિચ્છેદની માહિતી આ પ્રકારના બીજા સ્વરૂપમાં રજૂ કરી શકશે","પત્ર કે ઇમેઇલ લખી શકશે અને તેનો જવાબ આપી શકશે","સ્થાનિક પર્યાવરણમાં ઉપલબ્ધ અંગ્રેજી વાંચી શકે છે.","ઘટના વાર્તાની મુખ્ય વિગતો અને કાર્યકારણ સંબંધ તારવી શકશે","શબ્દો શબ્દસમૂહો અને અન્ય માહિતી પરથી પરિચ્છેદ લખી શકશે","વાર્તા અહેવાલ કે વર્ણન લખી શકશે","અધૂરી વાર્તાના વિકાસ માટે આગળની ઘટનાઓ રજુ કરી શકશે અને વાર્તા પૂરી કરી શકે છે","ટેકનોલોજીના માધ્યમથી Mail, SMS, Chat કરી શકે છે."]},{"id":"8_sans_2","sheet":"8 Sans (2)","name":"સંસ્કૃત","chapters":[{"title":"1 पुत्री मम खलु निंद्राति।","span":2},{"title":"2 खेलमहोत्सवः","span":2},{"title":"3 प्रहेलिकाः","span":2},{"title":"4 प्रेरणादीपः चाणक्यः","span":3},{"title":"5 प्रभातवर्णनम्","span":3},{"title":"6 रमणीया नगरी:","span":2},{"title":"7  सुभाषितानि","span":2},{"title":"8 मनुष्यसिंहयोः मैत्री","span":4}],"objectives":["સરળ પદ્યો તેમજ ટૂંકી વાર્તા, બોધકથા, પ્રસંગકથા સાંભળીને સમજે છે.","ઉદાહરણના આધારે સંસ્કૃત ભાષઆમાં નવાં વાક્યો લખી શકશે.","સંધિયુક્ત શબ્દો સાથેના વાક્યો તેમજ નાનાં ફકરાંઓનું શુદ્ધ વાચન કરી શકશે.","પરિચિત તેમજ કાલ્પનિક પરિસ્થિતિમાં સંવાદોમાંના વાક્યો બોલી શકે છે.","ચિત્રોના આધારે એ વસ્તુનું નામ કે ક્રિયા ઓળખે અને સંસ્કૃતમાં લખી શકે છે.","સરળ ગુજરાતી શબ્દો તથા વાક્યોનો સંસ્કૃતમાં અનુવાદ કરી શકે છે.","સાદી સરળ વાતચીત અને વર્ણને લગતાં ચાર જેટલાં વાક્ય બોલી શકે છે.","સાદાં તેમજ જોડાક્ષર યુક્ત પદો સાથેના વાક્યો તથા પરિચ્છેદનું અનુલેખન કરી શકે છે.","સાદી સરળ વાતચીત અને વર્ણને લગતાં ચાર જેટલાં પદવાળાં વાક્યો વાંચી શકે છે.","સાદી સરળ વાતચીત અને વર્ણન સાંભળી સમજી શકે છે.","પાંચ અને દશ મિનિટ વધારે કે ઓછી હોય તે સાથેના સમય સાંભળી સમજી શકે છે.","દિનચર્યા, પ્રસંગવર્ણન તથા કથાને લગતાં વાક્યોનું સ્વતંત્ર લેખન કરી શકે છે.","પાઠ્યપુસ્તકનાં આધારે પૂછેલાં સાદા પ્રશ્નોનાં જવાબ સંસ્કૃતમાં લખી શકે છે.","સંસ્કૃત ભાષાના વ્યવહારિક વ્યાકરણ અને માતૃભાષાના વ્યાકરણ વચ્ચેની સામ્યતા જાણી શકે છે.","કંઠસ્થ કરેલ સુભાષિત કે પદ્યના કોઈ ભાગનું લેખન કરી શકશે.","સંસ્કૃત ભાષામાં સામાન્ય વ્યવહારમાં ઉપયોગી સંભાષણ કરી શકે છે.","પાઠ્યપુસ્તકમાં સમાવિષ્ટ વિષયવસ્તુના આધારે ભારતીય સંસકૃતિના સનાતન મૂલ્યો અંગે જાગૃત થશે, તેમજ તેનાં પાલન માટે તત્પતા કેળવે છે.","પાઠ્યપુસ્તકના આધારે તેમજ વ્યવહારિક વાતચિત, ફકરા, કાવ્યપંક્તિ વગેરેના આધારે પૂછેલાં સાદા પ્રશ્નોના જવાબ લખી શકે છે.","ગદ્યાંશોનું આરોહ અવરોહ સાથે વાચન કરી શકશે.","બોલચાલની ભાષામાં વ્યાકરણને ઓળખી શકશે."]}]}};
+
+const STORAGE_KEY = 'patrak_a_sce_2026_27_v1';
+const STD_LIST = ['3', '4', '5', '6', '7', '8'];
+const MARKS_CYCLE = ['', '√', '?', '×'];
+const MAX_STUDENTS_PER_PAGE = 15;
+
+let appData = loadData();
+let ui = {
+  view: 'home',       // 'home' | 'std'
+  std: '3',
+  tab: 'patrak',      // 'school' | 'students' | 'firstpage' | 'patrak'
+  term: '1',          // '1' | '2'
+  subjId: null,
+  entryMode: window.innerWidth < 768 ? 'card' : 'table',
+  selectedStudentIdx: 0,
+  printMode: 'filled', // 'filled' | 'blank_names' | 'blank_all'
+  showGuide: true
+};
+
+function createEmptyStdData(std) {
+  return {
+    school: {
+      name: '',
+      village: '',
+      dise: '',
+      taluka: '',
+      district: '',
+      crc: '',
+      stdDiv: std,
+      year: "2026-'27",
+      teacher: '',
+      resultDate: ''
+    },
+    students: [],
+    marks: {},
+    customObjectives: {}
+  };
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      STD_LIST.forEach(s => {
+        if (!parsed.stds) parsed.stds = {};
+        if (!parsed.stds[s]) parsed.stds[s] = createEmptyStdData(s);
+        if (!parsed.stds[s].customObjectives) parsed.stds[s].customObjectives = {};
+      });
+      return parsed;
+    }
+  } catch (e) { console.error(e); }
+  const init = { stds: {} };
+  STD_LIST.forEach(s => init.stds[s] = createEmptyStdData(s));
+  return init;
+}
+
+function saveData(silent = true) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    if (!silent) showToast('માહિતી સુરક્ષિત રીતે સેવ થઈ ગઈ!');
+  } catch (e) {
+    alert('LocalStorage સેવ કરવામાં ભૂલ: ' + e.message);
+  }
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2400);
+}
+
+function esc(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function getSubjects(std, term) {
+  return (DEFAULT_CURRICULUM[std] && DEFAULT_CURRICULUM[std][term]) || [];
+}
+
+function getCurrentSubject() {
+  const list = getSubjects(ui.std, ui.term);
+  let found = list.find(x => x.id === ui.subjId);
+  if (!found && list.length) {
+    found = list[0];
+    ui.subjId = found.id;
+  }
+  return found;
+}
+
+function getObjectives(std, subj) {
+  const custom = appData.stds[std].customObjectives[subj.id];
+  return (custom && custom.length === 20) ? custom : subj.objectives;
+}
+
+function getStudentMarks(std, subjId, sIdx) {
+  const mMap = appData.stds[std].marks;
+  if (!mMap[subjId]) mMap[subjId] = {};
+  if (!mMap[subjId][sIdx] || mMap[subjId][sIdx].length !== 20) {
+    mMap[subjId][sIdx] = Array(20).fill('');
+  }
+  return mMap[subjId][sIdx];
+}
+
+function calcRowStats(arr) {
+  let c = 0, q = 0, x = 0;
+  for (let i = 0; i < 20; i++) {
+    if (arr[i] === '√') c++;
+    else if (arr[i] === '?') q++;
+    else if (arr[i] === '×') x++;
+  }
+  const hasAny = (c + q + x) > 0;
+  return { c, q, x, score: c * 2, hasAny };
+}
+
+function goHome() {
+  ui.view = 'home';
+  render();
+}
+
+function openStd(std, tab = 'patrak') {
+  ui.view = 'std';
+  ui.std = std;
+  ui.tab = tab;
+  ui.term = '1';
+  const list = getSubjects(std, '1');
+  ui.subjId = list.length ? list[0].id : null;
+  ui.selectedStudentIdx = 0;
+  render();
+}
+
+function setTab(tab) {
+  ui.tab = tab;
+  render();
+}
+
+function setTerm(term) {
+  ui.term = term;
+  const list = getSubjects(ui.std, term);
+  ui.subjId = list.length ? list[0].id : null;
+  render();
+}
+
+function setSubject(id) {
+  ui.subjId = id;
+  render();
+}
+
+function setEntryMode(mode) {
+  ui.entryMode = mode;
+  render();
+}
+
+function toggleGuide() {
+  ui.showGuide = !ui.showGuide;
+  render();
+}
+
+function render() {
+  const root = document.getElementById('appRoot');
+  const backBtn = document.getElementById('backHomeBtn');
+  const topSub = document.getElementById('topbarSub');
+
+  if (ui.view === 'home') {
+    backBtn.style.display = 'none';
+    topSub.textContent = "ધોરણ 3 થી 8 • રચનાત્મક મૂલ્યાંકન (2026-'27)";
+    root.innerHTML = renderDashboard();
+  } else {
+    backBtn.style.display = 'inline-flex';
+    const scName = appData.stds[ui.std].school.name;
+    topSub.textContent = `ધોરણ ${ui.std}` + (scName ? ` • ${scName}` : '');
+    root.innerHTML = renderStdWorkspace();
+  }
+}
+
+function renderDashboard() {
+  let totalStudents = 0;
+  let schoolNameFound = '';
+  STD_LIST.forEach(s => {
+    totalStudents += appData.stds[s].students.length;
+    if (!schoolNameFound && appData.stds[s].school.name) {
+      schoolNameFound = appData.stds[s].school.name;
+    }
+  });
+
+  let cardsHtml = STD_LIST.map(s => {
+    const stData = appData.stds[s];
+    const t1 = getSubjects(s, '1');
+    const t2 = getSubjects(s, '2');
+    const subjNames = [...new Set([...t1.map(x => x.name), ...t2.map(x => x.name)])];
+    return `
+      <div class="std-card std-${s}" onclick="openStd('${s}', 'patrak')">
+        <div class="std-card-head">
+          <div>
+            <div class="std-badge">ધોરણ ${s}</div>
+            <div style="font-size:0.8rem; opacity:0.9;">શૈક્ષણિક વર્ષ ${esc(stData.school.year || "2026-'27")}</div>
+          </div>
+          <div style="font-size:1.7rem;">📘</div>
+        </div>
+        <div class="std-card-body">
+          <div class="std-meta">
+            <span>વિદ્યાર્થીઓ: <strong>${stData.students.length}</strong></span>
+            <span>વિષયો: <strong>${t1.length} / ${t2.length}</strong></span>
+          </div>
+          <div class="std-meta">
+            <span>વર્ગ શિક્ષક: <strong>${esc(stData.school.teacher || '—')}</strong></span>
+          </div>
+          <div class="std-subj-tags">
+            ${subjNames.map(n => `<span class="tag">${esc(n)}</span>`).join('')}
+          </div>
+          <div style="margin-top:auto; padding-top:10px; display:flex; gap:6px;" onclick="event.stopPropagation()">
+            <button class="btn btn-outline btn-sm" style="flex:1; justify-content:center;" onclick="openStd('${s}','students')">👨‍🎓 વિદ્યાર્થી</button>
+            <button class="btn btn-primary btn-sm" style="flex:1; justify-content:center;" onclick="openStd('${s}','patrak')">📊 પત્રક-અ</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <!-- Continuously Highlighted Large Top Banner -->
+    <div class="highlight-strip">
+      <div class="big-line">✨ ${schoolNameFound ? esc(schoolNameFound) : "શાળાકીય સર્વગ્રાહી મૂલ્યાંકન (SCE) — પત્રક - અ (ધોરણ 3 થી 8)"} ✨</div>
+      <div class="sub-line">રચનાત્મક મૂલ્યાંકન પત્રક • ઓટો ગુણ ગણતરી • Excel Import/Export • ઓટોમેટિક A4 પ્રિન્ટ (15 વિદ્યાર્થી/પેજ)</div>
+      <div class="highlight-stats">
+        <span class="h-pill">📚 કુલ ધોરણ : 3 થી 8</span>
+        <span class="h-pill">👨‍🎓 કુલ વિદ્યાર્થી : ${totalStudents}</span>
+        <span class="h-pill">📑 કુલ વિષય પત્રકો : 69 (સત્ર 1 & 2)</span>
+      </div>
+    </div>
+
+    <!-- Card #1: Detailed Usage Instructions Card -->
+    <div class="guide-card">
+      <div class="guide-header">
+        <h2>📌 સોફ્ટવેરનો ઉપયોગ કેવી રીતે કરવો? (સંપૂર્ણ માર્ગદર્શિકા)</h2>
+        <button class="btn btn-outline btn-sm" onclick="toggleGuide()">${ui.showGuide ? '▲ સૂચના છુપાવો' : '▼ સૂચના જુઓ'}</button>
+      </div>
+      ${ui.showGuide ? `
+        <div class="guide-grid">
+          <div class="guide-step">
+            <div class="guide-step-title">પગલું 1 : ધોરણ પસંદ કરો અને શાળાની માહિતી ભરો</div>
+            <p>નીચે આપેલા <strong>ધોરણ 3 થી 8</strong> ના કાર્ડમાંથી તમારું ધોરણ પસંદ કરો. <strong>🏫 શાળાની માહિતી</strong> ટેબમાં શાળાનું નામ, ગામ, ડાયસ કોડ, તાલુકો, જિલ્લો અને CRC ભરો. <strong>"બધા ધોરણમાં લાગુ કરો"</strong> બટન દબાવતા જ આ માહિતી બધા ધોરણમાં એકસાથે સેવ થઈ જશે.</p>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title">પગલું 2 : વિદ્યાર્થીઓના નામ ઉમેરો (Excel Import/Export)</div>
+            <p><strong>👨‍🎓 વિદ્યાર્થી યાદી</strong> ટેબમાં જઈ એક-એક નામ ઉમેરો, અથવા <strong>📥 Excel ઈમ્પોર્ટ</strong> દ્વારા સીધી Excel (.xlsx/.csv) ફાઈલ અપલોડ કરો. તમે તૈયાર યાદીને <strong>📤 Excel એક્સપોર્ટ</strong> પણ કરી શકો છો અને Copy-Paste પણ કરી શકો છો.</p>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title">પગલું 3 : પત્રક-અ માં નિશાની (√, ?, ×) અને ઓટો ગુણ</div>
+            <p><strong>📊 પત્રક-અ</strong> ટેબમાં <strong>પ્રથમ / દ્વિતીય સત્ર</strong> અને વિષય પસંદ કરો. ખાના પર ક્લિક કરતા <strong>√ → ? → × → ખાલી</strong> બદલાશે. મોબાઈલમાં સરળતા માટે <strong>📱 કાર્ડ વ્યૂ</strong> વાપરો. <strong>40 માંથી ગુણ (કુલ √ × 2)</strong> આપમેળે ગણાઈ જશે.</p>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title">પગલું 4 : ઓટોમેટિક A4 પ્રિન્ટ (15 વિદ્યાર્થી / પેજ)</div>
+            <p><strong>📄 પ્રથમ પેજ</strong> A4 Portrait માં અને <strong>📊 પત્રક-અ</strong> A4 Landscape માં ઓટો-સેટિંગ સાથે પ્રિન્ટ થશે. દરેક પેજ પર <strong>મહત્તમ 15 વિદ્યાર્થીઓ</strong> અને નીચે <strong>વર્ગ શિક્ષક તથા આચાર્યની સહી</strong> આવશે. 15 થી વધુ વિદ્યાર્થી હોય તો આપમેળે બીજું પેજ બની જશે.</p>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title">પગલું 5 : ભરેલું અને ખાલી બંને પ્રિન્ટ મોડ</div>
+            <p>પ્રિન્ટ પહેલા ડ્રોપડાઉનમાંથી <strong>ભરેલું પત્રક (Auto)</strong>, <strong>નામ સાથે ખાલી</strong> અથવા <strong>સંપૂર્ણ ખાલી (15 લાઈન)</strong> પસંદ કરી શકાય છે. કોઈ હેતુ સુધારવો હોય તો <strong>✏️ હેતુઓ</strong> બટનથી એડિટ કરી શકાય છે.</p>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-title">પગલું 6 : ઓટો-સેવ અને બેકઅપ / રિસ્ટોર</div>
+            <p>તમે ભરેલી બધી માહિતી તમારા બ્રાઉઝરમાં <strong>આપમેળે સેવ</strong> થાય છે. બીજા મોબાઈલ કે કમ્પ્યુટરમાં ડેટા લઈ જવા ઉપર આપેલા <strong>💾 બેકઅપ</strong> અને <strong>📂 રિસ્ટોર</strong> બટનનો ઉપયોગ કરો.</p>
+          </div>
+        </div>
+      ` : `<div style="font-size:0.86rem; color:#92400e;">માર્ગદર્શિકા જોવા માટે ઉપર <strong>"▼ સૂચના જુઓ"</strong> બટન પર ક્લિક કરો.</div>`}
+    </div>
+
+    <div class="std-grid">${cardsHtml}</div>
+  `;
+}
+
+function renderStdWorkspace() {
+  const tabs = [
+    { id: 'school', label: '🏫 શાળાની માહિતી' },
+    { id: 'students', label: `👨‍🎓 વિદ્યાર્થી યાદી (${appData.stds[ui.std].students.length})` },
+    { id: 'firstpage', label: '📄 પ્રથમ પેજ (Cover)' },
+    { id: 'patrak', label: '📊 પત્રક-અ (વિષય મુજબ)' }
+  ];
+
+  let bodyHtml = '';
+  if (ui.tab === 'school') bodyHtml = renderSchoolTab();
+  else if (ui.tab === 'students') bodyHtml = renderStudentsTab();
+  else if (ui.tab === 'firstpage') bodyHtml = renderFirstPageTab();
+  else bodyHtml = renderPatrakTab();
+
+  return `
+    <div class="std-nav">
+      ${tabs.map(t => `<button class="nav-tab ${ui.tab === t.id ? 'active' : ''}" onclick="setTab('${t.id}')">${t.label}</button>`).join('')}
+    </div>
+    ${bodyHtml}
+  `;
+}
+
+function renderSchoolTab() {
+  const sc = appData.stds[ui.std].school;
+  return `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 style="font-size:1.35rem; color:var(--primary);">🏫 ધોરણ ${ui.std} — શાળાની માહિતી</h2>
+        <button class="btn btn-success btn-sm" onclick="syncSchoolInfoAll()">🔄 આ શાળાની માહિતી બધા ધોરણમાં લાગુ કરો</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>શાળાનું નામ</label>
+          <input type="text" value="${esc(sc.name)}" oninput="updateSchool('name', this.value)" placeholder="દા.ત. શ્રી કોરાડા વાડી પ્રાથમિક શાળા">
+        </div>
+        <div class="form-group">
+          <label>ગામનું નામ</label>
+          <input type="text" value="${esc(sc.village)}" oninput="updateSchool('village', this.value)" placeholder="ગામનું નામ">
+        </div>
+        <div class="form-group">
+          <label>શાળાનો ડાયસ કોડ (DISE Code)</label>
+          <input type="text" value="${esc(sc.dise)}" oninput="updateSchool('dise', this.value)" placeholder="11 અંકનો ડાયસ કોડ">
+        </div>
+        <div class="form-group">
+          <label>તાલુકો</label>
+          <input type="text" value="${esc(sc.taluka)}" oninput="updateSchool('taluka', this.value)" placeholder="તાલુકો">
+        </div>
+        <div class="form-group">
+          <label>જિલ્લો</label>
+          <input type="text" value="${esc(sc.district)}" oninput="updateSchool('district', this.value)" placeholder="જિલ્લો">
+        </div>
+        <div class="form-group">
+          <label>સી.આર.સી. (CRC)</label>
+          <input type="text" value="${esc(sc.crc)}" oninput="updateSchool('crc', this.value)" placeholder="CRC નું નામ">
+        </div>
+        <div class="form-group">
+          <label>ધોરણ અને વર્ગ</label>
+          <input type="text" value="${esc(sc.stdDiv)}" oninput="updateSchool('stdDiv', this.value)" placeholder="દા.ત. ${ui.std} - અ">
+        </div>
+        <div class="form-group">
+          <label>શૈક્ષણિક વર્ષ</label>
+          <input type="text" value="${esc(sc.year)}" oninput="updateSchool('year', this.value)" placeholder="2026-'27">
+        </div>
+        <div class="form-group">
+          <label>વર્ગ શિક્ષકનું નામ</label>
+          <input type="text" value="${esc(sc.teacher)}" oninput="updateSchool('teacher', this.value)" placeholder="વર્ગ શિક્ષકનું નામ">
+        </div>
+        <div class="form-group">
+          <label>પરિણામની તારીખ</label>
+          <input type="text" value="${esc(sc.resultDate)}" oninput="updateSchool('resultDate', this.value)" placeholder="દા.ત. 30/04/2027">
+        </div>
+      </div>
+      <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+        <button class="btn btn-primary" onclick="saveData(false)">💾 માહિતી સેવ કરો</button>
+      </div>
+    </div>
+  `;
+}
+
+function updateSchool(field, val) {
+  appData.stds[ui.std].school[field] = val;
+  saveData(true);
+}
+
+function syncSchoolInfoAll() {
+  const src = appData.stds[ui.std].school;
+  const commonFields = ['name', 'village', 'dise', 'taluka', 'district', 'crc', 'year'];
+  STD_LIST.forEach(s => {
+    commonFields.forEach(f => {
+      appData.stds[s].school[f] = src[f];
+    });
+  });
+  saveData(false);
+  showToast('શાળાની મુખ્ય માહિતી ધોરણ 3 થી 8 માં લાગુ થઈ ગઈ!');
+}
+
+function renderStudentsTab() {
+  const students = appData.stds[ui.std].students;
+  let rows = students.map((st, idx) => `
+    <tr>
+      <td style="width:55px; text-align:center; font-weight:700;">${idx + 1}</td>
+      <td><input type="text" value="${esc(st.name)}" oninput="updateStudent(${idx}, 'name', this.value)" placeholder="વિદ્યાર્થીનું પૂરું નામ"></td>
+      <td style="width:145px;"><input type="text" value="${esc(st.regNo)}" oninput="updateStudent(${idx}, 'regNo', this.value)" placeholder="રજી. નંબર"></td>
+      <td style="width:65px; text-align:center;">
+        <button class="btn btn-danger btn-sm" onclick="deleteStudent(${idx})" title="દૂર કરો">🗑️</button>
+      </td>
+    </tr>
+  `).join('');
+
+  return `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <h2 style="font-size:1.35rem; color:var(--primary);">👨‍🎓 ધોરણ ${ui.std} — વિદ્યાર્થી યાદી (${students.length})</h2>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="addStudent()">➕ નવો વિદ્યાર્થી</button>
+          <button class="btn btn-outline btn-sm" onclick="openModal('bulkModal')">📋 કોપી-પેસ્ટ</button>
+          ${students.length ? `<button class="btn btn-danger btn-sm" onclick="clearAllStudents()">🗑️ બધા દૂર કરો</button>` : ''}
+        </div>
+      </div>
+
+      <!-- Excel Import / Export Bar -->
+      <div class="excel-bar">
+        <div class="excel-bar-title">📊 Excel ફાઈલમાંથી વિદ્યાર્થીઓ Import / Export કરો (.xlsx / .csv)</div>
+        <button class="btn btn-outline btn-sm" onclick="downloadSampleExcel()">📄 સેમ્પલ Excel</button>
+        <button class="btn btn-success btn-sm" onclick="document.getElementById('excelImportInput').click()">📥 Excel Import</button>
+        <input type="file" id="excelImportInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="importStudentsExcel(event)">
+        <button class="btn btn-teal btn-sm" onclick="exportStudentsExcel()">📤 Excel Export</button>
+      </div>
+
+      ${students.length === 0 ? `
+        <div style="text-align:center; padding:30px 16px; background:#f8fafc; border-radius:10px; border:1px dashed #cbd5e1;">
+          <div style="font-size:2rem; margin-bottom:6px;">📝</div>
+          <div style="font-weight:700; margin-bottom:6px;">હજુ કોઈ વિદ્યાર્થી ઉમેરેલ નથી</div>
+          <div style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">તમે એક-એક વિદ્યાર્થી ઉમેરી શકો છો, ઉપરના <strong>📥 Excel Import</strong> બટનથી Excel ફાઈલ અપલોડ કરી શકો છો અથવા Copy-Paste કરી શકો છો.</div>
+          <button class="btn btn-primary" onclick="addStudent()">➕ પ્રથમ વિદ્યાર્થી ઉમેરો</button>
+          <button class="btn btn-success" onclick="document.getElementById('excelImportInput').click()">📥 Excel ફાઈલ અપલોડ કરો</button>
+        </div>
+      ` : `
+        <div style="overflow-x:auto;">
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th style="text-align:center;">ક્રમ</th>
+                <th>વિદ્યાર્થીનું નામ</th>
+                <th>રજી. સંખ્યા</th>
+                <th style="text-align:center;">કાર્ય</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-outline btn-sm" onclick="addStudent()">➕ વધુ વિદ્યાર્થી ઉમેરો</button>
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function addStudent() {
+  appData.stds[ui.std].students.push({ name: '', regNo: '' });
+  saveData(true);
+  render();
+}
+
+function updateStudent(idx, field, val) {
+  appData.stds[ui.std].students[idx][field] = val;
+  saveData(true);
+}
+
+function deleteStudent(idx) {
+  if (!confirm('આ વિદ્યાર્થીને અને તેના પત્રક-અ ના ગુણને દૂર કરવા છે?')) return;
+  const stdData = appData.stds[ui.std];
+  stdData.students.splice(idx, 1);
+  Object.keys(stdData.marks).forEach(subjId => {
+    const oldMap = stdData.marks[subjId];
+    const newMap = {};
+    Object.keys(oldMap).forEach(k => {
+      const n = parseInt(k, 10);
+      if (n < idx) newMap[n] = oldMap[k];
+      else if (n > idx) newMap[n - 1] = oldMap[k];
+    });
+    stdData.marks[subjId] = newMap;
+  });
+  saveData(true);
+  render();
+  showToast('વિદ્યાર્થી દૂર કરવામાં આવ્યો.');
+}
+
+function clearAllStudents() {
+  if (!confirm(`ધોરણ ${ui.std} ના બધા વિદ્યાર્થીઓ અને માર્ક્સ ક્લિયર કરવા છે?`)) return;
+  appData.stds[ui.std].students = [];
+  appData.stds[ui.std].marks = {};
+  saveData(true);
+  render();
+}
+
+function processBulkStudents() {
+  const txt = document.getElementById('bulkTextarea').value.trim();
+  if (!txt) return;
+  const lines = txt.split(/\r?\n/);
+  let count = 0;
+  lines.forEach(line => {
+    const clean = line.trim();
+    if (!clean) return;
+    const parts = clean.split('\t');
+    const name = (parts[0] || '').trim();
+    const regNo = (parts[1] || '').trim();
+    if (name) {
+      appData.stds[ui.std].students.push({ name, regNo });
+      count++;
+    }
+  });
+  document.getElementById('bulkTextarea').value = '';
+  closeModal('bulkModal');
+  saveData(true);
+  render();
+  showToast(`${count} વિદ્યાર્થીઓ સફળતાપૂર્વક ઉમેરાયા!`);
+}
+
+/* Excel Export & Import for Students */
+function downloadSampleExcel() {
+  const sampleRows = [
+    ['ક્રમ', 'વિદ્યાર્થીનું નામ', 'રજી. સંખ્યા'],
+    [1, 'કરમુર આરવ પરબતભાઈ', '101'],
+    [2, 'પટેલ કાવ્યા રાજેશભાઈ', '102'],
+    [3, 'જાડેજા દેવરાજસિંહ', '103']
+  ];
+  if (typeof XLSX !== 'undefined') {
+    const ws = XLSX.utils.aoa_to_sheet(sampleRows);
+    ws['!cols'] = [{ wch: 8 }, { wch: 32 }, { wch: 16 }];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, `Std_${ui.std}_Sample`);
+    XLSX.writeFile(wb, `Patrak_A_Sample_Students_Std_${ui.std}.xlsx`);
+    showToast('સેમ્પલ Excel ફાઈલ ડાઉનલોડ થઈ ગઈ!');
+  } else {
+    downloadCsvFallback(sampleRows, `Patrak_A_Sample_Students_Std_${ui.std}.csv`);
+  }
+}
+
+function exportStudentsExcel() {
+  const students = appData.stds[ui.std].students;
+  if (!students.length) {
+    alert('એક્સપોર્ટ કરવા માટે પહેલા વિદ્યાર્થીઓ ઉમેરો.');
+    return;
+  }
+  const rows = [['ક્રમ', 'વિદ્યાર્થીનું નામ', 'રજી. સંખ્યા']];
+  students.forEach((st, i) => rows.push([i + 1, st.name || '', st.regNo || '']));
+
+  if (typeof XLSX !== 'undefined') {
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws['!cols'] = [{ wch: 8 }, { wch: 34 }, { wch: 16 }];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, `Std_${ui.std}_Students`);
+    XLSX.writeFile(wb, `Students_Std_${ui.std}_2026-27.xlsx`);
+    showToast(`ધોરણ ${ui.std} ના ${students.length} વિદ્યાર્થીઓ Excel માં એક્સપોર્ટ થયા!`);
+  } else {
+    downloadCsvFallback(rows, `Students_Std_${ui.std}_2026-27.csv`);
+  }
+}
+
+function downloadCsvFallback(rows, filename) {
+  const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('CSV ફાઈલ ડાઉનલોડ થઈ ગઈ!');
+}
+
+function importStudentsExcel(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const isCsv = file.name.toLowerCase().endsWith('.csv');
+
+  const handleRows = (rawRows) => {
+    if (!rawRows || !rawRows.length) {
+      alert('ફાઈલમાં કોઈ ડેટા મળ્યો નથી.');
+      return;
+    }
+    // Auto-detect header row & name/reg columns
+    let startRow = 0;
+    let nameCol = -1;
+    let regCol = -1;
+
+    for (let r = 0; r < Math.min(8, rawRows.length); r++) {
+      const row = rawRows[r] || [];
+      for (let c = 0; c < row.length; c++) {
+        const cell = String(row[c] || '').trim().toLowerCase();
+        if (cell.includes('વિદ્યાર્થી') || cell.includes('નામ') || cell.includes('name') || cell.includes('student')) {
+          nameCol = c;
+          startRow = r + 1;
+        }
+        if (cell.includes('રજી') || cell.includes('gr') || cell.includes('reg') || cell.includes('જી.આર') || cell.includes('સંખ્યા')) {
+          regCol = c;
+        }
+      }
+      if (nameCol !== -1) break;
+    }
+
+    // Fallback if no header detected
+    if (nameCol === -1) {
+      const firstRow = rawRows[0] || [];
+      if (firstRow.length >= 2 && /^\d+$/.test(String(firstRow[0] || '').trim())) {
+        nameCol = 1;
+        regCol = firstRow.length >= 3 ? 2 : -1;
+      } else {
+        nameCol = 0;
+        regCol = firstRow.length >= 2 ? 1 : -1;
+      }
+    }
+
+    const imported = [];
+    for (let r = startRow; r < rawRows.length; r++) {
+      const row = rawRows[r] || [];
+      const name = String(row[nameCol] || '').trim();
+      const regNo = regCol >= 0 ? String(row[regCol] || '').trim() : '';
+      if (name && !/^(ક્રમ|વિદ્યાર્થીનું નામ|sr|no\.?)$/i.test(name)) {
+        imported.push({ name, regNo });
+      }
+    }
+
+    if (!imported.length) {
+      alert('આ ફાઈલમાંથી કોઈ માન્ય વિદ્યાર્થીનું નામ મળ્યું નથી. કૃપા કરીને "સેમ્પલ Excel" મુજબ ફાઈલ તપાસો.');
+      return;
+    }
+
+    const existingCount = appData.stds[ui.std].students.length;
+    if (existingCount > 0) {
+      const replace = confirm(`ધોરણ ${ui.std} માં પહેલેથી ${existingCount} વિદ્યાર્થીઓ છે.\n\nOK = જૂની યાદી બદલી નવી ${imported.length} ની યાદી મૂકો\nCancel = જૂની યાદીમાં નવા ${imported.length} ઉમેરો`);
+      if (replace) {
+        appData.stds[ui.std].students = imported;
+        appData.stds[ui.std].marks = {};
+      } else {
+        appData.stds[ui.std].students.push(...imported);
+      }
+    } else {
+      appData.stds[ui.std].students = imported;
+    }
+
+    saveData(true);
+    render();
+    showToast(`${imported.length} વિદ્યાર્થીઓ Excel માંથી સફળતાપૂર્વક Import થઈ ગયા!`);
+  };
+
+  if (typeof XLSX !== 'undefined') {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const wb = XLSX.read(new Uint8Array(e.target.result), { type: 'array' });
+        // Prefer sheet named 'Student' if user uploads Patrak-A Excel directly!
+        let sheetName = wb.SheetNames.find(n => n.toLowerCase().includes('student')) || wb.SheetNames[0];
+        const ws = wb.Sheets[sheetName];
+        const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '' });
+        handleRows(rows);
+      } catch (err) {
+        alert('Excel ફાઈલ વાંચવામાં ભૂલ: ' + err.message);
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  } else if (isCsv) {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const lines = e.target.result.split(/\r?\n/).filter(l => l.trim());
+      const rows = lines.map(l => l.split(',').map(x => x.replace(/^"|"$/g, '').trim()));
+      handleRows(rows);
+    };
+    reader.readAsText(file, 'UTF-8');
+  } else {
+    alert('Excel (.xlsx) વાંચવા માટે ઈન્ટરનેટ કનેક્શન જરૂરી છે અથવા CSV ફાઈલ અપલોડ કરો.');
+  }
+  ev.target.value = '';
+}
+
+function renderFirstPageTab() {
+  const sc = appData.stds[ui.std].school;
+  return `
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <h2 style="font-size:1.35rem; color:var(--primary);">📄 પત્રક - અ (પ્રથમ પેજ / Cover Page)</h2>
+        <button class="btn btn-primary" onclick="printFirstPage()">🖨️ પ્રથમ પેજ પ્રિન્ટ / PDF કરો (A4)</button>
+      </div>
+      ${buildFirstPageHtml(sc)}
+    </div>
+  `;
+}
+
+function buildFirstPageHtml(sc, isPrint = false) {
+  return `
+    <div class="${isPrint ? 'p-first-page' : 'first-page-box'}">
+      <div>
+        <div class="fp-top">શાળાકીય સર્વગ્રાહી મૂલ્યાંકન</div>
+        <div class="fp-sce">(S.C.E.)</div>
+      </div>
+      <div>
+        <div class="fp-title">પત્રક - અ</div>
+        <div class="fp-sub">રચનાત્મક મૂલ્યાંકન પત્રક</div>
+        <div class="fp-std">ધોરણ :- ${esc(sc.stdDiv || ui.std)}</div>
+        <div class="fp-year">શૈક્ષણિક વર્ષ :- ${esc(sc.year || "2026-'27")}</div>
+      </div>
+      <table class="fp-info-table">
+        <tr>
+          <td class="lbl">શાળાનું નામ :-</td>
+          <td colspan="3"><strong>${esc(sc.name)}</strong></td>
+        </tr>
+        <tr>
+          <td class="lbl">ગામ :-</td>
+          <td>${esc(sc.village)}</td>
+          <td class="lbl">ડાયસ કોડ :-</td>
+          <td>${esc(sc.dise)}</td>
+        </tr>
+        <tr>
+          <td class="lbl">તાલુકો :-</td>
+          <td>${esc(sc.taluka)}</td>
+          <td class="lbl">જિલ્લો :-</td>
+          <td>${esc(sc.district)}</td>
+        </tr>
+        <tr>
+          <td class="lbl">સી.આર.સી. :-</td>
+          <td>${esc(sc.crc)}</td>
+          <td class="lbl">પરિણામની તારીખ :-</td>
+          <td>${esc(sc.resultDate)}</td>
+        </tr>
+        <tr>
+          <td class="lbl">વર્ગ શિક્ષકનું નામ :-</td>
+          <td colspan="3">${esc(sc.teacher)}</td>
+        </tr>
+      </table>
+    </div>
+  `;
+}
+
+function renderPatrakTab() {
+  const subjects = getSubjects(ui.std, ui.term);
+  const subj = getCurrentSubject();
+  const students = appData.stds[ui.std].students;
+  const objectives = subj ? getObjectives(ui.std, subj) : [];
+  const totalPages = Math.max(1, Math.ceil(students.length / MAX_STUDENTS_PER_PAGE));
+
+  const subjPillsHtml = subjects.map(s => `
+    <button class="subj-pill ${subj && subj.id === s.id ? 'active' : ''}" onclick="setSubject('${s.id}')">${esc(s.name)}</button>
+  `).join('');
+
+  let entryContent = '';
+  if (!subj) {
+    entryContent = '<p>આ સત્ર માટે વિષય ઉપલબ્ધ નથી.</p>';
+  } else if (students.length === 0) {
+    entryContent = `
+      <div style="text-align:center; padding:28px 16px; background:#f8fafc; border-radius:10px; border:1px dashed #cbd5e1;">
+        <div style="font-weight:700; margin-bottom:6px;">પત્રક-અ ભરવા માટે પહેલા વિદ્યાર્થીઓ ઉમેરો</div>
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">તમે વિદ્યાર્થી ઉમેર્યા વિના પણ 15 લાઈનનું સંપૂર્ણ ખાલી પત્રક A4 માં પ્રિન્ટ કરી શકો છો.</div>
+        <button class="btn btn-primary btn-sm" onclick="setTab('students')">👨‍🎓 વિદ્યાર્થી યાદીમાં જાઓ</button>
+        <button class="btn btn-outline btn-sm" onclick="printPatrak('blank_all')">🖨️ ખાલી પત્રક પ્રિન્ટ કરો (15 લાઈન)</button>
+      </div>
+    `;
+  } else if (ui.entryMode === 'card') {
+    entryContent = renderMobileCardEntry(subj, objectives, students);
+  } else {
+    entryContent = renderTableEntry(subj, objectives, students);
+  }
+
+  return `
+    <div class="card">
+      <div class="term-bar">
+        <div class="segmented">
+          <button class="${ui.term === '1' ? 'active' : ''}" onclick="setTerm('1')">પ્રથમ સત્ર</button>
+          <button class="${ui.term === '2' ? 'active' : ''}" onclick="setTerm('2')">દ્વિતીય સત્ર</button>
+        </div>
+        <div class="segmented">
+          <button class="${ui.entryMode === 'table' ? 'active' : ''}" onclick="setEntryMode('table')">📋 ટેબલ વ્યૂ</button>
+          <button class="${ui.entryMode === 'card' ? 'active' : ''}" onclick="setEntryMode('card')">📱 કાર્ડ વ્યૂ (મોબાઈલ)</button>
+        </div>
+      </div>
+
+      <div class="subj-pills">${subjPillsHtml}</div>
+
+      ${subj ? `
+        <div class="toolbar">
+          <div class="legend">
+            <strong>${esc(subj.name)} (${ui.term === '1' ? 'પ્રથમ સત્ર' : 'દ્વિતીય સત્ર'})</strong>
+            <span class="m-check">√ (2 ગુણ)</span>
+            <span class="m-q">? (અંશતઃ)</span>
+            <span class="m-x">× (નથી આવડતું)</span>
+            ${students.length ? `<span style="background:#e0e7ff; color:#1e3a8a;">🖨️ A4 પેજ : ${totalPages} (મહત્તમ 15/પેજ)</span>` : ''}
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button class="btn btn-outline btn-sm" onclick="openObjEditor()">✏️ હેતુઓ</button>
+            <button class="btn btn-success btn-sm" onclick="fillAllChecks()">✓ બધાને √</button>
+            <button class="btn btn-danger btn-sm" onclick="clearSubjectMarks()">🧹 ક્લિયર</button>
+            <select id="printModeSel" onchange="ui.printMode=this.value" style="padding:5px 8px; border-radius:7px; border:1px solid #cbd5e1; font-family:inherit; font-size:0.82rem;">
+              <option value="filled" ${ui.printMode==='filled'?'selected':''}>ભરેલું પત્રક (Auto)</option>
+              <option value="blank_names" ${ui.printMode==='blank_names'?'selected':''}>નામ સાથે ખાલી</option>
+              <option value="blank_all" ${ui.printMode==='blank_all'?'selected':''}>સંપૂર્ણ ખાલી (15 લાઈન)</option>
+            </select>
+            <button class="btn btn-primary btn-sm" onclick="printPatrak(ui.printMode)">🖨️ A4 પ્રિન્ટ / PDF</button>
+          </div>
+        </div>
+      ` : ''}
+
+      ${entryContent}
+    </div>
+  `;
+}
+
+function renderTableEntry(subj, objectives, students) {
+  const chapHeaders = subj.chapters.map(ch =>
+    `<th class="chap-th" colspan="${ch.span}">${esc(ch.title || '—')}</th>`
+  ).join('');
+
+  const objHeaders = objectives.map((o, i) =>
+    `<th class="obj-th" title="${i+1}. ${esc(o)}"><span class="v-text">${esc(o || '(ખાલી)')}</span></th>`
+  ).join('');
+
+  const numHeaders = Array.from({length: 20}, (_, i) => `<th>${i+1}</th>`).join('');
+
+  const rowsHtml = students.map((st, sIdx) => {
+    const marks = getStudentMarks(ui.std, subj.id, sIdx);
+    const stats = calcRowStats(marks);
+    const cells = marks.map((m, oIdx) => {
+      const cls = m === '√' ? 'm-check' : m === '?' ? 'm-q' : m === '×' ? 'm-x' : '';
+      return `<td class="mark-cell ${cls}" onclick="cycleMark(${sIdx}, ${oIdx}, this)">${m}</td>`;
+    }).join('');
+    return `
+      <tr id="row_${sIdx}">
+        <td class="sticky-col-1">${sIdx + 1}</td>
+        <td class="sticky-col-2">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+            <span>${esc(st.name || 'વિદ્યાર્થી ' + (sIdx+1))}</span>
+            <button class="btn btn-outline" style="padding:1px 5px; font-size:0.7rem;" title="આ વિદ્યાર્થીને બધામાં √ આપો" onclick="fillRowCheck(${sIdx})">√</button>
+          </div>
+        </td>
+        ${cells}
+        <td class="total-col" id="rc_${sIdx}">${stats.hasAny ? stats.c : ''}</td>
+        <td class="total-col" id="rq_${sIdx}">${stats.hasAny ? stats.q : ''}</td>
+        <td class="total-col" id="rx_${sIdx}">${stats.hasAny ? stats.x : ''}</td>
+        <td class="score-col" id="rs_${sIdx}">${stats.hasAny ? stats.score : ''}</td>
+      </tr>
+    `;
+  }).join('');
+
+  return `
+    <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;">
+      💡 ટિપ: કોઈપણ ખાના પર ક્લિક કરતા <strong>√ → ? → × → ખાલી</strong> બદલાશે. હેતુ પર માઉસ લઈ જતા આખો હેતુ વંચાશે.
+    </div>
+    <div class="table-wrap">
+      <table class="patrak-table">
+        <thead>
+          <tr>
+            <th class="sticky-col-1" rowspan="3">ક્રમ</th>
+            <th class="sticky-col-2" rowspan="3">વિદ્યાર્થીનું નામ</th>
+            ${chapHeaders}
+            <th colspan="3" rowspan="2" style="background:#e2e8f0; font-size:0.74rem;">સત્રાંતે મેળવેલ નિશાનીઓ</th>
+            <th rowspan="3" style="background:#dbeafe; color:#1e3a8a; font-size:0.74rem; width:48px;">40 માંથી ગુણ</th>
+          </tr>
+          <tr>${objHeaders}</tr>
+          <tr>
+            ${numHeaders}
+            <th style="background:#dcfce7; color:#15803d;">√</th>
+            <th style="background:#fef3c7; color:#b45309;">?</th>
+            <th style="background:#fee2e2; color:#b91c1c;">×</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+function renderMobileCardEntry(subj, objectives, students) {
+  if (ui.selectedStudentIdx >= students.length) ui.selectedStudentIdx = 0;
+  const sIdx = ui.selectedStudentIdx;
+  const marks = getStudentMarks(ui.std, subj.id, sIdx);
+  const stats = calcRowStats(marks);
+
+  const opts = students.map((st, i) =>
+    `<option value="${i}" ${i === sIdx ? 'selected' : ''}>${i+1}. ${esc(st.name || 'વિદ્યાર્થી ' + (i+1))}</option>`
+  ).join('');
+
+  let cardsHtml = '';
+  let objCursor = 0;
+  subj.chapters.forEach(ch => {
+    cardsHtml += `<div class="obj-card-chap">📖 ${esc(ch.title || 'એકમ')}</div>`;
+    for (let k = 0; k < ch.span; k++) {
+      const oIdx = objCursor++;
+      if (oIdx >= 20) break;
+      const m = marks[oIdx];
+      cardsHtml += `
+        <div class="obj-card-item">
+          <div class="obj-card-text">
+            <span class="obj-num-badge">${oIdx + 1}</span>
+            ${esc(objectives[oIdx] || '(હેતુ ખાલી છે)')}
+          </div>
+          <div class="mark-btns">
+            <button class="m-btn ${m==='√'?'active-check':''}" onclick="setMarkDirect(${sIdx}, ${oIdx}, '√')">√</button>
+            <button class="m-btn ${m==='?'?'active-q':''}" onclick="setMarkDirect(${sIdx}, ${oIdx}, '?')">?</button>
+            <button class="m-btn ${m==='×'?'active-x':''}" onclick="setMarkDirect(${sIdx}, ${oIdx}, '×')">×</button>
+          </div>
+        </div>
+      `;
+    }
+  });
+
+  return `
+    <div class="mobile-entry-bar">
+      <button class="btn btn-outline btn-sm" ${sIdx === 0 ? 'disabled' : ''} onclick="changeMobileStudent(-1)">◀</button>
+      <select onchange="ui.selectedStudentIdx=parseInt(this.value,10); render();">${opts}</select>
+      <button class="btn btn-outline btn-sm" ${sIdx >= students.length - 1 ? 'disabled' : ''} onclick="changeMobileStudent(1)">▶</button>
+      <button class="btn btn-success btn-sm" onclick="fillRowCheck(${sIdx})">બધા √</button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; font-size:0.85rem; font-weight:700;">
+      <span class="m-check" style="padding:4px 10px; border-radius:8px;">√ : ${stats.c}</span>
+      <span class="m-q" style="padding:4px 10px; border-radius:8px;">? : ${stats.q}</span>
+      <span class="m-x" style="padding:4px 10px; border-radius:8px;">× : ${stats.x}</span>
+      <span style="padding:4px 12px; border-radius:8px; background:#dbeafe; color:#1e3a8a;">40 માંથી ગુણ : ${stats.hasAny ? stats.score : 0}</span>
+    </div>
+    ${cardsHtml}
+  `;
+}
+
+function changeMobileStudent(delta) {
+  const len = appData.stds[ui.std].students.length;
+  ui.selectedStudentIdx = Math.max(0, Math.min(len - 1, ui.selectedStudentIdx + delta));
+  render();
+}
+
+function cycleMark(sIdx, oIdx, tdEl) {
+  const subj = getCurrentSubject();
+  const marks = getStudentMarks(ui.std, subj.id, sIdx);
+  const cur = marks[oIdx] || '';
+  const next = MARKS_CYCLE[(MARKS_CYCLE.indexOf(cur) + 1) % MARKS_CYCLE.length];
+  marks[oIdx] = next;
+  saveData(true);
+
+  tdEl.textContent = next;
+  tdEl.className = 'mark-cell ' + (next === '√' ? 'm-check' : next === '?' ? 'm-q' : next === '×' ? 'm-x' : '');
+  const stats = calcRowStats(marks);
+  document.getElementById('rc_' + sIdx).textContent = stats.hasAny ? stats.c : '';
+  document.getElementById('rq_' + sIdx).textContent = stats.hasAny ? stats.q : '';
+  document.getElementById('rx_' + sIdx).textContent = stats.hasAny ? stats.x : '';
+  document.getElementById('rs_' + sIdx).textContent = stats.hasAny ? stats.score : '';
+}
+
+function setMarkDirect(sIdx, oIdx, val) {
+  const subj = getCurrentSubject();
+  const marks = getStudentMarks(ui.std, subj.id, sIdx);
+  marks[oIdx] = (marks[oIdx] === val) ? '' : val;
+  saveData(true);
+  render();
+}
+
+function fillRowCheck(sIdx) {
+  const subj = getCurrentSubject();
+  const marks = getStudentMarks(ui.std, subj.id, sIdx);
+  for (let i = 0; i < 20; i++) marks[i] = '√';
+  saveData(true);
+  render();
+}
+
+function fillAllChecks() {
+  const students = appData.stds[ui.std].students;
+  if (!students.length) return;
+  if (!confirm('આ વિષયના બધા વિદ્યાર્થીઓના બધા ખાનામાં √ મૂકવું છે?')) return;
+  const subj = getCurrentSubject();
+  students.forEach((_, sIdx) => {
+    const marks = getStudentMarks(ui.std, subj.id, sIdx);
+    for (let i = 0; i < 20; i++) marks[i] = '√';
+  });
+  saveData(true);
+  render();
+  showToast('બધા ખાનામાં √ મુકાઈ ગયું!');
+}
+
+function clearSubjectMarks() {
+  const subj = getCurrentSubject();
+  if (!confirm(`શું તમે ${subj.name} ના બધા માર્ક્સ ક્લિયર કરવા માંગો છો?`)) return;
+  appData.stds[ui.std].marks[subj.id] = {};
+  saveData(true);
+  render();
+  showToast('આ વિષયના માર્ક્સ ક્લિયર થયા.');
+}
+
+/* Edit Objectives Modal */
+function openObjEditor() {
+  const subj = getCurrentSubject();
+  if (!subj) return;
+  const objs = getObjectives(ui.std, subj);
+  document.getElementById('objEditList').innerHTML = objs.map((o, i) => `
+    <div class="form-group" style="margin-bottom:8px;">
+      <label style="font-size:0.78rem;">હેતુ ${i + 1}</label>
+      <input type="text" id="edit_obj_${i}" value="${esc(o)}">
+    </div>
+  `).join('');
+  openModal('objEditModal');
+}
+
+function saveEditedObjectives() {
+  const subj = getCurrentSubject();
+  const arr = [];
+  for (let i = 0; i < 20; i++) {
+    arr.push(document.getElementById('edit_obj_' + i).value.trim());
+  }
+  appData.stds[ui.std].customObjectives[subj.id] = arr;
+  saveData(true);
+  closeModal('objEditModal');
+  render();
+  showToast('હેતુઓ અપડેટ થઈ ગયા!');
+}
+
+function resetCurrentObjectives() {
+  const subj = getCurrentSubject();
+  delete appData.stds[ui.std].customObjectives[subj.id];
+  saveData(true);
+  closeModal('objEditModal');
+  render();
+  showToast('ડિફોલ્ટ હેતુઓ રિસ્ટોર થયા.');
+}
+
+/* STRICT A4 AUTOMATIC PRINTING (Max 18 students per page + Signatures on every page) */
+function printFirstPage() {
+  document.getElementById('dynamicPageStyle').textContent = '@page { size: 210mm 297mm; margin: 10mm; }';
+  const sc = appData.stds[ui.std].school;
+  document.getElementById('printArea').innerHTML = buildFirstPageHtml(sc, true);
+  setTimeout(() => window.print(), 120);
+}
+
+function printPatrak(mode = 'filled') {
+  const subj = getCurrentSubject();
+  if (!subj) return;
+  // Lock exact A4 Landscape size & minimal margins
+  document.getElementById('dynamicPageStyle').textContent = '@page { size: 297mm 210mm; margin: 5mm; }';
+
+  const sc = appData.stds[ui.std].school;
+  const students = appData.stds[ui.std].students;
+  const objectives = getObjectives(ui.std, subj);
+  const termName = ui.term === '1' ? 'પ્રથમ' : 'દ્વિતીય';
+
+  const chapHeaders = subj.chapters.map(ch =>
+    `<th class="p-chap" colspan="${ch.span}">${esc(ch.title || '')}</th>`
+  ).join('');
+
+  const objHeaders = objectives.map(o =>
+    `<th class="p-obj-cell"><span class="p-vtext">${esc(o)}</span></th>`
+  ).join('');
+
+  const numHeaders = Array.from({length: 20}, (_, i) => `<th>${i+1}</th>`).join('');
+
+  // Build list of row items
+  let allItems = [];
+  if (mode === 'blank_all') {
+    for (let i = 0; i < MAX_STUDENTS_PER_PAGE; i++) {
+      allItems.push({ roll: i + 1, name: '', marks: null, stats: null });
+    }
+  } else {
+    const count = Math.max(students.length, 1);
+    for (let sIdx = 0; sIdx < count; sIdx++) {
+      const st = students[sIdx];
+      if (!st) {
+        allItems.push({ roll: sIdx + 1, name: '', marks: null, stats: null });
+      } else if (mode === 'blank_names') {
+        allItems.push({ roll: sIdx + 1, name: st.name, marks: null, stats: null });
+      } else {
+        const marks = getStudentMarks(ui.std, subj.id, sIdx);
+        allItems.push({ roll: sIdx + 1, name: st.name, marks, stats: calcRowStats(marks) });
+      }
+    }
+  }
+
+  // Split into pages of EXACTLY MAX_STUDENTS_PER_PAGE (18) rows each
+  const totalPages = Math.max(1, Math.ceil(allItems.length / MAX_STUDENTS_PER_PAGE));
+  let sheetsHtml = '';
+
+  for (let p = 0; p < totalPages; p++) {
+    const slice = allItems.slice(p * MAX_STUDENTS_PER_PAGE, (p + 1) * MAX_STUDENTS_PER_PAGE);
+    let rowsHtml = '';
+
+    for (let r = 0; r < MAX_STUDENTS_PER_PAGE; r++) {
+      const item = slice[r];
+      if (!item) {
+        // Fill remaining rows on last page up to 18 for neat uniform A4 sheet
+        rowsHtml += `<tr><td></td><td class="p-name"></td>${'<td></td>'.repeat(24)}</tr>`;
+      } else if (!item.marks) {
+        rowsHtml += `<tr><td>${item.roll}</td><td class="p-name">${esc(item.name)}</td>${'<td></td>'.repeat(24)}</tr>`;
+      } else {
+        const mCells = item.marks.map(m => `<td class="p-mark">${m}</td>`).join('');
+        rowsHtml += `
+          <tr>
+            <td>${item.roll}</td>
+            <td class="p-name">${esc(item.name)}</td>
+            ${mCells}
+            <td class="p-mark">${item.stats.hasAny ? item.stats.c : ''}</td>
+            <td class="p-mark">${item.stats.hasAny ? item.stats.q : ''}</td>
+            <td class="p-mark">${item.stats.hasAny ? item.stats.x : ''}</td>
+            <td class="p-mark">${item.stats.hasAny ? item.stats.score : ''}</td>
+          </tr>
+        `;
+      }
+    }
+
+    sheetsHtml += `
+      <div class="print-sheet">
+        <div class="p-top-block">
+          <div class="p-header">
+            <h2>પરિશિષ્ટ - A : રચનાત્મક મૂલ્યાંકન પત્રક</h2>
+            ${sc.name ? `<h3>${esc(sc.name)}${sc.village ? ', ગામ : ' + esc(sc.village) : ''}${sc.taluka ? ', તા. ' + esc(sc.taluka) : ''}${sc.district ? ', જિ. ' + esc(sc.district) : ''}</h3>` : ''}
+          </div>
+          <div class="p-meta-bar">
+            <span>ધોરણ અને વર્ગ : ${esc(sc.stdDiv || ui.std)}</span>
+            <span>વિષય : ${esc(subj.name)}</span>
+            <span>સત્ર : ${termName}</span>
+            <span>શૈક્ષણિક વર્ષ : ${esc(sc.year || "2026-'27")}</span>
+            <span>પેજ : ${p + 1} / ${totalPages}</span>
+          </div>
+          <table class="p-table">
+            <colgroup>
+              <col style="width:8mm;">
+              <col style="width:44mm;">
+              ${'<col style="width:9.5mm;">'.repeat(20)}
+              <col style="width:8.5mm;">
+              <col style="width:8.5mm;">
+              <col style="width:8.5mm;">
+              <col style="width:17.5mm;">
+            </colgroup>
+            <thead>
+              <tr>
+                <th rowspan="3" style="font-size:7.5pt;">ક્રમ</th>
+                <th rowspan="3" style="font-size:8.5pt;">વિદ્યાર્થીનું નામ</th>
+                ${chapHeaders}
+                <th colspan="3" rowspan="2" style="font-size:6.6pt;">સત્રાંતે નિશાની</th>
+                <th rowspan="3" style="font-size:7pt;">40 માંથી મેળવેલ ગુણ</th>
+              </tr>
+              <tr>${objHeaders}</tr>
+              <tr class="p-num-row">
+                ${numHeaders}
+                <th>√</th>
+                <th>?</th>
+                <th>×</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+        <div class="p-footer-sign">
+          <div class="p-sign-box">
+            <div class="p-sign-line">વર્ગ શિક્ષકની સહી${sc.teacher ? ' (' + esc(sc.teacher) + ')' : ''}</div>
+          </div>
+          <div style="font-size:8pt; color:#333;">તારીખ : ${esc(sc.resultDate || '____ / ____ / 202__')}</div>
+          <div class="p-sign-box">
+            <div class="p-sign-line">આચાર્યની સહી અને સિક્કો</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById('printArea').innerHTML = sheetsHtml;
+  setTimeout(() => window.print(), 150);
+}
+
+/* Backup & Restore */
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  const d = new Date().toISOString().slice(0, 10);
+  a.href = URL.createObjectURL(blob);
+  a.download = `Patrak_A_Backup_${d}.json`;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('બેકઅપ ફાઈલ ડાઉનલોડ થઈ ગઈ!');
+}
+
+function importBackup(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      if (!parsed.stds) throw new Error('અમાન્ય બેકઅપ ફાઈલ');
+      appData = parsed;
+      STD_LIST.forEach(s => {
+        if (!appData.stds[s]) appData.stds[s] = createEmptyStdData(s);
+        if (!appData.stds[s].customObjectives) appData.stds[s].customObjectives = {};
+      });
+      saveData(true);
+      render();
+      showToast('બેકઅપ સફળતાપૂર્વક રિસ્ટોર થઈ ગયું!');
+    } catch (err) {
+      alert('ફાઈલ વાંચવામાં ભૂલ: ' + err.message);
+    }
+    ev.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+/* Modal helpers */
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+render();
+</script>
+</body>
+</html>
